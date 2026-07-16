@@ -264,3 +264,4 @@ Lega rasanya lho, kalian sukses menapak ke ujung wujud bagian pangkalan materi y
 
 Tatkala pen-skrip ini (When you’re ready to move on, we’ll talk about a concept in Rust that doesn’t commonly exist in other programming languages: ownership) kelak merasa sudah prima melangkahkan pangkalan pengetahuannya memijak wujud bab lalinnya, mari lantas kita menyongsong penjabaran paramater *(concept in Rust that doesn’t commonly exist in other programming languages)* suatu prinsip yang hanya tersematkan eksklusif secara spesifik tak ditemui parameter tipe serupa dengan pemrograman alat ekosistem rancang luar milik Rust ya lho itu dinamakan komponen *ownership*.
 
+[comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
