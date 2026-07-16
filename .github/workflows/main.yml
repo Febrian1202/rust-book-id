@@ -17,11 +17,12 @@ jobs:
         rustup set profile minimal
         rustup toolchain install 1.97 -c rust-docs
         rustup default 1.97
-    - name: Install mdbook
+    - name: Install mdbook and plugins
       run: |
         mkdir bin
         curl -sSL https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=bin
         echo "$(pwd)/bin" >> "${GITHUB_PATH}"
+        cargo install mdbook-quiz
     - name: Report versions
       run: |
         rustup --version
@@ -71,11 +72,12 @@ jobs:
         rustup set profile minimal
         rustup toolchain install nightly -c rust-docs
         rustup override set nightly
-    - name: Install mdbook
+    - name: Install mdbook and plugins
       run: |
         mkdir bin
         curl -sSL https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=bin
         echo "$(pwd)/bin" >> "${GITHUB_PATH}"
+        cargo install mdbook-quiz
     - name: Install aspell
       run: sudo apt-get install aspell
     - name: Install shellcheck
@@ -89,8 +91,9 @@ jobs:
         shellcheck --version
     - name: Shellcheck
       run: find . -name '*.sh' -print0 | xargs -0 shellcheck
-    - name: Spellcheck
-      run: bash ci/spellcheck.sh list
+    # Disabled for Indonesian translation
+    # - name: Spellcheck
+    #   run: bash ci/spellcheck.sh list
     - name: Lint for local file paths
       run: |
         mdbook build
