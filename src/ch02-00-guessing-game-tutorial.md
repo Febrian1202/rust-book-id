@@ -590,13 +590,13 @@ harap pastikan bahwa Anda mempunyai `rand = "0.10.1"` di dalam *Cargo.toml* Anda
 pada `rand` dimungkinkan memiliki API (Application Programming Interface) yang berbeda, tetapi semua versi dalam seri `0.10`
 seharusnya dapat berjalan (work) dengan berbagai kode (code) di bab ini.
 
-## Membandingkan Tebakan (Guess) Dengan Angka Rahasia (Secret Number)
+## Membandingkan Tebakan Dengan Angka Rahasia
 
-Sekarang, oleh karena kita sudah mendapatkan input dari pengguna dan angka acak, kita bisa membandingkan keduanya. Langkah (step) itu
-ditampilkan di (Listing) 2-4. Perlu diketahui bahwa kode (code) ini masih belum (won’t) dapat di kompilasi (compile) terlebih dahulu, sebagai mana akan (will)
+Sekarang, oleh karena kita sudah mendapatkan input dari pengguna dan angka acak, kita bisa membandingkan keduanya. Langkah tersebut
+ditampilkan di Listing 2-4. Perlu diketahui bahwa kode ini belum dapat dikompilasi terlebih dahulu, sebagaimana akan
 kami jelaskan.
 
-<Listing number="2-4" file-name="src/main.rs" caption="Menangani kemungkinan nilai pengembalian (return values) dengan membandingkan dua (two) nomor (numbers)">
+<Listing number="2-4" file-name="src/main.rs" caption="Menangani kemungkinan nilai pengembalian dengan membandingkan dua nomor">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-04/src/main.rs:here}}
@@ -604,39 +604,40 @@ kami jelaskan.
 
 </Listing>
 
-Pertama, kita (we) tambahkan statement `use` (pernyataan) yang lain, untuk menyertakan (*bringing*) suatu (a) tipe (type) bernama (called)
-`std::cmp::Ordering` ke (into) dalam (*scope*) ruang lingkup dari (from) *standard library*. Tipe `Ordering` ini
-adalah *enum* (enumerasi) lain yang (and) mempunyai variasi varian `Less`, `Greater`, dan `Equal`. Mereka ini (These) adalah
-ketiga hal (outcomes) yang memungkinkan jika kita (you) membandingkan (compare) antara 2 hal (values).
+Pertama, kita tambahkan *statement* `use` yang lain, untuk membawa sebuah tipe bernama
+`std::cmp::Ordering` ke dalam lingkup dari *standard library*. Tipe `Ordering` ini
+adalah sebuah *enum* yang memiliki varian `Less`, `Greater`, dan `Equal`. Ketiga ini adalah
+kemungkinan hasil saat Anda membandingkan dua nilai.
 
-Kemudian, kita menambah (add) 5 baris baru di bawahnya yang (that) memakai (use) bentuk (type) dari `Ordering`. Perintah
-`cmp` (method) berfungsi membandingkan 2 bilangan dan bisa untuk (can be) memanggil semua apa yang dapat (can be)
-diperbandingkan. Hal itu menggunakan bentuk dari sebuah (a) *reference* untuk (to) sesuatu (whatever) yang akan kita compare (bandingkan): Di sini ia (Here, it’s)
-memperbandingkan (comparing) `guess` terhadap `secret_number`. Lantas ia kembali memunculkan hasil dari *variant* dari tipe (of the)
-`Ordering` dari *enum* yang telah disematkan pada (we brought into scope) penggunaan di perintah *statement* bernama `use`. Kita pakai ekspresi bernama
-[`match`][match]<!-- ignore --> untuk mengambil tindakan selanjutnya (decide what to do next) dengan mempertimbangkan variasi dari (based on which variant)
-`Ordering` yang telah dihasilkan (`return`) melalui (from the call) dari nilai tebakan pada `cmp` beserta
-(and)  `guess`  serta `secret_number`.
+Kemudian, kita tambahkan 5 baris baru di bawahnya yang menggunakan tipe dari `Ordering`. Metode
+`cmp` berfungsi membandingkan 2 bilangan dan bisa dipanggil pada apapun yang dapat
+diperbandingkan. Metode itu menggunakan referensi (reference) dari apapun yang ingin Anda bandingkan: Di sini, metode
+membandingkan `guess` terhadap `secret_number`. Lalu ia menghasilkan sebuah *variant* dari tipe
+`Ordering` dari *enum* yang telah kita bawa ke lingkup menggunakan perintah *statement* `use`. Kita pakai ekspresi
+[`match`][match]<!-- ignore --> untuk memutuskan langkah selanjutnya dengan mempertimbangkan variasi
+`Ordering` mana yang telah dihasilkan dari pemanggilan `cmp` pada `guess` beserta `secret_number`.
 
-Sebuah ekspresi (`match`) tersusun (is made up of) pada struktur  _arms_  (lengan/anggota). Anggota ini (`arm`) berisi dari (pattern to) sebuah struktur bentuk yang (`match`)
-diperbandingkan ke (`against`), pada program yang harus dikerjakan (`run`) saat nilai yang dikeluarkan oleh `match`
-tepat ke (`fit`) struktur bentuk (arms pattern). Rust mengadopsi (takes) hal (values) yang tertuju pada `match` sehingga memperlihatkan (looks)
-semua perulangan bentuk dari _arms_. Bentuk dari _patterns_ (pola/struktur) maupun (and) konstruksi dari `match` (construct) ialah
-senjata Rust terhebat (features): Itu akan (They) memberi Anda sebuah ungkapan pada bentuk dari kode program
- (situasi) saat bersinggungan ke depannya (`encounter`), selain juga untuk menjaga ketepatannya (and they make sure you handle them all). Atribut yang keren (features) ini akan (will) kita
-ulas dengan terperinci pada (detail in) Bab 6 serta (and) 19 (respectively).
+Sebuah ekspresi `match` tersusun dari beberapa lengan (*arms*). Setiap lengan berisi sebuah pola (*pattern*) yang akan
+dicocokkan (*matched*), dan kode yang harus dijalankan saat nilai yang diberikan pada `match`
+sesuai dengan pola (*pattern*) lengan (*arm*) tersebut. Rust mengambil nilai yang diberikan pada `match` dan memeriksa
+semua pola (*patterns*) dari masing-masing lengan (*arms*) secara berurutan. *Patterns* (pola) maupun konstruksi `match` merupakan
+fitur hebat dari Rust: Mereka memberi Anda cara untuk merepresentasikan berbagai kemungkinan situasi yang akan ditemui pada kode Anda,
+selain juga untuk menjaga agar Anda menangani semuanya dengan tepat. Fitur-fitur ini akan kita
+ulas secara mendetail pada Bab 6 dan 19 secara berturut-turut.
 
-Kita cermati salah satu model ekspresi pada `match` (that we) dipakai di sini. Bayangkan (Say that)
-penggunanya menekan (guessed) angka 50 sementara (and) yang telah digenerasikan untuk angka rahasia pada saat
+Mari cermati sebuah contoh ekspresi `match` yang dipakai di sini. Misalkan
+pengguna menebak angka 50 sedangkan angka rahasia saat
 ini adalah 38.
 
-Saat (When the) pemrogram membandingkan 50 ke (to) 38, kode `cmp` akan memunculkan perintah `return` yang menghasilkan
-`Ordering::Greater` karena dari angka 50 yang (is) diperbandingkan (greater) 38. Lantas (The `match`) `match` expression mengeluarkan hasil dari perintah `Ordering::Greater` kemudian (`and`) melakukan pemeriksaan tiap bentuk yang ada (`arms pattern`). Hal (It looks) tersebut dilakukan pada (first) `arms pattern`, yakni (yakni) `Ordering::Less`, namun (and) hasil dari
-`Ordering::Greater` tentunya (does not match) bukanlah sebuah `Ordering::Less`, oleh sebab itu program takkan mengacuhkannya (ignores the code in
-that arm) lalu (and) berpindah ke  (to the next) lengan (arm) sesudahnya. Yang terdapat di lengan sesudahnya yaitu bentuk (pattern is)
-`Ordering::Greater`, dengan hal tersebut tentunya telah _benar_ (does match)! Oleh (The associated) sebabnya pada bagian kode yang (code in) tersebut akan dijalankan sehingga (and) muncul kalimat `Too big!` pada (to the) penampil di layar. Dari jalannya `match` akan (The `match`)
-usai pada saat kecocokan _match_ pertama sudah tercapai, akibatnya bagian bawah pada lengannya (arms)
-sudah tak berguna (won’t look at the last arm in this scenario).
+Saat kode program membandingkan 50 dengan 38, pemanggilan `cmp` akan menghasilkan
+`Ordering::Greater` karena nilai 50 lebih besar daripada 38. Ekspresi `match` kemudian menerima nilai `Ordering::Greater` tersebut
+lalu memeriksa setiap *arms pattern* yang ada. Ia melihat pada pola pertama (*first arm*), yaitu `Ordering::Less`,
+namun nilai `Ordering::Greater` tentunya tidak cocok (*does not match*) dengan `Ordering::Less`, sehingga program akan mengabaikan kode di
+lengan tersebut lalu berpindah ke lengan selanjutnya. Lengan selanjutnya memiliki pola
+`Ordering::Greater`, yang mana tentu saja cocok! Oleh karena itu, bagian kode pada
+lengan tersebut akan dijalankan sehingga muncul pesan `Too big!` ke layar. Karena ekspresi `match`
+berakhir pada saat kecocokan (*match*) pertama tercapai, maka program
+tidak akan memeriksa lengan terakhir pada skenario ini.
 
 Namun, kode pada Listing 2-4 belum dapat dikompilasi (compile). Mari kita coba:
 
@@ -675,46 +676,48 @@ Baris tersebut adalah:
 let guess: u32 = guess.trim().parse().expect("Please type a number!");
 ```
 
-Kita membuat sebuah variabel bernama `guess`. Tapi tunggu (But wait), bukankah program tersebut sudah memiliki
-sebuah variabel bernama `guess`? Ya benar (It does), tetapi untungnya Rust mengizinkan kita untuk membayangi (shadow)
+Kita membuat sebuah variabel bernama `guess`. Tapi tunggu, bukankah program tersebut sudah memiliki
+sebuah variabel bernama `guess`? Ya benar, tetapi untungnya Rust mengizinkan kita untuk membayangi (shadow)
 nilai sebelumnya dari `guess` dengan sebuah nilai yang baru. _Shadowing_ (pembayangan) memungkinkan kita menggunakan kembali nama
 variabel `guess` alih-alih memaksa kita untuk membuat dua variabel yang unik, seperti
-`guess_str` dan `guess`, misalnya. Kita akan membahas ini secara lebih mendetail dalam
+`guess_str` dan `guess`. Kita akan membahas ini secara lebih mendetail dalam
 [Bab 3][shadowing]<!-- ignore -->, tetapi untuk saat ini, ketahuilah bahwa fitur ini
-sering digunakan ketika Anda ingin mengkonversi sebuah nilai dari suatu tipe (type) ke tipe (type) yang lain.
+sering digunakan ketika Anda ingin mengkonversi sebuah nilai dari suatu tipe ke tipe yang lain.
 
-Kita mengikat (bind) variabel baru ini ke dalam ekspresi `guess.trim().parse()`. `guess` yang ada
-dalam (in the) ekspresi ini merujuk ke variabel `guess` asli yang memuat
-masukan (input) dalam bentuk (as a) string. Perintah dari metode `trim` di dalam *instance* `String` di (will)
-difungsikan dengan melenyapkan tiap jarak spasi (eliminate any whitespace) di saat memulai beserta dan (and)
-akan diproses dari sini yang kemudian diproses menjadi angka untuk menata rentetannya (which we must do before we can convert the string to a `u32`, which can only contain numerical data). Seorang pengguna perlu untuk mengetuk papan ketik di posisi (must press)
-<kbd>enter</kbd> dengan memuaskan untuk `read_line` dengan nilai dari taksirannya (`guess`), di saat
-ini string menyematkan kalimat pembuka di teksnya. Semisal, andai seseorang mengetuk nomor (if the user types) <kbd>5</kbd> lantas
-dia melepaskan atau mengetuk di papan berhuruf <kbd>enter</kbd>, untuk tulisan (guess) maka terlihat yang sedemikian : `5\n`. Di mana ada simbol (The) `\n` dimaknai untuk lambang
-“newline” (Baris Baru). (Dalam perangkat berbasis Windows, ketukan untuk melangkah (pressing <kbd>enter</kbd>) pada enter (results in a carriage return and a newline, `\r\n`.)). Lalu metode `trim` menghilangkan `\n` ataupun `\r\n`, di mana kelak perubahannya hanya tertulis (resulting in just) `5`.
+Kita mengikat (*bind*) variabel baru ini ke ekspresi `guess.trim().parse()`. Variabel `guess` yang ada
+dalam ekspresi ini merujuk ke variabel `guess` asli yang memuat
+masukan dari pengguna dalam bentuk string. Metode `trim` pada sebuah instance `String` akan
+menghilangkan spasi (*whitespace*) di awal dan akhir karakter string. Ini harus dilakukan sebelum kita dapat mengubah tipe string ke tipe `u32`, karena tipe numerik hanya boleh berisi data bilangan. Pengguna harus menekan
+<kbd>enter</kbd> untuk menyelesaikan input pada `read_line`,
+yang menyisipkan karakter baris baru ke dalam string. Misalnya, jika pengguna mengetik angka <kbd>5</kbd> dan
+menekan <kbd>enter</kbd>, nilai pada `guess` akan terlihat seperti: `5\n`. Simbol `\n` mewakili
+baris baru (newline). (Pada Windows, menekan <kbd>enter</kbd> akan menghasilkan sebuah tanda kembali (carriage return) dan garis baru: `\r\n`.) Metode `trim` menghapus `\n` atau `\r\n` ini, dan menyisakan angka `5`.
 
-Pada [metode `parse` pada string][parse]<!-- ignore --> mengubah suatu string ke (to)
-tipe yang lain. Di sini, kita menggunakannya untuk (to convert from a) mengubah sebuah string menjadi sebuah angka (number). Kita harus memberi
-petunjuk ke program untuk pemakaian tipe (the exact number type) pada Rust sehingga yang akan (want by) difungsikan nanti, dipakai (`let guess: u32`). Melalui tanda kutip untuk mengurai (:).
-(`:`) di belakang nama (after) `guess` ini memberi perintah yang (we’ll) berfungsi kepada Rust yang menyatakan bentuk
-ke tipe ini nanti diinisialisasikan ke dalamnya. Telah kita ketahui, ada bermacam ragam bentuk tipe angka bawaan yang (built-in) yang disematkan oleh (the) Rust; sementara itu dari `u32` merupakan representasi model tak tertandai (`unsigned`), `32-bit integer`.
-Perihal ini cukup sesuai sebagai tipe *default* yang (for a) dimanfaatkan bagi bilangan cacah yang ber-positif nilainya (small positive number). Kelak, tentang yang
-bermacam nomor dan lain-lain hal ini kita bakal berpetualang mempelajari banyak di sana (learn about other number types) lewat [Chapter 3][integers]<!-- ignore -->.
+[Metode `parse` pada string][parse]<!-- ignore --> mengonversi suatu string ke
+tipe data lain. Di sini, kita menggunakannya untuk mengubah string menjadi sebuah angka (number). Kita harus memberi
+tahu Rust tipe angka persis apa yang kita inginkan melalui pernyataan `let guess: u32`. Titik dua
+(`:`) setelah variabel `guess` memberi tahu Rust bahwa kita akan mendeklarasikan tipe variabel
+tersebut. Rust memiliki beberapa tipe angka bawaan; `u32` merupakan angka integer tak bertanda (*unsigned*) 32-bit.
+Tipe data ini merupakan pilihan default yang baik untuk bilangan positif kecil. Anda akan
+belajar lebih banyak mengenai jenis angka lain pada [Bab 3][integers]<!-- ignore -->.
 
-Selanjutnya, anotasi (annotation) dari model data (the) `u32` dalam bentuk baris seperti (in this) program tersebut dan pula (and) membandingkannya
-pada nilai (with) `secret_number` mengandung suatu artian bagi Rust akan menyamakan bentuk tersebut sesuai dari nilai aslinya yang (infer that `secret_number` should be a) menjadi sebuah `u32` karena ia memiliki peran yang mirip (as well) dan memiliki makna. Maka (So), sesudahnya nanti nilai-nilai ini ketika ditarik perbandingannya akan melahirkan ukuran dua unsur pada jenis (between two values of the same type)!
+Selain itu, anotasi tipe `u32` pada contoh program ini dan membandingkannya
+dengan `secret_number` memberikan informasi bagi Rust untuk menyimpulkan bahwa tipe `secret_number` juga
+seharusnya `u32`. Sehingga nanti nilai-nilai ini dapat dibandingkan berdasarkan dua nilai tipe data yang sama!
 
-Metode `parse` pada (will only) ini semata-mata sanggup untuk menjalankan angka pada abjad (characters) tertentu
-dengan bentuk urutan karakter angka kemudian lantas dipecah untuk direpresentasikan lagi secara matematis dan sehingga amat fatal memicu kelumpuhan dan banyak menyebabkan masalah (`error`). Kalau-kalau terjadi, seperti umpamanya ketika rangkaian isi karakter atau baris karakter tersebut
-menyimpan sebuah bentuk aneh yakni `A👍%`, sangat tidak mungkin dan nihil peluang nilai karakternya diproses ke suatu operasi aljabar yang kemudian diproses sebagai nomor matematis oleh sistem. Sering kali pula berujung pada kekeliruan sistem komputer dari tipe angka untuk mendefinisikannya dan, metode `parse` kelak menghasilkan sebuah balikan nilai (returns a) dengan tipe (type) `Result`, seperti apa yang dimunculkan (does)
-oleh metode `read_line` (dijelaskan sebelumnya dalam ["Menangani Potensi Kegagalan dengan `Result`"](#handling-potential-failure-with-result)<!-- ignore -->). Kita akan memperlakukan
-tipe `Result` ini (this `Result`) dengan cara (way) yang sama yakni dengan mempergunakan bentuk *method* (the) `expect` sekali lagi (again). Apabila (If) `parse`
-mengembalikan tipe keluaran variasi `Err` (an `Err` `Result` variant) lantas tak akan mengubah fungsinya yang (because it couldn’t create) pada dasarnya tak bisa diganti ke model tulisan (from the string), panggil dengan menggunakan bentuk metode `expect` di mana program yang ada maka permainannya (the game) otomatis mati sembari (and) mengeluarkannya sehingga memperingatkannya (print the message we give it).
-Apabila (If) `parse` sanggup untuk dieksekusi sedemikian sehingga sistem tersebut dapat dirapikan sedemikian rupa pada metode, akan ditunjukkan nilai (return the) tipe
-varian dari keluaran (Ok variant of) yang `Result`, di mana fungsi `expect` bakal membalikkan (return) nilainya supaya sepadan (number) sejalan melalui yang diinginkan
-untuk ditarik hasilnya yang (that) bernilai `Ok` (Ok value).
+Metode `parse` hanya akan dapat mengonversi string ke dalam angka secara logis jika string tersebut berisi angka saja,
+sehingga metode ini dengan mudah akan menghasilkan galat (*error*). Apabila sebuah string
+menyimpan bentuk yang tidak logis secara numerik seperti misalnya `A👍%`, sangat tidak mungkin karakter ini diubah ke angka
+matematis. Oleh karenanya, metode `parse` akan mengembalikan tipe
+`Result`, seperti layaknya metode `read_line` (dijelaskan sebelumnya dalam ["Menangani Potensi Kegagalan dengan `Result`"](#handling-potential-failure-with-result)<!-- ignore -->). Kita akan menangani
+tipe `Result` ini dengan menggunakan metode `expect` sekali lagi. Jika `parse`
+mengembalikan varian `Err` dari `Result` dikarenakan ia gagal membuat angka matematis dari tipe string, fungsi `expect`
+akan memicu program berhenti mendadak (crash) sembari mencetak pesan peringatan galat yang sudah kita sampaikan kepadanya.
+Apabila `parse` sanggup untuk dieksekusi dengan sukses dan mengonversi string, metode ini akan mengembalikan
+tipe varian `Ok` dari `Result`. Fungsi `expect` pada kondisi nilai kembali ini (`Ok value`), lalu akan mengambil nilai
+kembalian di dalam nilai `Ok` tadi, sehingga pada gilirannya Anda dapat memperoleh nomor yang Anda butuhkan tersebut.
 
-Kini kita mulai (Let’s run the program now):
+Kini kita mulai jalankan (*run*) kembali programnya:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/no-listing-03-convert-string-to-number/
@@ -736,16 +739,19 @@ You guessed: 76
 Too big!
 ```
 
-Hebat (Nice)! Kendatipun spasinya ditaruh dahulu pada perulangan tersebut lalu disisipkan nilainya (Even though spaces were added before the guess), komputer akan senantiasa menyimpulkan secara benar
-bermula dari data tebakan nomor (the user guessed) yang dimasukkan pengguna (76). Tekan dan (Run the) mainkan game sejenak yang sudah ada supaya memvalidasi (program a few times to verify the different) keunikan cara ini sehingga tak selalu muncul di tipe lain (different behavior with different kinds of input): Taruhan dan cobalah menebak nilainya pas dan tepat dan (Guess the number correctly,), cobalah cari untuk yang terlalu (guess a number that is too high, and guess a number that is too) di luar akal alias ketinggian nilainya, barulah untuk langkah kecil sekalipun nilainya (`low`).
+Hebat! Meskipun kita menambahkan spasi sebelum menebak angka, komputer akan senantiasa mengerti
+tebakan yang dimasukkan pengguna (76). Jalankan programnya beberapa kali untuk memvalidasi
+perilaku yang berbeda untuk beberapa jenis masukan (*input*) yang berbeda: Tebak angka secara tepat dan benar,
+tebak sebuah angka yang terlalu besar, tebak sebuah angka yang terlalu
+kecil.
 
-Sebagian besarnya kini pada fase kita sudah masuk langkah selesai, lantas bagaimana andai (We have most of the game working now, but the user can make only one guess).
-Sangat bijak kita tambah perulangannya supaya kelak tidak mudah habis dimakan usia lho (Let’s change that by adding a loop)!
+Sebagian besar permainan sekarang sudah dapat berjalan, tetapi pengguna hanya bisa menebak satu kali.
+Mari kita ubah ini dengan menambahkan perulangan (*looping*)!
 
 ## Mengizinkan Banyak Tebakan dengan Looping (Perulangan)
 
-Kata kunci (keyword) `loop` menciptakan perulangan tak terbatas (infinite loop). Kita akan menambahkan sebuah loop untuk memberi para pengguna (users)
-lebih banyak kesempatan (more chances) untuk menebak angkanya:
+Kata kunci (keyword) `loop` menciptakan perulangan tak terbatas (infinite loop). Kita akan menambahkan sebuah *loop* untuk memberi para pengguna
+lebih banyak kesempatan untuk menebak angkanya:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -753,13 +759,13 @@ lebih banyak kesempatan (more chances) untuk menebak angkanya:
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/no-listing-04-looping/src/main.rs:here}}
 ```
 
-Seperti yang bisa Anda lihat, kita telah memindahkan semuanya mulai dari prompt input tebakan (from the guess input prompt onward) dan ke bawah (into)
-hingga ke dalam loop. Pastikan untuk menjorokkan (indent) baris-baris di dalam loop dengan tambahan empat spasi masing-masing (another four spaces each)
-dan jalankan programnya lagi. Program ini sekarang akan meminta (ask for) tebakan lagi selamanya (forever),
-yang mana (which) sebenarnya mendatangkan permasalahan yang baru (introduces a new problem). Tampaknya (It doesn’t seem like) pengguna tidak bisa berhenti bermain!
+Seperti yang bisa Anda lihat, kita telah memindahkan semuanya mulai dari *prompt* input tebakan dan ke bawahnya
+hingga ke dalam *loop*. Pastikan untuk menggeser (*indent*) baris-baris di dalam loop dengan tambahan empat spasi masing-masing
+dan jalankan programnya lagi. Program ini sekarang akan meminta tebakan lagi selamanya,
+yang mana sebenarnya mendatangkan masalah baru. Tampaknya pengguna tidak bisa berhenti bermain!
 
 Pengguna selalu dapat mengganggu (interrupt) program tersebut dengan menggunakan pintasan papan ketik (keyboard shortcut)
-<kbd>ctrl</kbd>-<kbd>C</kbd>. Tetapi ada cara lain untuk melarikan diri (to escape) dari jebakan loop setan yang tak kunjung terpuaskan (insatiable monster) ini, seperti yang telah disebutkan (mentioned) di dalam pembahasan seputar `parse` dalam bab ["Membandingkan Tebakan Dengan Angka Rahasia (Comparing the Guess to the Secret Number)"](#comparing-the-guess-to-the-secret-number)<!-- ignore -->: Apabila pengguna menginput sebuah kata / abjad di mana (If the user enters a non-number answer), itu artinya secara tak langsung program lantas berakhir. Kondisi demikian itu lantas kita bisa ambil pemanfaatannya lho (We can take advantage) atas (of that to) pengguna untuk menutup programnya sesuka hatinya (allow the user to quit, as shown here):
+<kbd>ctrl</kbd>-<kbd>C</kbd>. Tetapi ada cara lain untuk keluar dari jebakan *loop* ini, seperti yang telah disebutkan di dalam pembahasan metode `parse` dalam bab ["Membandingkan Tebakan Dengan Angka Rahasia"](#comparing-the-guess-to-the-secret-number)<!-- ignore -->: Apabila pengguna menginput jawaban bukan angka, program lantas akan mogok (crash). Kita bisa memanfaatkan hal tersebut untuk mengizinkan pengguna keluar sesuka hatinya, seperti yang ditunjukkan di sini:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/no-listing-04-looping/
@@ -798,12 +804,12 @@ Please type a number!: ParseIntError { kind: InvalidDigit }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-Dengan mengetikkan (Typing) `quit` permainan akan dihentikan (will quit the game), namun seperti yang kelak Anda (as you’ll) sadari, hal itu pun juga akan berlaku pada seluruh rentetan barisan / bentuk model yang kelak akan dipakainya (so will entering any other non-number input). Model rancangan cara permainan kayak ginilah ya secara (This is suboptimal, to say the least); sedikit kurang ideal (suboptimal); kita ingin permainannya
-juga (to also) berhenti bilamana angkanya tertebak dengan presisi pas dan cocok (when the correct number is guessed).
+Dengan mengetikkan `quit` permainan akan berhenti, namun seperti yang akan Anda sadari, mengetik input apa pun yang bukan berupa angka juga akan menyebabkan hal yang sama. Hal ini sedikit tidak ideal, karena kita ingin permainannya
+juga berhenti ketika angka rahasianya berhasil ditebak dengan benar.
 
 ### Keluar Setelah Tebakan yang Benar
 
-Mari kita program gim (game) tersebut untuk (to) keluar di saat si pemaian berhasil sukses menyelesaikan nilai dengan jalan memakai metode atau cara dengan memasukkan barisan program / (break statement):
+Mari kita program gim (*game*) tersebut untuk keluar (*quit*) saat pengguna berhasil menang dengan cara menambahkan pernyataan `break`:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -811,13 +817,17 @@ Mari kita program gim (game) tersebut untuk (to) keluar di saat si pemaian berha
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/no-listing-05-quitting/src/main.rs:here}}
 ```
 
-Dengan menyelipkan atribut teks (Adding the) `break` usai kemunculan penulisan `You win!` memerintahkan program ini (makes the program exit the loop) ke mana dia akan membawa sistem atau hal itu saat selesai menaksir (the secret number) besaran nomor rahasia pada alur tersebut dan bisa berhenti saat tercapai (correctly). Ketika sistem telah mencapai batas (Exiting the loop also means) berarti sistem akan memberitahu sistem internal komputernya sehingga secara garis lurus otomatis, lantas di sisi ini program akan berhenti juga dikarenakan telah ada pemberitahuan / aba-aba di garis penanda atau `loop` (because the loop is the last part of `main`).
+Menambahkan pernyataan `break` setelah kata `You win!` akan memberitahu program ini untuk keluar dari perulangan pada saat pengguna menebak
+angka rahasia dengan benar. Keluar dari perulangan ini juga membuat program berhenti (*exit*), karena perulangan `loop` merupakan bagian terakhir dari fungsi `main`.
 
 ### Menangani Input yang Tidak Valid (Handling Invalid Input)
 
-Untuk (To further refine) perbaikan lagi serta lebih memolesnya (the game’s behavior, rather than crashing the program when), agar di saat pemain terpaksa mengetik kata dan huruf-huruf abjad ketimbang (the user inputs a non-number, let’s make the game ignore a non-number so that) angka-angkanya tak berujung (so that) celaka lalu menjadi tersendat, perkenankan kami menuntun alur baris skrip tersebut guna dapat menerima permainan baru (the user can continue guessing). Kita mampu mengejawantahkannya dan mengerjakannya lho ya di (We can do that by altering the line where) sebuah rentang yang terdapat padanya elemen (guess) berubah dengan perbandingan bentuk karakter atau string. Sebagaimana bentuk perubahan variabel bertipe dari karakter `String` ke dalam suatu variabel bernama / dengan data nilai karakter sebesar (to a) `u32`, kita simulasikan untuk terlihat semacam gambar (as shown in) Listing 2-5.
+Untuk menyempurnakan program permainannya lagi, alih-alih menyebabkan program mogok di saat pengguna menginput sesuatu yang bukan angka, mari buat permainannya mengabaikan *(ignore)* sebuah masukan bukan angka
+sehingga pengguna dapat melanjutkan untuk terus menebak. Kita dapat melakukannya dengan memodifikasi baris program di mana `guess`
+berubah tipe menjadi `u32`, seperti ditunjukkan pada
+Listing 2-5.
 
-<Listing number="2-5" file-name="src/main.rs" caption="Mengabaikan (Ignoring) nilai taksiran nomor dari bukan karakter abjad murni / tak valid (a non-number guess and) sehingga permainan senantiasa dilanjutkan dan bertanya ulang demi suatu keberlanjutan baru ketimbang terjerat di perusak komputer">
+<Listing number="2-5" file-name="src/main.rs" caption="Mengabaikan (*Ignoring*) tebakan bukan angka sehingga pengguna tidak kehilangan permainan dan meminta kembali tebakannya alih-alih mogok">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-05/src/main.rs:here}}
@@ -825,13 +835,22 @@ Untuk (To further refine) perbaikan lagi serta lebih memolesnya (the game’s be
 
 </Listing>
 
-Kita berpindah (We switch) menggunakan fungsi perintah `expect` kepada suatu perintah pemrosesan kondisi dalam kode ini sehingga tak akan ada kendala perihal *Error*, tapi alangkah baiknya andai dirawat serta dijaga lebih lanjut lagi. Terbayang bukan bagaimana jika (Remember that) tipe nilai luaran data metode balikan (`parse returns a`) `Result` memiliki model atribut nilai dari kelompok (`Result is an enum that has the`) enumerasi variasi elemen tipe (the variants) yakni di antara varian `Ok` dan (and) `Err`. Di saat inilah fungsi bentuk model struktur data pada tipe kondisi metode atau variabel ini dinamakan sebagai sebuah (We’re using a) tipe kondisi (match expression), sesuai contoh terdahulunya untuk implementasi terhadap rentang ragam dari varian (`as we did with the Ordering result of the`) fungsi atau tipe struktur model pada `cmp`.
+Kita telah beralih (*switch*) dari menggunakan fungsi perintah `expect` kepada sebuah pernyataan `match` (ekspresi kondisi) sehingga kita beralih dari yang menyebabkan galat program (*crashing*) namun kini menanganinya. Ingat kembali kalau nilai balikan `parse` merupakan tipe variabel `Result` yang berupa struktur `enum` dengan variasi yakni `Ok` dan `Err`. Kita memakai ekpresi tipe kondisi `match` kali ini pada tipe `Result`,
+persis seperti metode `cmp` yang mengembalikan variasi dari tipe enumerasi `Ordering` tadi.
 
-Seandainya metode `parse` sanggup menukar dan mengkonversikan dengan sukses (`able to successfully turn`) dari sebarisan karakter atau bentuk `string` ke atribut berupa nomor matematis (`into a number`), hasilnya memunculkan sebaris nilai balikan `Ok` sehingga ini di (value that) berisikan variabel maupun data. Output (That) variabel luaran atau return pada suatu barisan elemen dalam posisi kemunculan metode varian model dari nilai baliknya ini yang (Ok value will) pas atau seirama bersama padanan dari struktur lengan bagian permulaan fungsi kondisi tadi. Lantas kondisi metode (`and the match expression will`) ini pada saat itu bakal memunculkan kembali dengan mengumpankan dari data nilainya secara utuh dan menyeluruh ke bagian pada elemen var (`just return the num value that parse`) dan setelah proses dari itu di taruh dalam `Ok`. Nanti barisan yang (`That number will end up right where we`) terdapat dalam komponen dari (in the new) yang dikehendakinya atau dituju di model wujud barisan `guess`.
+Jika metode `parse` sanggup mengkonversi dengan sukses tipe string *(teks)* tadi kepada sebuah angka, hasilnya memunculkan sebuah nilai dari struktur variasi tipe `Ok`
+yang memuat sebuah nilai angka di dalamnya. Nilai luaran `Ok` ini akan
+pas atau cocok bersama dengan padanan struktur lengan bagian pertamanya. Lantas ekspresi kondisi `match` tersebut
+akan sekadar mengembalikan nilai angka `num` tadi (yang mana `parse` konversi) dari di dalam strukturnya `Ok`. Nanti nilai dari angka
+ini pun akhirnya dapat disimpan pada bagian tipe `guess` baru tersebut.
 
-Seandainya (If) suatu nilai (parse) ini malah *salah (not)* bisa dengan kata lain kandas untuk menyerap maupun melunakkan nilai dan tipe dari wujud `string` tadi di nilai (into a number), fungsi return pada hal terkait pada proses memori bakal melempar balikan yaitu komponen (return an) `Err` serta memberikan penjabaran untuk bisa diteruskan atas kesalahannya sehingga pengguna tak khawatir. Varian wujud nilai baliknya dari varian metode variabel dari struktur program itu tidak semata-mata selalu cocok dan benar seperti hal semestinya (does not match the `Ok(num)` pattern) dalam baris *match* pada struktur komponen yang kesatu / tahap mula-mula dari fungsi. Hal tersebut akan senantiasa berjalan di perulangan sesuai dengan urut-urutannya lalu setelah itu seirama bersama padanan variabel varian keluaran `Err(_)` di model kedua (in the second arm). Sesuai aturan serta kaidah bakunya lambang pada *underscore*, yakni (The underscore,) `_`, ialah sesuatu di penataan aturan model pengisian wujud (is a) *catch-all* atau dalam bahasanya "penampung secara bebas dari data apapun"; oleh karnanya lewat sarana hal itulah pada simulasi simulasi, dapat disampaikan ke penafsir mesin jika dirasa menghendaki percampuran dan perbandingan ke model semua dan bermacam dari penamaan (*Err*) ke tipe dan tak bersyarat, walau bagaimanapun nilai-nilainya atau bentuk wujud dari nilai rupa data (values, no matter what information they have inside them). Secara keseluruhan programnya berjalan sampai sejauh ini lantas masuk ke lengan kondisi dari model tipe wujud `continue`, yakni memberitahu mesin saat kode ini muncul lantas diteruskan untuk loncat di perulangannya lagi, dan lantas senantiasa mempertanyakan dan tidak menyerah. Hasil akhir rupa-rupa di program itu ialah mampu meloloskannya dari hambatan yang `parse` akan jumpai / bertatapan!
+Seandainya metode `parse` ini malah tidak bisa memecah sebuah *string* ke bentuk *angka*, fungsi tersebut bakal melempar balikan tipe variasi berupa komponen `Err`
+yang mengandung berbagai informasi dari masalah galat tersebut (error). Tipe variasi balik `Err` ini tentu tak sesuai (tidak cocok / tidak sama) terhadap model kondisi (*pattern*) `Ok(num)` di dalam komponen baris
+*match* lengan kondisional pertamanya. Tapi hal ini malah akan
+selaras dan berpasangan bareng kondisi `Err(_)` *pattern* (di bentuk *arm* komponen lengan selanjutnya). Adapun tentang (*The underscore*) tanda `_`, ini merupakan sebuah kaidah struktur model (penampung acak dan bebas (*catch-all value*)); melalui penempatannya di model simulasi, ini menyampaikan kepada kompilator *"Aku bakal cocokkan / *match* dengan tiap nilai tipe varian `Err`, tak usah perduli data macam apa (dan tipe spesifiknya) yang berdiam di baliknya."* Karenanya program kini mampu berjalan masuk kepada *arm* (komponen struktur koding lengan) kedua ini dan mengeksekusi aksi `continue`, yakni bakal memaksa eksekusi program menginstruksikan kepada komputer saat ini supaya berloncat / melewatinya beralih untuk tahapan iterasi *looping* / mengulangnya dari mulai awal `loop` dan lantas kembali memohonkan (mengajukan tanya) penaksiran barunya lagi (*another guess*). Akibatnya efek nyata pada program kita ini, ia akan meloloskannya dari kesalahan (*error*) yang fungsi `parse` tadi berikan secara tepat!
 
-Nah kini mestinya serangkaian semua yang telah ditaruh pada bentuk susunannya tadi niscaya akan mampu beroperasional secara pas serta sukses dan juga persis kehendak si programernya (Now everything in the program should work as expected. Let’s try it):
+Nah, kini mestinya seluruh rangkaian yang sudah dimodifikasi pada program permainannya niscaya sudah bisa berjalan
+sebagaimana ekspektasi kita. Mari coba:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/listing-02-05/
@@ -865,7 +884,7 @@ You guessed: 61
 You win!
 ```
 
-Hebat bukan (Awesome)! Sesudah langkah sentuhan yang sederhana inilah, kita bakal memungkas (finish) gim pada penaksiran angkanya (the guessing game). Sekadar (Recall that) Anda tak lupa bahwa sedari tadi di baris program selalu tampil (printing) pada antarmuka teks perintahnya suatu angka rahasiakan? Tentu tujuannya baik serta amat berguna (That worked well for) ketika masa percobaannya, meskipun demikian rasanya bakal sangat tidak asyik di saat permainan beneran (ruins the game). Oleh sebab di bagian inilah saatnya membuang serangkaian `println!` dan kita periksa keseluruhan alur yang diusungnya. Kode pada (Listing) 2-6 mensimulasikannya wujud kesatuan program (the final code).
+Hebat! Setelah penyempurnaan kecil terakhir ini, kita akhirnya selesai membuat gim tebak angka. Ingat kembali bahwa selama ini kita mencetak angka rahasia ke layar program. Hal itu bagus untuk tahap percobaan permainan, namun hal ini akan merusak tujuan dari game tebak angka tersebut jika kita membiarkannya. Oleh karena itu kita harus menghapus perintah `println!` yang mencetak nilai angka rahasia tersebut. Listing 2-6 menunjukkan wujud akhir dari program tersebut.
 
 <Listing number="2-6" file-name="src/main.rs" caption="Seluruh (Complete) bentuk kode (guessing game code)">
 
@@ -875,11 +894,11 @@ Hebat bukan (Awesome)! Sesudah langkah sentuhan yang sederhana inilah, kita baka
 
 </Listing>
 
-Sampai ke akhir poin poin bagiannya, sekarang (At this point,) berhasil kita bangun suatu wujud program *game* kecil dari menebak nomor-nomor rahasia. Wah wah mari bersuka ria dan sampaikan tepuk tangan kepada Anda sekalian (Congratulations)!
+Pada titik ini, Anda berhasil membangun gim tebak angka. Selamat!
 
 ## Rangkuman (Summary)
 
-Modul dari sebuah *game* serta perangkaian perangkat dan skripnya tentu membantu perkenalan berbagai perbendaharaan komponen baru serta yang tak asing pada tipe pemrograman (hands-on way to introduce you to many new Rust concepts): yakni sebuah fitur maupun fungsi seperti: fungsi (let), dari tipe maupun perumpamaan perintah kondisi pencocokan semacam fungsi metode bentuk perulangan dari elemen maupun perpaduan nilai tipe yang di-cocokan-nya dengan apa nilainya sehingga ia disebut fungsi dengan pencocokkannya (match), serta ke wujud serangkaian tipe metode tipe baru dari macam bentuk modul-modul maupun varian paket lain seperti fungsi dan sebagainya hingga (*external crates*). Ke bagian lain dan masuk pada materi lainnya, bakal diperkenalkan serta dikenali satu per satu secara perinci dalam bagian di kemudian hari tentang bagaimana semua aspek hal tadi dikerjakan secara komplit (you’ll learn about these concepts in more detail). Di dalamnya tentang bahasan dari perkenalan ke (Chapter 3) diwujudkannya wujud di barisan awal mulanya konsep paling krusial bagi pelbagai wujud macam dari komponen dan pernak-pernik wujud pemrograman modern lainnya yang senantiasa menyinggungnya seperti misal (concepts that most programming languages have, such as) elemen peubah yang selalu bisa (variables), tipe data tipe maupun fitur yang menanganinya, macam dari bentuk tipe fungsi dan masih banyak lainnya beserta penjelasan terperinci implementasinya, hingga pengoperasian semuanya itu (and shows how to use them in Rust). Dan lantas diteruskannya materi serta modul tentang bahasan materi dari (Chapter 4) segenap pengetahuan akan pengakuan sah bagi pengembang pemrograman terhadap sistem penyimpanan hingga metode atau *Ownership*, wujud fitur ini memiliki tingkat pembeda (difference) tertinggi atas sekadar perbandingan dari bahasa wujud selain Rust. Hingga ke tahap pendefinisian dalam rupa bentuk wujud komponen dari tipe bentukan mandiri yaitu berupa entitas objek atau (Chapter 5) `structs` beserta bagaimana syntax penamaan parameternya, lantas sampai titik finalnya nanti yang diakhiri bab di bahasan perihal jenis model varian dari komponen fungsi tipe seperti `enums`.
+Proyek gim tebak angka ini merupakan langkah yang bagus untuk memperkenalkan berbagai konsep dari bahasa pemrograman Rust: yakni mempelajari tentang konsep-konsep seperti fungsi `let`, konsep metode atau tipe kondisional `match`, fungsi untuk pemanfaatan pustaka luar (*external crates*), dan lain sebagainya. Pada bab-bab selanjutnya, kita akan pelajari lebih dalam mengenai hal-hal ini secara perinci. Bab 3 (Chapter 3) akan memperkenalkan konsep paling krusial bagi berbagai bahasa pemrograman modern, yang pastinya juga dianut oleh Rust, yaitu variabel, tipe data, konsep tipe perulangan, dsb., serta menjabarkan bagaimana penerapannya. Bab 4 membahas konsep *Ownership* (Kepemilikan), di mana ini adalah sebuah fitur andalan yang menjadi pembeda besar antara Rust dengan bahasa pemrograman lainnya. Bab 5 menjelaskan struktur objek `structs` beserta metode-metodenya, sementara untuk variasi fungsi tipe komponen `enums` akan disajikan detailnya di bahasan khusus pada Bab 6.
 
 [prelude]: ../std/prelude/index.html
 [variables-and-mutability]: ch03-01-variables-and-mutability.html#variables-and-mutability
