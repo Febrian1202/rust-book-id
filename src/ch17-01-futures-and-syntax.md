@@ -223,3 +223,6 @@ Anda (`You have built a small working web scraper now!`) Pilih (`Pick a couple U
 [crate-source]: https://github.com/rust-lang/book/tree/main/packages/trpl
 [futures-crate]: https://crates.io/crates/futures
 [tokio]: https://tokio.rs
+
+{{#quiz quizzes/async-01-futures-and-syntax.toml}}
+

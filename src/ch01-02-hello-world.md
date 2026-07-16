@@ -212,3 +212,7 @@ program Rust di dunia nyata.
 [troubleshooting]: ch01-01-installation.html#troubleshooting
 [devtools]: appendix-04-useful-development-tools.html
 [ch20-macros]: ch20-05-macros.html
+
+
+{{#quiz quizzes/ch01-02-hello-world.toml}}
+

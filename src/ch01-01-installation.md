@@ -183,3 +183,7 @@ cache tersebut daripada mencoba menggunakan jaringan.
 [msvc]: https://rust-lang.github.io/rustup/installation/windows-msvc.html
 [community]: https://www.rust-lang.org/community
 [tools]: https://www.rust-lang.org/tools
+
+
+{{#quiz quizzes/ch01-01-installation.toml}}
+

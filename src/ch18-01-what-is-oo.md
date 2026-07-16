@@ -63,3 +63,6 @@ Kedua (`The other reason to use inheritance relates to the type system: to enabl
 Alat (`Rust has chosen a different set of trade-offs by not offering inheritance`). Pada (`Inheritance is often at risk of sharing more code than necessary`). Rupa (`Subclasses shouldn’t always share all characteristics of their parent class but will do so with inheritance`). Ini (`This can make a program’s design less flexible`). Ia (`It also introduces the possibility of calling methods on subclasses that don’t make sense or that cause errors because the methods don’t apply to the subclass`). Tambahan (`In addition, some languages will only allow single inheritance (meaning a subclass can only inherit from one class), further restricting the flexibility of a program’s design`).
 
 Oleh (`For these reasons, Rust takes the different approach of using trait objects instead of inheritance to achieve polymorphism at runtime`). Ayo (`Let’s look at how trait objects work`).
+
+{{#quiz quizzes/ch17-01-what-is-oo.toml}}
+

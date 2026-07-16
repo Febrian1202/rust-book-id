@@ -410,3 +410,6 @@ Penggunaan (`Using @ lets us test a value and save it in a variable within one p
 Fitur (`Rust’s patterns are very useful in distinguishing between different kinds of data`). Tatkala (`When used in match expressions, Rust ensures that your patterns cover every possible value, or your program won’t compile`). Komponen (`Patterns in let statements and function parameters make those constructs more useful, enabling the destructuring of values into smaller parts and assigning those parts to variables`). Kita (`We can create simple or complex patterns to suit our needs`).
 
 Berikut (`Next, for the penultimate chapter of the book, we’ll look at some advanced aspects of a variety of Rust’s features`).
+
+{{#quiz quizzes/ch18-03-pattern-syntax.toml}}
+

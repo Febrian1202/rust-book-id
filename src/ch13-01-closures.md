@@ -235,3 +235,8 @@ Lapor (`The error points to the line in the closure body that moves value out of
 Sistem (`The Fn traits are important when defining or using functions or types that make use of closures`). Selanjutnya (`In the next section, we’ll discuss iterators`). Kerap (`Many iterator methods take closure arguments, so keep these closure details in mind as we continue!`)
 
 [unwrap-or-else]: ../std/option/enum.Option.html#method.unwrap_or_else
+
+{{#quiz quizzes/ch13-01-closures-sec1.toml}}
+
+{{#quiz quizzes/ch13-01-closures-sec2.toml}}
+

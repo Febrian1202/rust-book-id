@@ -152,3 +152,6 @@ Sistem (`Let’s combine the knowledge you learned in this chapter and in previo
 [paths]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html
 [separating-modules-into-files]: ch07-05-separating-modules-into-different-files.html
 [alt-paths]: ch07-05-separating-modules-into-different-files.html#alternate-file-paths
+
+{{#quiz quizzes/ch11-03-test-organization.toml}}
+

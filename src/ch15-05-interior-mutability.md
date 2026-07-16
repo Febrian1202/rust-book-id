@@ -185,3 +185,6 @@ Sewaktu (`When we print a, b, and c, we can see that they all have the modified 
 Teknik (`This technique is pretty neat!`) Lewat (`By using RefCell<T>, we have an outwardly immutable List value`). Meski (`But we can use the methods on RefCell<T> that provide access to its interior mutability so that we can modify our data when we need to`). Cek (`The runtime checks of the borrowing rules protect us from data races, and it’s sometimes worth trading a bit of speed for this flexibility in our data structures`). Awasi (`Note that RefCell<T> does not work for multithreaded code!`) Tipe (`Mutex<T> is the thread-safe version of RefCell<T>, and we’ll discuss Mutex<T> in Chapter 16`).
 
 [wheres-the---operator]: ch05-03-method-syntax.html#wheres-the---operator
+
+{{#quiz quizzes/ch15-05-interior-mutability.toml}}
+

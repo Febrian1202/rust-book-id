@@ -109,3 +109,6 @@ crate
 Sistem (`This tree shows how some of the modules nest inside other modules; for example, hosting nests inside front_of_house`). Wujud (The tree also shows that some modules are _siblings_, meaning they’re defined in the same module; `hosting` and `serving` are siblings defined within `front_of_house`). Apabila (_If module A is contained inside module B, we say that module A is the child of module B and that module B is the parent of module A_). Pantau (Notice that the entire module tree is rooted under the implicit module named `crate`).
 
 Rupa (_The module tree might remind you of the filesystem’s directory tree on your computer; this is a very apt comparison!_) Selayaknya (_Just like directories in a filesystem, you use modules to organize your code_). Plus (_And just like files in a directory, we need a way to find our modules_).
+
+{{#quiz quizzes/ch07-02-modules.toml}}
+

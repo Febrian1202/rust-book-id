@@ -89,3 +89,6 @@ Rentangan (`We’ve now covered how to use enums to create custom types that can
 Koding (Your Rust programs can now express concepts in your domain using structs and enums). Cipta (_Creating custom types to use in your API ensures type safety: The compiler will make certain your functions only get values of the type each function expects_).
 
 Demi (In order to provide a well-organized API to your users that is straightforward to use and only exposes exactly what your users will need, let’s now turn to Rust’s modules).
+
+{{#quiz quizzes/ch06-03-if-let.toml}}
+

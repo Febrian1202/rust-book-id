@@ -266,3 +266,9 @@ Tatkala pen-skrip sanggup memantapkan hatinya merapat lantas bermigrasi ke bab l
 
 [comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
 [quitting-after-a-correct-guess]: ch02-00-guessing-game-tutorial.html#quitting-after-a-correct-guess
+
+
+{{#quiz quizzes/ch03-05-control-flow-sec1-if.toml}}
+
+{{#quiz quizzes/ch03-05-control-flow-sec2-loops.toml}}
+

@@ -163,3 +163,6 @@ Praktiknya (`In practice, you’ll usually work directly with async and await, a
 Telah (`We’ve now seen a number of ways to work with multiple futures at the same time`). Kelak (`Up next, we’ll look at how we can work with multiple futures in a sequence over time with streams`).
 
 [async-program]: ch17-01-futures-and-syntax.html#our-first-async-program
+
+{{#quiz quizzes/async-03-more-futures.toml}}
+

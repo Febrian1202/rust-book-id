@@ -240,3 +240,8 @@ Sistem (`Traits and trait bounds let us write code that uses generic type parame
 
 [trait-objects]: ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior
 [methods]: ch05-03-method-syntax.html#method-syntax
+
+{{#quiz quizzes/ch10-02-traits-sec1.toml}}
+
+{{#quiz quizzes/ch10-02-traits-sec2.toml}}
+

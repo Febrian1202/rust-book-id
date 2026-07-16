@@ -150,3 +150,6 @@ Kupasan (`There’s more about patterns and matching that we’ll cover in Chapt
 
 [tuples]: ch03-02-data-types.html#the-tuple-type
 [ch19-00-patterns]: ch19-00-patterns.html
+
+{{#quiz quizzes/ch06-02-match.toml}}
+

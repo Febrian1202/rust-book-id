@@ -190,3 +190,6 @@ Tipe (`Rust’s ownership rules have saved us again!`) Kami (`We got an error fr
 Kini (`Now that we’ve covered what threads are and the methods supplied by the thread API, let’s look at some situations in which we can use threads`).
 
 [capture]: ch13-01-closures.html#capturing-references-or-moving-ownership
+
+{{#quiz quizzes/ch16-01-threads.toml}}
+

@@ -170,3 +170,6 @@ Got: you
 Anda (`You might see the values in another order, depending on your system`). Keadaan (`This is what makes concurrency interesting as well as difficult`). Jikalau (`If you experiment with thread::sleep, giving it various values in the different threads, each run will be more nondeterministic and create different output each time`).
 
 Usai (`Now that we’ve looked at how channels work, let’s look at a different method of concurrency`).
+
+{{#quiz quizzes/ch16-02-message-passing.toml}}
+

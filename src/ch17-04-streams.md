@@ -70,3 +70,6 @@ Tatkala (`With all those pieces put together, this code works the way we want!`)
 
 [17-02-messages]: ch17-02-concurrency-with-async.html#message-passing
 [iterator-trait]: ch13-02-iterators.html#the-iterator-trait-and-the-next-method
+
+{{#quiz quizzes/async-04-streams.toml}}
+

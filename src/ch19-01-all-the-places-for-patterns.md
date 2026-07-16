@@ -170,3 +170,6 @@ Koder (`We can also use patterns in closure parameter lists in the same way as i
 Sekarang (`At this point, you’ve seen several ways to use patterns, but patterns don’t work the same in every place we can use them`). Di (`In some places, the patterns must be irrefutable; in other circumstances, they can be refutable`). Kami (`We’ll discuss these two concepts next`).
 
 [ignoring-values-in-a-pattern]: ch19-03-pattern-syntax.html#ignoring-values-in-a-pattern
+
+{{#quiz quizzes/ch18-01-all-the-places-for-patterns.toml}}
+

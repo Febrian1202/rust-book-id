@@ -466,3 +466,8 @@ Namun ya wujud di (But this is too much ceremony and a lot of work for a concept
 [derivable-traits]: appendix-03-derivable-traits.html
 [methods]: ch05-03-method-syntax.html#methods
 [paths-module-tree]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html
+
+{{#quiz quizzes/ch04-01-ownership-sec1-stackheap.toml}}
+
+{{#quiz quizzes/ch04-01-ownership-sec2-moves.toml}}
+

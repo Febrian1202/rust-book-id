@@ -109,3 +109,6 @@ Maju (`Next, let’s look at macros!`)
 [closure-types]: ch13-01-closures.html#closure-type-inference-and-annotation
 [future-types]: ch17-03-more-futures.html
 [trait-objects]: ch18-02-trait-objects.html
+
+{{#quiz quizzes/ch19-05-advanced-functions-and-closures.toml}}
+

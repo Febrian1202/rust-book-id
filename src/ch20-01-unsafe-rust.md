@@ -304,3 +304,6 @@ Buat (`For a much deeper exploration of how to work effectively with unsafe Rust
 [editions]: appendix-05-editions.html
 [nightly]: appendix-07-nightly-rust.html
 [nomicon]: https://doc.rust-lang.org/nomicon/
+
+{{#quiz quizzes/ch19-01-unsafe-rust.toml}}
+

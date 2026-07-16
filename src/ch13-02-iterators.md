@@ -141,3 +141,6 @@ Di (`In the body of shoes_in_size, we call into_iter to create an iterator that 
 Fungsional (`The closure captures the shoe_size parameter from the environment and compares the value with each shoe’s size, keeping only shoes of the size specified`). Penghujung (`Finally, calling collect gathers the values returned by the adapted iterator into a vector that’s returned by the function`).
 
 Skrip (`The test shows that when we call shoes_in_size, we get back only shoes that have the same size as the value we specified`).
+
+{{#quiz quizzes/ch13-02-iterators.toml}}
+

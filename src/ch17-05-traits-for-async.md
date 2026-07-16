@@ -317,3 +317,6 @@ Semua (`That’s all we’re going to cover for the lower-level details on these
 [first-async]: ch17-01-futures-and-syntax.html#our-first-async-program
 [any-number-futures]: ch17-03-more-futures.html#working-with-any-number-of-futures
 [streams]: ch17-04-streams.html
+
+{{#quiz quizzes/async-05-traits-for-async.toml}}
+

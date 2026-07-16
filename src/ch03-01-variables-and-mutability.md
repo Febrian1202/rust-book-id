@@ -114,3 +114,11 @@ Nah lho sesudah melintasi beragam cara (Now that we’ve explored how variables 
 [data-types]: ch03-02-data-types.html#data-types
 [storing-values-with-variables]: ch02-00-guessing-game-tutorial.html#storing-values-with-variables
 [const-eval]: ../reference/const_eval.html
+
+
+{{#quiz quizzes/ch03-01-variables-and-mutability-sec1-variables.toml}}
+
+{{#quiz quizzes/ch03-01-variables-and-mutability-sec2-constants.toml}}
+
+{{#quiz quizzes/ch03-01-variables-and-mutability-sec3-shadowing.toml}}
+

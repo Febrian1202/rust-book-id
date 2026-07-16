@@ -160,3 +160,6 @@ Fungsi luasan atau (`Our area function is very specific: It only computes the ar
 [dbg]: ../std/macro.dbg.html
 [err]: ch12-06-writing-to-stderr-instead-of-stdout.html
 [attributes]: ../reference/attributes.html
+
+{{#quiz quizzes/ch05-02-example-structs.toml}}
+

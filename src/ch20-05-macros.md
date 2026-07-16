@@ -294,3 +294,6 @@ Kelak (`Next, we’ll put everything we’ve discussed throughout the book into 
 [syn-docs]: https://docs.rs/syn/2.0/syn/struct.DeriveInput.html
 [quote-docs]: https://docs.rs/quote
 [decl]: #declarative-macros-with-macro_rules-for-general-metaprogramming
+
+{{#quiz quizzes/ch19-06-macros.toml}}
+

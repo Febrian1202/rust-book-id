@@ -253,3 +253,9 @@ Ini sebentuk parameter (This is an example of Rust’s memory safety principles 
 [vectors]: ch08-01-vectors.html
 [unrecoverable-errors-with-panic]: ch09-01-unrecoverable-errors-with-panic.html
 [appendix_b]: appendix-02-operators.md
+
+
+{{#quiz quizzes/ch03-02-data-types-sec1-scalar.toml}}
+
+{{#quiz quizzes/ch03-02-data-types-sec2-compound.toml}}
+

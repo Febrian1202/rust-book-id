@@ -308,3 +308,6 @@ Jika (`If you publish the crates in the workspace to crates.io, each crate in th
 Cobalah (`For additional practice, add an add_two crate to this workspace in a similar way as the add_one crate!`)
 
 Sewaktu (`As your project grows, consider using a workspace: It enables you to work with smaller, easier-to-understand components than one big blob of code`). Lantas (`Furthermore, keeping the crates in a workspace can make coordination between crates easier if they are often changed at the same time`).
+
+{{#quiz quizzes/ch14-03-cargo-workspaces.toml}}
+

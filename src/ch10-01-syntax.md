@@ -195,3 +195,6 @@ fn main() {
 </Listing>
 
 Tipe (`The generic Option<T> is replaced with the specific definitions created by the compiler`). Karena (`Because Rust compiles generic code into code that specifies the type in each instance, we pay no runtime cost for using generics`). Sewaktu (`When the code runs, it performs just as it would if we had duplicated each definition by hand`). Operasional (`The process of monomorphization makes Rust’s generics extremely efficient at runtime`).
+
+{{#quiz quizzes/ch10-01-generics.toml}}
+

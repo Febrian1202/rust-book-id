@@ -182,3 +182,6 @@ Pada (_In general, in order to use an `Option<T>` value, you want to have code t
 [IpAddr]: ../std/net/enum.IpAddr.html
 [option]: ../std/option/enum.Option.html
 [docs]: ../std/option/enum.Option.html
+
+{{#quiz quizzes/ch06-01-defining-an-enum.toml}}
+

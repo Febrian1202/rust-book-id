@@ -209,3 +209,6 @@ Glob (The glob operator is often used when testing to bring everything under tes
 [ch14-pub-use]: ch14-02-publishing-to-crates-io.html#exporting-a-convenient-public-api
 [rand]: ch02-00-guessing-game-tutorial.html#generating-a-random-number
 [writing-tests]: ch11-01-writing-tests.html#how-to-write-tests
+
+{{#quiz quizzes/ch07-04-use.toml}}
+

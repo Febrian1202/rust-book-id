@@ -204,3 +204,10 @@ Menarik ringkas dari rentangan poin paramater (Let’s recap what we’ve discus
 - Rentang di (References must always be valid).
 
 Kelak, jajaran di tipe komponennya (Next, we’ll look at a different kind of reference: slices).
+
+{{#quiz quizzes/ch04-02-references-sec1-basics.toml}}
+
+{{#quiz quizzes/ch04-02-references-sec2-perms.toml}}
+
+{{#quiz quizzes/ch04-02-references-sec3-safety.toml}}
+

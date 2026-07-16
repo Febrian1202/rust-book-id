@@ -146,3 +146,6 @@ Masuk (`We’re getting into more complex programs in which operations can fail,
 [validating-references-with-lifetimes]: ch10-03-lifetime-syntax.html#validating-references-with-lifetimes
 [access]: #accessing-values-in-a-hash-map
 [traits]: ch10-02-traits.html
+
+{{#quiz quizzes/ch08-03-hashmap.toml}}
+

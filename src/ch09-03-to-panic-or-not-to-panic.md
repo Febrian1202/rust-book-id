@@ -89,3 +89,6 @@ Sistem (`Rust’s error-handling features are designed to help you write more ro
 Kini (`Now that you’ve seen useful ways that the standard library uses generics with the Option and Result enums, we’ll talk about how generics work and how you can use them in your code`).
 
 [encoding]: ch18-03-oo-design-patterns.html#encoding-states-and-behavior-as-types
+
+{{#quiz quizzes/ch09-03-panic-or-not.toml}}
+

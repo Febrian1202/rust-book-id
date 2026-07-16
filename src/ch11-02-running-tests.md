@@ -123,3 +123,6 @@ Rupa (`The expensive_test function is listed as ignored`). Jikalau (`If we want 
 ```
 
 Fungsionalitas (`By controlling which tests run, you can make sure your cargo test results will be returned quickly`). Jika (`When you’re at a point where it makes sense to check the results of the ignored tests and you have time to wait for the results, you can run cargo test -- --ignored instead`). Terus (`If you want to run all tests whether they’re ignored or not, you can run cargo test -- --include-ignored`).
+
+{{#quiz quizzes/ch11-02-running-tests.toml}}
+

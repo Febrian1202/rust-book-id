@@ -8,6 +8,4 @@ suatu tempat. Dalam bab ini, kita akan membahas:
 - Menggunakan `cargo`, manajer paket dan sistem pembuatan (build system) Rust
 
 
-## Kuis Percobaan
 
-{{#quiz quizzes/example.toml}}

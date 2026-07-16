@@ -152,3 +152,6 @@ Wujud (`Boxes provide only the indirection and heap allocation; they don’t hav
 Elemen (`The Box<T> type is a smart pointer because it implements the Deref trait, which allows Box<T> values to be treated like references`). Tatkala (`When a Box<T> value goes out of scope, the heap data that the box is pointing to is cleaned up as well because of the Drop trait implementation`). Kedua (`These two traits will be even more important to the functionality provided by the other smart pointer types we’ll discuss in the rest of this chapter`). Mari (`Let’s explore these two traits in more detail`).
 
 [trait-objects]: ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior
+
+{{#quiz quizzes/ch15-01-box.toml}}
+

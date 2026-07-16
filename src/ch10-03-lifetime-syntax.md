@@ -365,3 +365,8 @@ Sadar (`Believe it or not, there is much more to learn on the topics we discusse
 [references-and-borrowing]: ch04-02-references-and-borrowing.html#references-and-borrowing
 [string-slices-as-parameters]: ch04-03-slices.html#string-slices-as-parameters
 [reference]: ../reference/trait-bounds.html
+
+{{#quiz quizzes/ch10-03-lifetimes-sec1.toml}}
+
+{{#quiz quizzes/ch10-03-lifetimes-sec2.toml}}
+

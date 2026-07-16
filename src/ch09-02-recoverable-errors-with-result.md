@@ -306,3 +306,8 @@ Kini (`Now that we’ve discussed the details of calling panic! or returning Res
 [handle_failure]: ch02-00-guessing-game-tutorial.html#handling-potential-failure-with-result
 [trait-objects]: ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior
 [termination]: ../std/process/trait.Termination.html
+
+{{#quiz quizzes/ch09-02-recoverable-errors-sec1.toml}}
+
+{{#quiz quizzes/ch09-02-recoverable-errors-sec2.toml}}
+

@@ -279,3 +279,6 @@ Maju (`Next, we’ll look at patterns, which are another of Rust’s features th
 
 [more-info-than-rustc]: ch09-03-to-panic-or-not-to-panic.html#cases-in-which-you-have-more-information-than-the-compiler
 [macros]: ch20-05-macros.html#macros
+
+{{#quiz quizzes/ch17-03-oo-design-patterns.toml}}
+

@@ -167,3 +167,6 @@ Jika (`If this chapter has piqued your interest and you want to implement your o
 Maju (`Next, we’ll talk about concurrency in Rust. You’ll even learn about a few new smart pointers`).
 
 [nomicon]: ../nomicon/index.html
+
+{{#quiz quizzes/ch15-06-reference-cycles.toml}}
+

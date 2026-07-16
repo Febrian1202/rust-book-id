@@ -144,3 +144,8 @@ Tentunya (_But structs aren’t the only way you can create custom types: Let’
 [trait-objects]: ch18-02-trait-objects.md
 [public]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html#exposing-paths-with-the-pub-keyword
 [modules]: ch07-02-defining-modules-to-control-scope-and-privacy.html
+
+{{#quiz quizzes/ch05-03-method-syntax-sec1.toml}}
+
+{{#quiz quizzes/ch05-03-method-syntax-sec2.toml}}
+

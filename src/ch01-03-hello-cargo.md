@@ -259,3 +259,7 @@ Rust, lihat Bab 3 dan kemudian kembali ke Bab 2.
 [toml]: https://toml.io
 [appendix-e]: appendix-05-editions.html
 [cargo]: https://doc.rust-lang.org/cargo/
+
+
+{{#quiz quizzes/ch01-03-hello-cargo.toml}}
+

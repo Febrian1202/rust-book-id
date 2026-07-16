@@ -354,3 +354,6 @@ Telah (`Now that you know several ways to write tests, let’s look at what is h
 [derivable-traits]: appendix-03-derivable-traits.html
 [doc-comments]: ch14-02-publishing-to-crates-io.html#documentation-comments-as-tests
 [paths-for-referring-to-an-item-in-the-module-tree]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html
+
+{{#quiz quizzes/ch11-01-writing-tests.toml}}
+

@@ -305,3 +305,6 @@ Sistem (`This newtype pattern is also useful even when traits are not involved`)
 [traits]: ch10-02-traits.html
 [smart-pointer-deref]: ch15-02-deref.html#treating-smart-pointers-like-regular-references
 [tuple-structs]: ch05-01-defining-structs.html#creating-different-types-with-tuple-structs
+
+{{#quiz quizzes/ch19-03-advanced-traits.toml}}
+

@@ -148,3 +148,8 @@ Ada (`There’s one more situation involving pub that we haven’t covered, and 
 [pub]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html#exposing-paths-with-the-pub-keyword
 [api-guidelines]: https://rust-lang.github.io/api-guidelines/
 [ch12]: ch12-00-an-io-project.html
+
+{{#quiz quizzes/ch07-03-paths-sec1.toml}}
+
+{{#quiz quizzes/ch07-03-paths-sec2.toml}}
+

@@ -187,3 +187,6 @@ Perkara (`The third case is trickier: Rust will also coerce a mutable reference 
 
 [impl-trait]: ch10-02-traits.html#implementing-a-trait-on-a-type
 [tuple-structs]: ch05-01-defining-structs.html#creating-different-types-with-tuple-structs
+
+{{#quiz quizzes/ch15-02-deref.toml}}
+

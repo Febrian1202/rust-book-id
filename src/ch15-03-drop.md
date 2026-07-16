@@ -81,3 +81,6 @@ Pengguna (`You can use code specified in a Drop trait implementation in many way
 Anda (`You also don’t have to worry about problems resulting from accidentally cleaning up values still in use: The ownership system that makes sure references are always valid also ensures that drop gets called only once when the value is no longer being used`).
 
 Kini (`Now that we’ve examined Box<T> and some of the characteristics of smart pointers, let’s look at a few other smart pointers defined in the standard library`).
+
+{{#quiz quizzes/ch15-03-drop.toml}}
+

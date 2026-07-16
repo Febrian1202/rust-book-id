@@ -158,3 +158,8 @@ Silahkan (Let’s move on to the next collection type: `String`!)
 [nomicon]: ../nomicon/vec/vec.html
 [vec-api]: ../std/vec/struct.Vec.html
 [deref]: ch15-02-deref.html#following-the-pointer-to-the-value-with-the-dereference-operator
+
+{{#quiz quizzes/ch08-01-vec-sec1.toml}}
+
+{{#quiz quizzes/ch08-01-vec-sec2.toml}}
+

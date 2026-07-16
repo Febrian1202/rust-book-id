@@ -306,3 +306,8 @@ Operasional (`A yank does not delete any code`). Malahan (`It cannot, for exampl
 
 [spdx]: https://spdx.org/licenses/
 [semver]: https://semver.org/
+
+{{#quiz quizzes/ch14-02-publishing-to-crates-io-sec1.toml}}
+
+{{#quiz quizzes/ch14-02-publishing-to-crates-io-sec2.toml}}
+

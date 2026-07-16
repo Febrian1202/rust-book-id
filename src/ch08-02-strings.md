@@ -301,3 +301,8 @@ Rangkuman (`To summarize, strings are complicated`). Tipe (`Different programmin
 Beruntungnya (`The good news is that the standard library offers a lot of functionality built off the String and &str types to help handle these complex situations correctly`). Coba (`Be sure to check out the documentation for useful methods like contains for searching in a string and replace for substituting parts of a string with another string`).
 
 Jelajahi (`Let’s switch to something a bit less complex: hash maps!`)
+
+{{#quiz quizzes/ch08-02-string-sec1.toml}}
+
+{{#quiz quizzes/ch08-02-string-sec2.toml}}
+

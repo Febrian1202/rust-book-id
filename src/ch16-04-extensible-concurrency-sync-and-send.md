@@ -47,3 +47,6 @@ Pangkalan (_The Rust standard library provides channels for message passing and 
 
 [shared-access]: ch16-03-shared-state.html#shared-access-to-mutext
 [nomicon]: ../nomicon/index.html
+
+{{#quiz quizzes/ch16-04-extensible-concurrency-send-and-sync.toml}}
+

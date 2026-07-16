@@ -33,3 +33,6 @@ Lantas (_Here, we have a package that only contains `src/main.rs`, meaning it on
 [basics]: ch01-02-hello-world.html#rust-program-basics
 [modules]: ch07-02-defining-modules-to-control-scope-and-privacy.html
 [rand]: ch02-00-guessing-game-tutorial.html#generating-a-random-number
+
+{{#quiz quizzes/ch07-01-packages-and-crates.toml}}
+

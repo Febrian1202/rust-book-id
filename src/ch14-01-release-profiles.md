@@ -48,3 +48,6 @@ opt-level = 1
 Program (`This code overrides the default setting of 0`). Nanti (`Now when we run cargo build, Cargo will use the defaults for the dev profile plus our customization to opt-level`). Karena (`Because we set opt-level to 1, Cargo will apply more optimizations than the default, but not as many as in a release build`).
 
 Bila (`For the full list of configuration options and defaults for each profile, see Cargo’s documentation`).
+
+{{#quiz quizzes/ch14-01-release-profiles.toml}}
+

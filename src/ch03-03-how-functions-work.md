@@ -165,3 +165,8 @@ Menghidupkan komponen paramater ini menghasilkan dan mencuatkan (`Running this c
 ```
 
 Tipe peringatan dari galat yang spesifik ini rupa-rupanya (The main error message, mismatched types, reveals the core issue with this code), (`mismatched types`), menyikap dalang sesungguhnya di paramater (core issue with this code). Rancangan dari tipe parameter ini (The definition of the function plus_one says that it will return an i32, but statements don’t evaluate to a value, which is expressed by (), the unit type) per-pendefinisian ragam fungsi di entitas paramater komponen di `plus_one` merujuk dan mencatat (`it will return an i32`), namun di rupa wujud parameter tipe (`statements don’t evaluate to a value`), direpresentasikan (expressed by ()), paramater tipe wujud *unit type*. Dengan begitu tak lantas satupun diserap kembali nilai opernya baliknya (Therefore, nothing is returned, which contradicts the function definition and results in an error), wujud dari operasional tersebut menumbuk perentetan rupa rancangan dari paramater entitas tipe (function definition and results in an error). Menghadapi di (In this output, Rust provides a message to possibly help rectify this issue: It suggests removing the semicolon, which would fix the error) pangkalan luaran ini, mesin (Rust) mengamini pencerahan dengan pertolongan saran bantuan demi memperbaiki kecacatan sistem atau (rectify this issue): Yakni, mesin komputasinya sangat mengharap pendeletan atau penghapusan rupa komponen bertipe atau wujud (removing the semicolon), hal demikian kelak mampu menjadi pamungkas dari galatnya atau (`fix the error`).
+
+{{#quiz quizzes/ch03-03-functions-sec1-parameters.toml}}
+
+{{#quiz quizzes/ch03-03-functions-sec2-expressions.toml}}
+

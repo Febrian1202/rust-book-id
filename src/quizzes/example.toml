@@ -1,6 +1,0 @@
-[[questions]]
-type = "MultipleChoice"
-prompt.prompt = "Siapa pembuat Rust?"
-prompt.distractors = ["Bjarne Stroustrup", "Guido van Rossum", "Dennis Ritchie"]
-answer.answer = "Graydon Hoare"
-id = "c4b2b491-4f42-4ec6-95f0-63d39c64fb50"

@@ -103,3 +103,6 @@ Keluaran (`In the output in Listing 9-2, line 6 of the backtrace points to the l
 Kembali (`We’ll come back to panic! and when we should and should not use panic! to handle error conditions in the "To panic! or Not to panic!" section later in this chapter`). Lantas (`Next, we’ll look at how to recover from an error using Result`).
 
 [to-panic-or-not-to-panic]: ch09-03-to-panic-or-not-to-panic.html#to-panic-or-not-to-panic
+
+{{#quiz quizzes/ch09-01-panic.toml}}
+

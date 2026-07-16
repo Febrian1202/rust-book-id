@@ -53,3 +53,6 @@ Alat (`Rust complains that it doesn’t make sense to use let...else with an irr
 Maka (`For this reason, match arms must use refutable patterns, except for the last arm, which should match any remaining values with an irrefutable pattern`). Rust (`Rust allows us to use an irrefutable pattern in a match with only one arm, but this syntax isn’t particularly useful and could be replaced with a simpler let statement`).
 
 Telah (`Now that you know where to use patterns and the difference between refutable and irrefutable patterns, let’s cover all the syntax we can use to create patterns`).
+
+{{#quiz quizzes/ch18-02-refutability.toml}}
+

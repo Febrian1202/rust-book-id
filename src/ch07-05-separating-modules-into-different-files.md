@@ -77,3 +77,6 @@ Fitur (`Rust lets you split a package into multiple crates and a crate into modu
 Pergeseran (In the next chapter, we’ll look at some collection data structures in the standard library that you can use in your neatly organized code).
 
 [paths]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html
+
+{{#quiz quizzes/ch07-05-files.toml}}
+

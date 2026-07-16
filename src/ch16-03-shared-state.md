@@ -138,3 +138,6 @@ Detail (`Another detail to note is that Rust can’t protect you from all kinds 
 Kami (`We’ll round out this chapter by talking about the Send and Sync traits and how we can use them with custom types`).
 
 [atomic]: ../std/sync/atomic/index.html
+
+{{#quiz quizzes/ch16-03-shared-state.toml}}
+

@@ -263,3 +263,6 @@ Usai (`We’ve explored how to use message passing to send data between futures,
 [if-let]: ch06-03-if-let.html
 [capture-or-move]: ch13-01-closures.html#capturing-references-or-moving-ownership
 [move-threads]: ch16-01-threads.html#using-move-closures-with-threads
+
+{{#quiz quizzes/async-02-concurrency-with-async.toml}}
+

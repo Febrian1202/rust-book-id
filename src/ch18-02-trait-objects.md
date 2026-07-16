@@ -133,3 +133,6 @@ Manakala (`When we use trait objects, Rust must use dynamic dispatch`). Mesin (`
 [performance-of-code-using-generics]: ch10-01-syntax.html#performance-of-code-using-generics
 [dynamically-sized]: ch20-03-advanced-types.html#dynamically-sized-types-and-the-sized-trait
 [dyn-compatibility]: https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility
+
+{{#quiz quizzes/ch17-02-trait-objects.toml}}
+

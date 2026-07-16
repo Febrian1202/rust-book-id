@@ -175,3 +175,6 @@ Selanjutnya (`Next, we’ll talk about functions and closures!`)
 [the-match-control-flow-construct]: ch06-02-match.html#the-match-control-flow-construct
 [using-trait-objects-to-abstract-over-shared-behavior]: ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior
 [newtype]: ch20-02-advanced-traits.html#implementing-external-traits-with-the-newtype-pattern
+
+{{#quiz quizzes/ch19-04-advanced-types.toml}}
+
