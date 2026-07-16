@@ -1,19 +1,19 @@
 ## Mendefinisikan dan Membuat Instans Struct (Instantiating Structs)
 
 Struct itu mirip dengan tuple yang telah dibahas pada bagian ["Tipe Tuple"][tuples]<!--
-ignore -->, dalam hal keduanya menyimpan beberapa nilai terkait. Sama seperti tuple,
+ignore -->, dalam hal keduanya menyimpan beberapa nilai yang saling terkait. Sama seperti tuple,
 potongan-potongan penyusun struct bisa memiliki tipe data yang berbeda-beda. Berbeda dengan tuple, pada struct
-Anda akan menamai setiap potongan data tersebut sehingga jelas apa makna nilainya. Menambahkan nama-nama
-ini berarti bahwa struct jauh lebih fleksibel ketimbang tuple: Anda tak harus berpatokan
+Anda akan menamai setiap potongan data tersebut sehingga makna dari nilainya menjadi jelas. Menambahkan nama-nama
+ini berarti bahwa struct jauh lebih fleksibel ketimbang tuple: Anda tak harus bergantung
 pada urutan data untuk menentukan atau pun mengakses tiap nilai pada suatu instans (instance).
 
-Untuk mendefinisikan sebuah struct, kita mengetikkan keyword `struct` dan menamai keseluruhan struct tersebut. Sebuah
-nama struct sebaiknya mendeskripsikan signifikansi rupa-rupa potongan data yang
-dikelompokkan tersebut. Lantas, di balik tanda kurung kurawal, kita mendefinisikan nama dan tipe bagi
-potongan data, yang mana ini kita sebut sebagai _fields_ (kolom/medan/bidang). Sebagai misal, Listing 5-1 memperlihatkan
-struct yang menampung informasi seputar sebuah akun pengguna (user account).
+Untuk mendefinisikan sebuah struct, kita mengetikkan kata kunci (`keyword`) `struct` dan memberikan nama untuk keseluruhan struct tersebut. Sebuah
+nama struct sebaiknya mendeskripsikan kegunaan atau makna dari rupa-rupa potongan data yang
+dikelompokkan tersebut. Lantas, di dalam tanda kurung kurawal, kita mendefinisikan nama dan tipe data bagi
+tiap potongan data, yang mana hal ini kita sebut sebagai _fields_ (kolom/bidang). Sebagai misal, Listing 5-1 memperlihatkan
+sebuah struct yang menampung informasi terkait sebuah akun pengguna (user account).
 
-<Listing number="5-1" file-name="src/main.rs" caption="Sebuah definsi struct dari tipe `User`">
+<Listing number="5-1" file-name="src/main.rs" caption="Sebuah definisi struct dari tipe `User`">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-01/src/main.rs:here}}
@@ -21,15 +21,15 @@ struct yang menampung informasi seputar sebuah akun pengguna (user account).
 
 </Listing>
 
-Untuk memanfaatkan sebuah struct seusai kita mendefinisikannya, kita mencipta _instance_ (instans/perwujudan nyata) dari tipe struct tersebut
-lewat penspesifikasian nilai-nilai konkret (concrete values) untuk masing-masing bidang/kolom (*fields*). Kita menciptakan suatu *instance* dengan
-menuliskan nama bagi struct tersebut lalu membubuhkan tanda kurung kurawal pembungkus dari sepasang penamaan _`key:
-value`_ (kunci: nilai), di mana parameternya *keys* memegang dan sebagai nama untuk rupa *fields* dan rupa _values_-nya ialah berwujud parameter
-data atau nilai yang hendak kita isikan / simpan ke rentangan wujud *fields* terkait tersebut. Pemrogram tak harus menspesifikasikan kolom/bidang
-dalam pangkalan urutan serupa dari yang telah kita peruntukkan sewaktu mendeklarasikannya di wujud tipe rentang *struct*. Secara bahasanya (_In other words_), rupa parameter tipe (_the struct definition is like a general template for the type, and instances fill in that template with particular data to create values of the type_). Untuk misal
-rentang tipe wujud ini, kami mampu mendaftarkan wujud satu _user_ khusus (_declare a particular user as shown in Listing 5-2_).
+Untuk memanfaatkan sebuah struct seusai kita mendefinisikannya, kita membuat sebuah _instance_ (instans/wujud percontohan) dari tipe struct tersebut
+lewat penspesifikasian nilai-nilai nyata (concrete values) untuk masing-masing *fields* (kolom). Kita menciptakan suatu *instance* dengan
+menuliskan nama dari struct tersebut lalu membubuhkan tanda kurung kurawal pembungkus dari sepasang penamaan _`key:
+value`_ (kunci: nilai), di mana parameternya (keys) adalah nama-nama *fields* dan rupa _values_-nya ialah berwujud nilai
+data yang hendak kita simpan ke dalam *fields* terkait tersebut. Kita tidak diharuskan menspesifikasikan nama-nama *fields* tersebut
+dalam urutan yang sama persis dengan urutan sewaktu kita mendeklarasikannya di definisi *struct*. Dengan kata lain (_In other words_), definisi tipe struct (*the struct definition*) bertindak layaknya templat rancangan umum bagi suatu tipe, dan tiap-tiap *instances* (instans) mengisi templat rancangan tersebut dengan data-data khusus guna melahirkan nilai (values) yang utuh dari tipe tersebut. Sebagai permisalan
+dari bentuk rancangan tipe ini, kita bisa mendeklarasikan data seorang pengguna tertentu (*declare a particular user*) seperti yang ditunjukkan di Listing 5-2.
 
-<Listing number="5-2" file-name="src/main.rs" caption="Melahirkan rupa wujud instans (_Creating an instance of the User struct_)">
+<Listing number="5-2" file-name="src/main.rs" caption="Menciptakan sebuah instans dari tipe `User` struct">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-02/src/main.rs:here}}
@@ -37,9 +37,9 @@ rentang tipe wujud ini, kami mampu mendaftarkan wujud satu _user_ khusus (_decla
 
 </Listing>
 
-Meretas dan mengakses data nilai spesifik dari dalam struct, parameter pengoperasiannya memakai (_dot notation_) atau wujud rupa penanda titik. Penggambarannya (_For example, to access this user’s email address, we use `user1.email`_). Apabila wujud parameternya (If the instance is mutable, we can change a value by using the dot notation and assigning into a particular field). (Listing 5-3 shows how to change the value in the email field of a mutable User instance).
+Untuk memperoleh sebuah nilai spesifik dari dalam struct, kita mendayagunakan (*dot notation*) atau wujud notasi titik. Sebagai peragaan (_For example, to access this user’s email address_), kita bisa memakai sintaks `user1.email`. Apabila wujud *instance*-nya (*If the instance is mutable*), kita diperkenankan untuk merubah nilai dari parameter yang ada (change a value by using the dot notation and assigning into a particular field). Di Listing 5-3 akan menunjukan (shows how to change the value in the email field of a mutable User instance).
 
-<Listing number="5-3" file-name="src/main.rs" caption="Mengganti paramater nilai dari _field_ atau kolom nama (email field of a User instance)">
+<Listing number="5-3" file-name="src/main.rs" caption="Mengganti nilai dari sebuah *email field* (kolom e-mail) pada sebuah tipe instans yang bersifat *mutable* (User instance)">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-03/src/main.rs:here}}
@@ -47,11 +47,11 @@ Meretas dan mengakses data nilai spesifik dari dalam struct, parameter pengopera
 
 </Listing>
 
-Awasi (_Note that the entire instance must be mutable; Rust doesn’t allow us to mark only certain fields as mutable_). Rentangan tataan fungsional paramaternya lantas wujudnya seperti (_As with any expression, we can construct a new instance of the struct as the last expression in the function body to implicitly return that new instance_).
+Satu hal yang patut diawasi (_Note that the entire instance must be mutable_), Anda tak diperkenankan hanya menandai (_Rust doesn’t allow us to mark only certain fields as mutable_). Layaknya tataan dalam berbagai ekspresi lainnya (_As with any expression, we can construct a new instance of the struct as the last expression in the function body to implicitly return that new instance_).
 
-Koding di (Listing 5-4 shows a `build_user` function that returns a `User` instance with the given email and username). Wujud dan paramater di tipe (`The active field gets the value true, and the sign_in_count gets a value of 1`).
+Koding di (Listing 5-4) menunjukkan rupa sebuah fungsi (`build_user`) yang melontarkan tipe balikan wujud (_returns a `User` instance with the given email and username_). Adapun tipe paramater data lainnya yaitu (`The active field gets the value true, and the sign_in_count gets a value of 1`).
 
-<Listing number="5-4" file-name="src/main.rs" caption="Sebidang (A `build_user` function that takes an email and username and returns a `User` instance)">
+<Listing number="5-4" file-name="src/main.rs" caption="Sebuah fungsi (`build_user` function) yang menelan argumen berupa nilai email dan username lantas ia membalikkan tipe (returns a `User` instance)">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-04/src/main.rs:here}}
@@ -59,7 +59,7 @@ Koding di (Listing 5-4 shows a `build_user` function that returns a `User` insta
 
 </Listing>
 
-Jajaran tipe di parameternya wajar bila (_It makes sense to name the function parameters with the same name as the struct fields, but having to repeat the email and username field names and variables is a bit tedious_). Apabila (_If the struct had more fields, repeating each name would get even more annoying_). Untungnya (_Luckily, there’s a convenient shorthand!_)
+Memberikan penamaan bagi parameter fungsi (function parameters) sama persis dengan wujud penamaan _struct fields_-nya, sungguh dirasa wajar (makes sense), namun menuntut kita melakukan hal repetitif pada parameter (_having to repeat the email and username field names and variables is a bit tedious_). Apabila struktur datanya (_If the struct had more fields_), kegiatan menjejer penulisan setiap namanya berpotensi lebih bikin muak (_repeating each name would get even more annoying_). Syukurnya, (*Luckily, there’s a convenient shorthand!*) (terdapat pintasan nyaman yang praktis).
 
 <!-- Old headings. Do not remove or links may break. -->
 
@@ -67,9 +67,9 @@ Jajaran tipe di parameternya wajar bila (_It makes sense to name the function pa
 
 ### Mendayagunakan Fitur Pintasan Field Init (Using the Field Init Shorthand)
 
-Disebabkan karena tataan (Because the parameter names and the struct field names are exactly the same in Listing 5-4, we can use the field init shorthand syntax to rewrite `build_user` so that it behaves exactly the same but doesn’t have the repetition of `username` and `email`, as shown in Listing 5-5).
+Dikarenakan penamaan parameter argumen dan nama struktur *field* (struct field names) adalah sama persis pada Listing 5-4, kita bisa menggunakan sintaks pintasan penulisan (field init shorthand syntax). Kita bisa menulis ulang `build_user` agar ia bekerja dengan cara yang sama persis tanpa perlu menduplikasi penulisan `username` dan `email`. Contoh penerapannya bisa disimak pada Listing 5-5.
 
-<Listing number="5-5" file-name="src/main.rs" caption="Rupa bentuk (A `build_user` function that uses field init shorthand because the `username` and `email` parameters have the same name as struct fields)">
+<Listing number="5-5" file-name="src/main.rs" caption="Fungsi `build_user` yang mendayagunakan fitur *field init shorthand* karena parameter `username` dan `email`-nya bernama sama persis dengan nama-nama pada field *struct*-nya">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-05/src/main.rs:here}}
@@ -77,7 +77,7 @@ Disebabkan karena tataan (Because the parameter names and the struct field names
 
 </Listing>
 
-Rentangan paramater (_Here, we’re creating a new instance of the `User` struct, which has a field named `email`_). Programer (We want to set the `email` field’s value to the value in the `email` parameter of the `build_user` function). Disebabkan (_Because the `email` field and the `email` parameter have the same name, we only need to write `email` rather than `email: email`_).
+Di sini, kita membuat sebuah instans baru dari struct `User`, yang memuat kolom (*field*) bernama `email`. Kita hendak menargetkan nilai dari kolom `email` agar diisi dari nilai parameter `email` yang ada di fungsi `build_user`. Karena nama kolom `email` dan nama parameter `email` adalah persis sama, kita cukup menuliskan `email` saja alih-alih menuliskannya secara repetitif sebagai `email: email`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
@@ -85,11 +85,11 @@ Rentangan paramater (_Here, we’re creating a new instance of the `User` struct
 
 ### Melahirkan Instans via Sintaks Struct Update (Creating Instances with Struct Update Syntax)
 
-Kerap sangat terbantu tipe rancangan (It’s often useful to create a new instance of a struct that includes most of the values from another instance of the same type, but changes some of them). Programer (You can do this using struct update syntax).
+Kerap kali kita merasa sangat terbantu jika bisa melahirkan instans struct baru yang memuat sebagian besar nilai dari instans lainnya yang bertipe sepadan, namun dengan segelintir modifikasi dari nilai aslinya. Anda dimampukan melakukan ini dengan menggunakan sintaks _struct update_.
 
-Di parameter (First, in Listing 5-6 we show how to create a new `User` instance in `user2` in the regular way, without the update syntax). Lantas kami atur (We set a new value for `email` but otherwise use the same values from `user1` that we created in Listing 5-2).
+Pertama-tama, di dalam Listing 5-6 kita mempertunjukkan cara kuno dalam membuat instance `User` baru pada variabel `user2` yang menggunakan cara reguler, tanpa bantuan sintaks pembaruan (update syntax). Kita atur nilai baru untuk pengisian `email` sembari menyedot sisa *value* (nilai) dari instans `user1` yang telah kita ciptakan dari Listing 5-2 sebelumnya.
 
-<Listing number="5-6" file-name="src/main.rs" caption="Pembangkitan (Creating a new `User` instance using all but one of the values from `user1`)">
+<Listing number="5-6" file-name="src/main.rs" caption="Menciptakan sebuah tipe *instance* bernama `user2` dengan menyalin keseluruhan nilainya dari `user1` terkecuali pada satu nilai modifikasinya">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-06/src/main.rs:here}}
@@ -97,9 +97,9 @@ Di parameter (First, in Listing 5-6 we show how to create a new `User` instance 
 
 </Listing>
 
-Berbalut sintaks paramater dari (_Using struct update syntax, we can achieve the same effect with less code, as shown in Listing 5-7_). Tipe fungsional (_The syntax `..` specifies that the remaining fields not explicitly set should have the same value as the fields in the given instance_).
+Berbalut sintaks *struct update*, efek penciptaan nilai yang sama tersebut bisa terlahir dengan barisan kode yang jauh lebih sedikit, layaknya dipamerkan di Listing 5-7. Simbol `..` mensyaratkan bahwasanya sisa *fields* yang tidak di set nilainya secara implisit maka mereka wajib mencaplok atau mewarisi pengisian nilai *fields*-nya dari nilai yang disuplai di wujud instans tersebut.
 
-<Listing number="5-7" file-name="src/main.rs" caption="Mendayagunakan (Using struct update syntax to set a new `email` value for a `User` instance but to use the rest of the values from `user1`)">
+<Listing number="5-7" file-name="src/main.rs" caption="Mendayagunakan sintaks *struct update* untuk menarget penempatan nilai `email` terbarukan buat instans variabel `user2` kendati masih mewarisi semua sisa nilai milik `user1`">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-07/src/main.rs:here}}
@@ -107,9 +107,9 @@ Berbalut sintaks paramater dari (_Using struct update syntax, we can achieve the
 
 </Listing>
 
-Parameter (_The code in Listing 5-7 also creates an instance in `user2` that has a different value for `email` but has the same values for the `username`, `active`, and `sign_in_count` fields from `user1`_). Tipe rentangan (The `..user1` must come last to specify that any remaining fields should get their values from the corresponding fields in `user1`, but we can choose to specify values for as many fields as we want in any order, regardless of the order of the fields in the struct’s definition).
+Baris kode pada Listing 5-7 juga bertugas menciptakan sebuah *instance* di varibel `user2` di mana di dalamnya mengantongi nilai spesifik pada isian `email`-nya sendiri akan tetapi ia punya kemiripan seratus persen dalam memuat isi untuk *fields* pada isian `username`, `active`, serta `sign_in_count` layaknya nilai bawaan kepunyaan di instans `user1`. Karakter wujud sintaks perawakan awalan titik ganda `..user1` mutlak harus dibaringkan atau di posisikan secara *trailing* (akhir) sebagai pamungkas agar spesifikasi penyalinan bagi isian nilai sembarang fields dari rupa `user1` bisa mewarisinya, tapi walau disyaratkan wajib harus ditaruh di belakangan kita tetap saja diperbolehkan menjejer barisan pengisian kolom pada urutan bebas tak teratur acak apapun sewaktu penataan *struct*-nya dirumuskan.
 
-Camkan jikalau (Note that the struct update syntax uses `=` like an assignment; this is because it moves the data, just as we saw in the "Variables and Data Interacting with Move" section). Perumpamaan (In this example, we can no longer use `user1` after creating `user2` because the `String` in the `username` field of `user1` was moved into `user2`). Andai koder menyerahkan (If we had given `user2` new `String` values for both `email` and `username`, and thus only used the `active` and `sign_in_count` values from `user1`, then `user1` would still be valid after creating `user2`). Jajaran (Both `active` and `sign_in_count` are types that implement the `Copy` trait, so the behavior we discussed in the "Stack-Only Data: Copy" section would apply). Lantas juga (We can also still use `user1.email` in this example, because its value was not moved out of `user1`).
+Mohon dicamkan bahwasanya rupa _struct update syntax_ ini mendayagunakan perlambangan operasi tanda sama-dengan `=` layaknya proses *assignment* (penugasan) biasa; mekanisme dari proses sistem rentangan internal tipe wujud ekosistem nilai fungsional perlakuan ini menyebabkan operasi pemindahan kepemilikan lantas *move* (*just as we saw in the "Variables and Data Interacting with Move" section*). Di permisalan ini, kelak paska diciptakannya bentuk tipe instans variabel rupa dari wujud perawakan tipe komponen untuk tipe perawakan pada nilai parameter pangkalan (we can no longer use `user1` after creating `user2` because the `String` in the `username` field of `user1` was moved into `user2`). Andai programer meracik penataan komponen (If we had given `user2` new `String` values for both `email` and `username`), otomatis perlakuan tersebut membuat rentang hanya sebatas memanfaatkan rupa (and thus only used the `active` and `sign_in_count` values from `user1`). Olehnya itu (_then `user1` would still be valid after creating `user2`_). Parameter kedua isian rupa (_Both `active` and `sign_in_count` are types that implement the `Copy` trait_), alhasil perilaku tatanan data _stack-only_ (_so the behavior we discussed in the "Stack-Only Data: Copy" section would apply_). Koder senantiasa tak dilarang mendayagunakan (_We can also still use `user1.email` in this example, because its value was not moved out of `user1`_).
 
 <!-- Old headings. Do not remove or links may break. -->
 
@@ -117,9 +117,9 @@ Camkan jikalau (Note that the struct update syntax uses `=` like an assignment; 
 
 ### Meretas Tipe Data Berbeda lewat Tuple Structs (Creating Different Types with Tuple Structs)
 
-Aplikasi dari kompilator (Rust also supports structs that look similar to tuples, called _tuple structs_). Paramater (Tuple structs have the added meaning the struct name provides but don’t have names associated with their fields; rather, they just have the types of the fields). Rupa bentuk ini (_Tuple structs are useful when you want to give the whole tuple a name and make the tuple a different type from other tuples, and when naming each field as in a regular struct would be verbose or redundant_).
+Rust juga mendukung tipe struct yang terlihat mirip dengan tuple, tipe ini dinamakan sebagai _tuple structs_. Struct jenis ini memilki kemaknaan ekstra (*added meaning*) melalui penyediaan nama tipe struct-nya, tetapi tidak menamai nilai setiap _fields_-nya; melainkan, ia hanya memberikan tipe datanya secara berurutan. Pendeklarasian tipe data _tuple structs_ sangat berfaedah manakala Anda bermaksud menamai kesatuan *tuple* tersebut menjadi tipe data unik ketimbang tipe *tuples* lainnya, dan dalam situasi di mana penamaan dari tiap masing-masing *fields* (seperti struct pada umumnya) dirasa terlalu berlebihan (_verbose_) atau redundan (_redundant_).
 
-Guna mendaulat wujud tataan (_To define a tuple struct, start with the `struct` keyword and the struct name followed by the types in the tuple_). Misal (For example, here we define and use two tuple structs named `Color` and `Point`):
+Guna mendefinisikan sebuah *tuple struct*, mulailah dengan *keyword* `struct` lantas dibarengi dengan nama tipe struct tersebut dan diikuti dengan tipe-tipe data yang berada di dalamnya (dalam kurung). Sebagai contoh rupa, di sini kita mendefinisikan sekaligus mempraktekkan pemakaian dua *tuple structs* bernama `Color` dan `Point`:
 
 <Listing file-name="src/main.rs">
 
@@ -129,7 +129,7 @@ Guna mendaulat wujud tataan (_To define a tuple struct, start with the `struct` 
 
 </Listing>
 
-Tilik wujud dan rentangan dari (Note that the `black` and `origin` values are different types because they’re instances of different tuple structs). Setiap (Each struct you define is its own type, even though the fields within the struct might have the same types). Parameter (For example, a function that takes a parameter of type `Color` cannot take a `Point` as an argument, even though both types are made up of three `i32` values). Beranjak dari situ, (Otherwise, tuple struct instances are similar to tuples in that you can destructure them into their individual pieces, and you can use a `.` followed by the index to access an individual value). Kontras dari pangkalan (Unlike tuples, tuple structs require you to name the type of the struct when you destructure them). Tipe (For example, we would write `let Point(x, y, z) = origin;` to destructure the values in the `origin` point into variables named `x`, `y`, and `z`).
+Sadarilah bahwa nilai di variabel `black` dan `origin` berstatus sebagai tipe data yang berbeda, lantaran keduanya terlahir dari *instance* dengan tipe _tuple struct_ yang beda. Setiap *struct* yang Anda definisikan merupakan tipenya masing-masing (_its own type_), kendati ragam tipe di dalam rupa *fields*-nya kemungkinan memuat tipe data yang berbaris identik. Misalkan, sebuah fungsi yang meminta parameter masukan bertipe `Color` niscaya bakal menolak dimasuki instans tipe wujud `Point` sebagai argumennya, sekalipun realitanya kedua tipe tersebut sama-sama diracik dari wujud susunan rupa tiga _value_ `i32`. Selain dari hal perihal itu, wujud perawakan tipe *tuple struct* amat serupa tabiatnya layaknya wujud tuple biasa; contohnya Anda sanggup memecahnya (_destructure_) ke rupa satuan bagian (*individual pieces*), lantas Anda pun leluasa meretas akses menggunakan ekstensi sintaks titik `.` diakhiri letak angka *index*-nya demi menyedot suatu nilai darinya. Bedanya dari sebuah tuple reguler (_Unlike tuples_), wujud rentang perawakan *tuple structs* mensyaratkan kepada Anda menyebutkan tipe wujud *struct* miliknya manakala Anda mengeksekusi (_destructure_). Umpamanya, kita mesti menulis `let Point(x, y, z) = origin;` jika bermaksud membelah nilai-nilai (_destructure the values_) dalam variabel `origin` lantas menyimpannya di penamaan variabel baru bernama `x`, `y`, beserta `z`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
@@ -137,7 +137,7 @@ Tilik wujud dan rentangan dari (Note that the `black` and `origin` values are di
 
 ### Mendefinisikan Tipe Struct Beraliran Unit (Defining Unit-Like Structs)
 
-Koder di (You can also define structs that don’t have any fields!) Penamaan entitas macam rupa begini (These are called _unit-like structs_ because they behave similarly to `()`, the unit type that we mentioned in "The Tuple Type" section). Tipe pangkalan rentangan ini (Unit-like structs can be useful when you need to implement a trait on some type but don’t have any data that you want to store in the type itself). Pangkalan (We’ll discuss traits in Chapter 10). Misal (Here’s an example of declaring and instantiating a unit struct named `AlwaysEqual`):
+Anda juga bisa mendefinisikan *struct* yang tidak memuat _fields_ sama sekali! Tipe data tak ber-_fields_ begini disebut _unit-like structs_ lantaran mereka bertingkah laku mirip rupa tipe unit `()` yang telah kita singgung di porsi bab "Tipe Tuple". Sebuah perawakan dari rancang wujud entitas _unit-like struct_ seringkali amat krusial dan mujarab apabila koder berupaya meng-_implement_ semacam sifat (*trait*) di sebuah *type* tapi dia sebenarnya tiada menghendaki adanya penyimpanan parameter nilai informasi data apapun ke tipe wujud (*store in the type itself*). Porsi bahasan sifat *traits* (_We’ll discuss traits in Chapter 10_) bakal didedahkan kelak. Berikut tertera contoh deklarasi instans *unit struct* beralias wujud nama tipe rupa `AlwaysEqual`:
 
 <Listing file-name="src/main.rs">
 
@@ -147,13 +147,13 @@ Koder di (You can also define structs that don’t have any fields!) Penamaan en
 
 </Listing>
 
-Di rentangan (To define `AlwaysEqual`, we use the `struct` keyword, the name we want, and then a semicolon). Nihil wujud di (No need for curly brackets or parentheses!) Lantas (Then, we can get an instance of `AlwaysEqual` in the `subject` variable in a similar way: using the name we defined, without any curly brackets or parentheses). Bayangkan paramater rupa-rupa di (Imagine that later we’ll implement behavior for this type such that every instance of `AlwaysEqual` is always equal to every instance of any other type, perhaps to have a known result for testing purposes). Kami (We wouldn’t need any data to implement that behavior!) (You’ll see in Chapter 10 how to define traits and implement them on any type, including unit-like structs).
+Untuk men-definisikan `AlwaysEqual`, kita pakai _keyword_ `struct`, disambung dengan nama yang dihendaki, dan ditutup oleh tanda titik koma (`;`). Tak membutuhkan kurung kurawal maupun tanda kurung biasa! Setelah itu, kita lantas meracik perwujudan (instance) tipe parameter dari `AlwaysEqual` lantas melabuhkannya ke wadah variabel `subject` melalui jalan serupa: memetik rupa penamaan yang di definisikan, murni tanpa sentuhan ragam *brackets* apapun. Andaikan saja nanti kelak kita menyuntik rancang wujud operasional (behavior) pada entitas bertipe ini semisal mematok kriteria jika ragam segala wujud nilai instans dari *struct* beralias (AlwaysEqual) bakal wajib dinilai selaku elemen yang takarannya ekuivalen (_always equal_) kepada seluruh (every instance) perbandingan tipe (any other type), boleh jadi buat memenuhi tuntutan eksperimen *testing*. Sungguh tiada paramater masukan data (*We wouldn’t need any data*) untuk mensahkan operasional rupa itu! Koder kelak (You’ll see in Chapter 10) menyelami parameter dan mendalami tatanan operasional *traits* dan mengimplementasikannya pada rupa tipe wujud manapun, utamanya wujud tipe seperti *unit-like structs*.
 
 > ### Ownership untuk Data Struct (Ownership of Struct Data)
 >
-> Mengamati rentangan wujud (In the `User` struct definition in Listing 5-1, we used the owned `String` type rather than the `&str` string slice type). Mempertimbangkan (This is a deliberate choice because we want each instance of this struct to own all of its data and for that data to be valid for as long as the entire struct is valid).
+> Di struktur pendefinisian rupa tipe *struct* wujud entitas (`User`) di dalam Listing 5-1, kita memasang wujud data `String` (dimana entitas tipe miliknya berstatus *owned* / milik penuh) tinimbang memakai rupa tipe untuk rentangan *string slice* semacam tipe data perawakan `&str`. Ini merupakan *deliberate choice* (pilihan sengaja) sebab kita menuntut tiap perawakan wujud instans dari rentangan wujud *struct* tipe data ini mampu berkuasa 100% penuh atas (own all of its data) paramater rentangannya lantas menjadikannya terus berlaku (valid) senyampang masa keabsahan *struct* ini pula valid.
 >
-> Hal yang tak asing buat tipe ini (It’s also possible for structs to store references to data owned by something else, but to do so requires the use of _lifetimes_, a Rust feature that we’ll discuss in Chapter 10). Tipe rupa (_Lifetimes ensure that the data referenced by a struct is valid for as long as the struct is_). Umpamanya (Let’s say you try to store a reference in a struct without specifying lifetimes, like the following in _src/main.rs_; this won’t work):
+> Sangat sah dan mumpuni juga apabila ragam tipe *struct* diracik supaya mampu menampung (*store references*) simpanan untuk nilai rujukan tipe wujud data yang kepemilikannya (*owned*) bersandar ke tipe perawakan data entitas milik orang (lain), akan tetapi upaya ini mensyaratkan pemberdayaan dari paramater perlakuan umur / *lifetimes*, yakni sebentuk sarana pangkalan fungsional bawaan Rust yang (we’ll discuss in Chapter 10). Paramater fungsional alat (_Lifetimes_) ini men-sahkan rupa bahwasannya perawakan tipe rentang rujukan (data referenced) ke paramater *struct* itu tetap absah atau (*valid for as long as the struct is*). Katakanlah (Let’s say) Anda bersikukuh menyisipkan sebuah referensi di dalam _struct_ dengan alfa menjabarkan perawakan spesifikasi untuk (_lifetimes_), rentangan tataan di dalam (_like the following in src/main.rs_) tentu memicu kode untuk berbuat lapor *error*:
 >
 > <Listing file-name="src/main.rs">
 >
@@ -179,7 +179,7 @@ Di rentangan (To define `AlwaysEqual`, we use the `struct` keyword, the name we 
 >
 > </Listing>
 >
-> Alat (The compiler will complain that it needs lifetime specifiers):
+> Sang kompiler bakal ber-argumentasi (The compiler will complain that it needs lifetime specifiers):
 >
 > ```console
 > $ cargo run
@@ -215,7 +215,7 @@ Di rentangan (To define `AlwaysEqual`, we use the `struct` keyword, the name we 
 > error: could not compile `structs` (bin "structs") due to 2 previous errors
 > ```
 >
-> Melangkah (In Chapter 10, we’ll discuss how to fix these errors so that you can store references in structs, but for now, we’ll fix errors like these using owned types like `String` instead of references like `&str`).
+> Di Bab 10 kelak, kita akan membedah jalan keluar menambal perihal _errors_ tipe begini agar rentangan parameter tipe referensimu dapat bernaung ke perawakan *structs*. Namum untuk kurun sementara (_but for now_), kita obati hal galat semacam rupa wujud tipe ini dengan memasang wujud data yang memiliki paramater porsi *owned* misal diwujudkan ke wujud *type* `String`, alih-alih melempar rentang parameter rujukan nilai ke tipe macam `&str`.
 
 <!-- manual-regeneration
 for the error above
@@ -229,4 +229,19 @@ add `> ` before every line -->
 [copy]: ch04-01-what-is-ownership.html#stack-only-data-copy
 
 {{#quiz quizzes/ch05-01-structs.toml}}
+
+
+<!-- manual-regeneration
+for the error above
+after running update-rustc.sh:
+pbcopy < listings/ch05-using-structs-to-structure-related-data/no-listing-02-reference-in-struct/output.txt
+paste above
+add `> ` before every line -->
+
+[tuples]: ch03-02-data-types.html#the-tuple-type
+[move]: ch04-01-what-is-ownership.html#variables-and-data-interacting-with-move
+[copy]: ch04-01-what-is-ownership.html#stack-only-data-copy
+
+{{#quiz quizzes/ch05-01-structs.toml}}
+
 
