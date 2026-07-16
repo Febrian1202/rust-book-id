@@ -1,17 +1,12 @@
-## Appendix B: Operators and Symbols
+## Apendiks B: Operator dan Simbol
 
-This appendix contains a glossary of Rust’s syntax, including operators and
-other symbols that appear by themselves or in the context of paths, generics,
-trait bounds, macros, attributes, comments, tuples, and brackets.
+Apendiks (`This appendix contains a glossary of Rust’s syntax, including operators and other symbols that appear by themselves or in the context of paths, generics, trait bounds, macros, attributes, comments, tuples, and brackets`).
 
-### Operators
+### Operator
 
-Table B-1 contains the operators in Rust, an example of how the operator would
-appear in context, a short explanation, and whether that operator is
-overloadable. If an operator is overloadable, the relevant trait to use to
-overload that operator is listed.
+Tabel (`Table B-1 contains the operators in Rust, an example of how the operator would appear in context, a short explanation, and whether that operator is overloadable`). Bila (`If an operator is overloadable, the relevant trait to use to overload that operator is listed`).
 
-<span class="caption">Table B-1: Operators</span>
+<span class="caption">Tabel B-1: Operators</span>
 
 | Operator                  | Example                                                 | Explanation                                                           | Overloadable?  |
 | ------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- | -------------- |
@@ -72,15 +67,13 @@ overload that operator is listed.
 | <code>&vert;&vert;</code> | <code>expr &vert;&vert; expr</code>                     | Short-circuiting logical OR                                           |                |
 | `?`                       | `expr?`                                                 | Error propagation                                                     |                |
 
-### Non-operator Symbols
+### Simbol Bukan Operator (Non-operator Symbols)
 
-The following tables contain all symbols that don’t function as operators; that
-is, they don’t behave like a function or method call.
+Daftar (`The following tables contain all symbols that don’t function as operators; that is, they don’t behave like a function or method call`).
 
-Table B-2 shows symbols that appear on their own and are valid in a variety of
-locations.
+Tabel (`Table B-2 shows symbols that appear on their own and are valid in a variety of locations`).
 
-<span class="caption">Table B-2: Stand-alone Syntax</span>
+<span class="caption">Tabel B-2: Stand-alone Syntax</span>
 
 | Symbol                                                                 | Explanation                                                            |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -96,10 +89,9 @@ locations.
 | `!`                                                                    | Always-empty bottom type for diverging functions                       |
 | `_`                                                                    | “Ignored” pattern binding; also used to make integer literals readable |
 
-Table B-3 shows symbols that appear in the context of a path through the module
-hierarchy to an item.
+Tabel (`Table B-3 shows symbols that appear in the context of a path through the module hierarchy to an item`).
 
-<span class="caption">Table B-3: Path-Related Syntax</span>
+<span class="caption">Tabel B-3: Path-Related Syntax</span>
 
 | Symbol                                  | Explanation                                                                                                  |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------|
@@ -113,10 +105,9 @@ hierarchy to an item.
 | `type::method(...)`                     | Disambiguating a method call by naming the type for which it’s defined                                       |
 | `<type as trait>::method(...)`          | Disambiguating a method call by naming the trait and type                                                    |
 
-Table B-4 shows symbols that appear in the context of using generic type
-parameters.
+Tabel (`Table B-4 shows symbols that appear in the context of using generic type parameters`).
 
-<span class="caption">Table B-4: Generics</span>
+<span class="caption">Tabel B-4: Generics</span>
 
 | Symbol                         | Explanation                                                                                                                                         |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -129,10 +120,9 @@ parameters.
 | `for<...> type`                | Higher ranked lifetime bounds                                                                                                                       |
 | `type<ident=type>`             | A generic type where one or more associated types have specific assignments (for example, `Iterator<Item=T>`)                                       |
 
-Table B-5 shows symbols that appear in the context of constraining generic type
-parameters with trait bounds.
+Tabel (`Table B-5 shows symbols that appear in the context of constraining generic type parameters with trait bounds`).
 
-<span class="caption">Table B-5: Trait Bound Constraints</span>
+<span class="caption">Tabel B-5: Trait Bound Constraints</span>
 
 | Symbol                        | Explanation                                                                                                                                |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -143,10 +133,9 @@ parameters with trait bounds.
 | `T: ?Sized`                   | Allow generic type parameter to be a dynamically sized type                                                                                |
 | `'a + trait`, `trait + trait` | Compound type constraint                                                                                                                   |
 
-Table B-6 shows symbols that appear in the context of calling or defining
-macros and specifying attributes on an item.
+Tabel (`Table B-6 shows symbols that appear in the context of calling or defining macros and specifying attributes on an item`).
 
-<span class="caption">Table B-6: Macros and Attributes</span>
+<span class="caption">Tabel B-6: Macros and Attributes</span>
 
 | Symbol                                      | Explanation        |
 | ------------------------------------------- | ------------------ |
@@ -157,9 +146,9 @@ macros and specifying attributes on an item.
 | `$(...)...`                                 | Macro repetition   |
 | `ident!(...)`, `ident!{...}`, `ident![...]` | Macro invocation   |
 
-Table B-7 shows symbols that create comments.
+Tabel (`Table B-7 shows symbols that create comments`).
 
-<span class="caption">Table B-7: Comments</span>
+<span class="caption">Tabel B-7: Comments</span>
 
 | Symbol     | Explanation             |
 | ---------- | ----------------------- |
@@ -170,9 +159,9 @@ Table B-7 shows symbols that create comments.
 | `/*!...*/` | Inner block doc comment |
 | `/**...*/` | Outer block doc comment |
 
-Table B-8 shows the contexts in which parentheses are used.
+Tabel (`Table B-8 shows the contexts in which parentheses are used`).
 
-<span class="caption">Table B-8: Parentheses</span>
+<span class="caption">Tabel B-8: Parentheses</span>
 
 | Symbol                   | Explanation                                                                                 |
 | ------------------------ | ------------------------------------------------------------------------------------------- |
@@ -184,18 +173,18 @@ Table B-8 shows the contexts in which parentheses are used.
 | `(type, ...)`            | Tuple type                                                                                  |
 | `expr(expr, ...)`        | Function call expression; also used to initialize tuple `struct`s and tuple `enum` variants |
 
-Table B-9 shows the contexts in which curly brackets are used.
+Tabel (`Table B-9 shows the contexts in which curly brackets are used`).
 
-<span class="caption">Table B-9: Curly Brackets</span>
+<span class="caption">Tabel B-9: Curly Brackets</span>
 
 | Context      | Explanation      |
 | ------------ | ---------------- |
 | `{...}`      | Block expression |
 | `Type {...}` | Struct literal   |
 
-Table B-10 shows the contexts in which square brackets are used.
+Tabel (`Table B-10 shows the contexts in which square brackets are used`).
 
-<span class="caption">Table B-10: Square Brackets</span>
+<span class="caption">Tabel B-10: Square Brackets</span>
 
 | Context                                            | Explanation                                                                                                                   |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |

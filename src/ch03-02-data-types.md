@@ -1,139 +1,86 @@
-## Data Types
+## Tipe Data (Data Types)
 
-Every value in Rust is of a certain _data type_, which tells Rust what kind of
-data is being specified so that it knows how to work with that data. We’ll look
-at two data type subsets: scalar and compound.
+Semua wujud (Every) rupa unsur poin parameter di (value in) pemrograman Rust tercakup / dinaungi wujud satu atribut komponen tertentu dan pasti bentuknya atau _tipe data (data type)_, ini lantas membantu (which tells) alat penterjemah seperti Rust paham model apa bentuk data yang difungsikan di kala berdekatan agar sistem mengerti tentang jalannya cara mengurai serta menangani rupa-rupa elemen ini dengan lancar (what kind of data is being specified so that it knows how to work with that data). Kita kelak bakal menyusuri (We’ll look at) dari kelompok-kelompok kepingan rumpun wujud (*two data type subsets*): _scalar_ serta majemuk / _compound_.
 
-Keep in mind that Rust is a _statically typed_ language, which means that it
-must know the types of all variables at compile time. The compiler can usually
-infer what type we want to use based on the value and how we use it. In cases
-when many types are possible, such as when we converted a `String` to a numeric
-type using `parse` in the [“Comparing the Guess to the Secret
-Number”][comparing-the-guess-to-the-secret-number]<!-- ignore --> section in
-Chapter 2, we must add a type annotation, like this:
+Pelihara selalu pandangan bahwasanya arsitektur Rust ini (*Keep in mind that Rust is a statically typed language*) menonjolkan fitur penekanan keketatan (statically typed), yakni bahwa wajib atas kompilator (which means that it must know the types of all variables) memecahkan dari beragam wujud tipe dari selengkap komponen pengenal data waktu pengerjaan kompilasinya beroperasi (_at compile time_). Rutinnya piranti kompilator pintar (*The compiler can usually*) mendeduksi serta membedah tipe rupa macam (`infer what type`) nilai unsur data yang hendak digunakan menurut hasil wujud besaran `value` beserta apa yang dimanfaatkan oleh penggunanya ke dalamnya (we want to use based on the value and how we use it). Kalau ada banyak kasus pada tipe ragam ganda munculan secara silang-sengkarut sehingga tak gamblang yang mungkin saja bermunculan misal waktu sang programer menukarkan rupa (In cases when many types are possible, such as when we converted a) `String` bertransisi pada besaran (to a numeric type using `parse` in the) tipe rupa yang berwujud ke `parse` seperti tersaji dari bahasan materi ([“Membandingkan Tebakan (Guess) Dengan Angka Rahasia (Secret Number)”][comparing-the-guess-to-the-secret-number]<!-- ignore -->) di (section in)
+Bab 2, sudah pasti keadaannya penggunanya wajib turun gunung mendikte (we must add a type annotation, like this) atau memfasilitasi wujud tipenya sendiri:
 
 ```rust
 let guess: u32 = "42".parse().expect("Not a number!");
 ```
 
-If we don’t add the `: u32` type annotation shown in the preceding code, Rust
-will display the following error, which means the compiler needs more
-information from us to know which type we want to use:
+Seandainya anotasi / penamaan elemen secara manual tak disematkan (: u32 type annotation shown in the preceding code), secara otomasi pihak Rust akan (Rust will display the following error, which means the compiler needs more information from us to know which type we want to use) marah (error) di penampil output dikarenakan piranti pen-tafsir ini butuh bimbingan penjelasan wujud nilai ke arah mana peruntukannya sebelum bergerak :
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/output-only-01-no-type-annotations/output.txt}}
 ```
 
-You’ll see different type annotations for other data types.
+Anda bakal mencermati dari serangkaian penyematan panduan beragam-ragam perkenalan data (You’ll see different type annotations for other data types).
 
-### Scalar Types
+### Tipe Scalar (Scalar Types)
 
-A _scalar_ type represents a single value. Rust has four primary scalar types:
-integers, floating-point numbers, Booleans, and characters. You may recognize
-these from other programming languages. Let’s jump into how they work in Rust.
+Komponen rupa _scalar_ (`A scalar type represents a single value`) berperan buat mendelegasikan perwakilan wujud elemen bertunggal (single value). Ekosistem Rust dilengkapi empat rupa landasan elemen scalar utama, di antaranya ada: parameter angka tak desimal (`integers`), elemen nomer bersistem bilangan rasional titik mengambang (floating-point numbers), wujud rupa nilai pengandaian (Booleans), lalu tipe komponen penampil teks seperti karakter / `characters`. Sangat berpeluang Andapun pernah mendengarnya (You may recognize these from other programming languages) sebelumnya jika bermigrasi dan berpindah dan berkutat dari piranti / lingkungan ranah pemprograman ke sistem koding program berbau selain dari di sini. Mari jajal bersahabat lebih jauh bareng mengintip penerapannya (`Let’s jump into how they work in Rust`).
 
-#### Integer Types
+#### Tipe-Tipe Bilangan Bulat (Integer Types)
 
-An _integer_ is a number without a fractional component. We used one integer
-type in Chapter 2, the `u32` type. This type declaration indicates that the
-value it’s associated with should be an unsigned integer (signed integer types
-start with `i` instead of `u`) that takes up 32 bits of space. Table 3-1 shows
-the built-in integer types in Rust. We can use any of these variants to declare
-the type of an integer value.
+Yang dimaksud (An) bilangan bulat / *integer* ialah besaran ukuran data (is a number) dengan tak diimbubuhi serpihan (without a fractional) nilai rasional / pacahan desimal. Sudah Anda rasakan salah sebuah tipe implementasi komponen pengangkut data dari Chapter 2, lewat pemakaian rupa unsur bertipe `u32`. Deklarasi pembungkus data (This type declaration indicates that the value it’s associated with should be an unsigned integer) ini mengarah menuju pemandatan elemen dan tak menuntut pengenalan / pengidentifikasian rupa-rupa minus plus tanda dan tidak akan mencakup parameter dengan nilai kurang dari 0 dan menempati memori penyimpanannya sejumlah `32 bits` *(tipe komponen yang mencatat hal bersifat pertanda angka / nilai-nilai bilangan tak rasional atau bulat semacam signed integer merujuk tanda tipe depan penyebutan mengawali pakai bentuk `i` alih-alih `u`)*. Tabel 3-1 merunut urutan (shows the built-in) model dari bawaan nilai untuk tipe `integer` dari ekosistem buatan milik kodingan program buatan Rust. Secara leluasanya para programmer berkapasitas mendayagunakan bentuk model (We can use any of these variants to declare) dari entitas manapun di komponen di atas agar kelak bisa dimanfaatkan mendeklarasikan jenis dari bentuk kodingan (the type of an integer value).
 
-<span class="caption">Table 3-1: Integer Types in Rust</span>
+<span class="caption">Tabel 3-1: Ragam Tipe Bilangan Bulat (Integer) di Rust</span>
 
-| Length  | Signed  | Unsigned |
+| Kapasitas (Length) | Bertanda (Signed) | Tak Bertanda (Unsigned) |
 | ------- | ------- | -------- |
 | 8-bit   | `i8`    | `u8`     |
 | 16-bit  | `i16`   | `u16`    |
 | 32-bit  | `i32`   | `u32`    |
 | 64-bit  | `i64`   | `u64`    |
 | 128-bit | `i128`  | `u128`   |
-| Architecture-dependent | `isize` | `usize`  |
+| Bergantung Arsitektur (Architecture-dependent) | `isize` | `usize`  |
 
-Each variant can be either signed or unsigned and has an explicit size.
-_Signed_ and _unsigned_ refer to whether it’s possible for the number to be
-negative—in other words, whether the number needs to have a sign with it
-(signed) or whether it will only ever be positive and can therefore be
-represented without a sign (unsigned). It’s like writing numbers on paper: When
-the sign matters, a number is shown with a plus sign or a minus sign; however,
-when it’s safe to assume the number is positive, it’s shown with no sign.
-Signed numbers are stored using [two’s complement][twos-complement]<!-- ignore
---> representation.
+Segala macam-macam variannya entah bisa diperuntukkan memakai pembubuhan jenis nilai tanda positif-minus plus yang biasa disebut (Each variant can be either signed or) *signed* dan non minus yakni tanpa tandanya (unsigned and has an explicit size).
+Duo kubu _Signed_ maupun _unsigned_ mereferensikan bahwasanya apatah poin elemen datanya dirancang mumpuni menunjang bilangan parameter bermuatan nominal di (refer to whether it’s possible for the number to be negative—in other words) angka rendah atau negatif — bahasanya simpel kalau diterangkan dengan pengertian kalau poin rentetan data perlu ditaruhkan plus-minus pertanda parameter (`whether the number needs to have a sign with it (signed)`) ataupun senantiasa akan dijamin absolut pada poin besaran tinggi yaitu parameter selalu di level positif (`or whether it will only ever be positive and can therefore be represented without a sign (unsigned)`). Konsep pemahamannya begini, persis halnya dengan goresan hitungan angka di permukaan media pena pensil serta (It’s like writing numbers on paper: When the sign matters, a number is shown with a plus sign or a minus sign; however, when it’s safe to assume the number is positive, it’s shown with no sign) secarik bukaan lembar kertasan. Dimana ada nilai plus ditonjolkannya pakai pengerjaan parameter berlogo, biarpun seringkali apabila dipahami akan kondisinya nilai yang ada senantiasa di (positive), lazim disematkannya ya kosongan murni gak bertanda.
+Kapasitas pada rentang besaran muatan *Signed numbers* tersimpan bermodalkan perhitungan struktur (stored using) dua penyusun komplemen angka basis ([two’s complement][twos-complement]<!-- ignore --> representation).
 
-Each signed variant can store numbers from −(2<sup>n − 1</sup>) to 2<sup>n −
-1</sup> − 1 inclusive, where _n_ is the number of bits that variant uses. So, an
-`i8` can store numbers from −(2<sup>7</sup>) to 2<sup>7</sup> − 1, which equals
-−128 to 127. Unsigned variants can store numbers from 0 to 2<sup>n</sup> − 1,
-so a `u8` can store numbers from 0 to 2<sup>8</sup> − 1, which equals 0 to 255.
+Batas muat untuk semua jajaran rupa data _signed_ melingkupi cakupan dari kisaran (Each signed variant can store numbers from) −(2<sup>n − 1</sup>) sampai puncaknya di (to) 2<sup>n −
+1</sup> − 1 ber-inklusi keseluruhan (inclusive), bila disimbolkan letak muat besaran n ialah besaran total memori `bits` yang pada bagian (where _n_ is the number of bits that variant uses) wujud komponen tersebut menyerapnya. Jika (So), unsur entitas `i8` menyalurkan (can store) pundi poin dari −(2<sup>7</sup>) beranjak sampai 2<sup>7</sup> − 1, alhasil poinnya berjumlah sebesar −128 s.d. 127. Berpindah ke _unsigned_ variannya hanya bertugas menahan jangkauan kapasitasnya yang dimulai rentang (Unsigned variants can store numbers from) nol atau 0 ber-akhir pada posisi poin titik 2<sup>n</sup> − 1, dari contoh seperti `u8` bisa dipakai meraup pundi poin berkisar 0 hingganya berakhir 2<sup>8</sup> − 1, dan hal ini dipetakan nominalnya sebesar (which equals) batasannya yaitu nilai 0 hingga 255.
 
-Additionally, the `isize` and `usize` types depend on the architecture of the
-computer your program is running on: 64 bits if you’re on a 64-bit architecture
-and 32 bits if you’re on a 32-bit architecture.
+Berbekalkan fungsional (Additionally, the) bawaan ini tipe perawakan data dari `isize` maupun `usize` tipenya senantiasa menyesuaikan serta mendasar menurut basis pondasi bangunan rupa mesin penggerak pada komputermu sendiri / *architecture* (depend on the architecture of the computer your program is running on): yaitu sebesar rentangan bentuk berwujud nilai di posisi parameter 64 bit perihal kondisi arsitek mesin menunjang arsitektur platform komputasi bit di 64 bits seraya parameter di angka poin batas 32-bits lantarannya sistem mesin digerakkan berbasis tatanan 32-bit.
 
-You can write integer literals in any of the forms shown in Table 3-2. Note
-that number literals that can be multiple numeric types allow a type suffix,
-such as `57u8`, to designate the type. Number literals can also use `_` as a
-visual separator to make the number easier to read, such as `1_000`, which will
-have the same value as if you had specified `1000`.
+Para pencetus program punya hak cipta menggoreskan rupa model komponen nilai bilangan bulat / integer (You can write integer literals in any of the forms shown in) sebagaimana dicantumkannya perihal perincian perumpamaan tipe berlandaskan Tabel 3-2. Tiliklah lebih detail (Note that number literals that can be multiple numeric types allow a type suffix, such as `57u8`, to designate the type). Wujud dari literal jenis perwujudan deretan-angka pun secara khusus dikasih hak menyisipkan pembubuhan batas atau wujud yang mencirikan dan menspesialisasikan fungsi perlakuan seperti hal (Number literals can also use `_` as a visual separator to make the number easier to read), misalnya yaitu sisipan di antara sela-sela untuk di baris parameter numerik macam tulisan ini `1_000`, yang wujud dan nilainya akan tak berbeda sedikitpun dan setara sama seperti semisal saat orang mencantumkan poin tersebut dari (`1000`).
 
-<span class="caption">Table 3-2: Integer Literals in Rust</span>
+<span class="caption">Tabel 3-2: Wujud Literal Dari Elemen Angka Bulat / Integer Literals (In Rust)</span>
 
-| Number literals  | Example       |
+| Wujud Literalnya  (Number literals) | Misal (Example)       |
 | ---------------- | ------------- |
-| Decimal          | `98_222`      |
-| Hex              | `0xff`        |
-| Octal            | `0o77`        |
-| Binary           | `0b1111_0000` |
-| Byte (`u8` only) | `b'A'`        |
+| Ber-Sistem Desimal (Decimal)          | `98_222`      |
+| Hexadesimal / Hex              | `0xff`        |
+| Basis-Octal            | `0o77`        |
+| Ber-Sistem Biner (Binary)           | `0b1111_0000` |
+| Bawaan-Byte / (Byte - buat entitas peruntukan `u8` only) | `b'A'`        |
 
-So how do you know which type of integer to use? If you’re unsure, Rust’s
-defaults are generally good places to start: Integer types default to `i32`.
-The primary situation in which you’d use `isize` or `usize` is when indexing
-some sort of collection.
+Pertanyaannya kemudian, (So how do you know which type of integer to use?) jikalau penggunanya tak yakin serta kebingungan tipe dari variannya macam data numerik apakah ini yang musti difungsikan? Jika ragu-ragu di (If you’re unsure) pikiranmu, rupa-rupa standar default bawaannya miliknya tim (Rust’s defaults are generally good places to start) itu acapkali adalah alternatif pertolongan paling mutakhir mengawal pijakannya: rupa bentuk rentangan tipe numerik bilangan integer ditata sebagai sebuah parameter elemen default pada rupa-rupa data pada tipe `i32`.
+Dari area kondisi-kondisi paling dominan menuntut kegunaan atas perwujudan entitas elemen bawaan mesin komputasi arsitek yaitu `isize` maupun pada parameter bentuk komponen wujud dari `usize` manakala ada hasrat (is when indexing some sort of collection) perihal pengindeksan wujud tataan model rupa penampungan komponen atau koleksinya.
 
-> ##### Integer Overflow
+> ##### Luapan Besaran (Integer Overflow)
 >
-> Let’s say you have a variable of type `u8` that can hold values between 0 and
-> 255. If you try to change the variable to a value outside that range, such as
-> 256, _integer overflow_ will occur, which can result in one of two behaviors.
-> When you’re compiling in debug mode, Rust includes checks for integer overflow
-> that cause your program to _panic_ at runtime if this behavior occurs. Rust
-> uses the term _panicking_ when a program exits with an error; we’ll discuss
-> panics in more depth in the [“Unrecoverable Errors with
-> `panic!`”][unrecoverable-errors-with-panic]<!-- ignore --> section in Chapter
+> Bayangkan andai seumpamanya pengguna memiliki simpanan besaran nilai di jangkauan yang diperuntukkan di ranah parameter yang bernaung pada bentuk `u8` sebagai pembungkus wujud poin antara tingkatan titik `0` -
+> `255`. Apatah (If you try to change the variable to a value outside that range, such as 256, integer overflow will occur, which can result in one of two behaviors) penggunanya senantiasa berusaha memaksa mendobrak menyisipkan isian atau elemen parameter dengan rupa melewati luar besaran kemampuan wadahnya memuat seperti contoh saja seumpamanya kita menjejal nominal angka 256, ini tentu bisa fatal dampaknya lho dan kondisi sebutan yang pas pada kejadian berlebihnya daya pasung dan angkut atas tataan memori komputasi perihal *integer* lantas mengakibatkan ke 1 dari rupa ragam tabiat sistem pen-tafsirannya.
+> Pada saat Anda mengeksekusi parameter pengkompilan memakai (*When you’re compiling in*) wujud perancangan untuk di fase pengembangan uji coba, yaitu via modul mode `debug` ini, Rust (mode, Rust includes checks for integer overflow that cause your program to) sigap mendeteksinya atas ancaman ledakan pada parameter bentuk integer yang kelak (panic) membentak sehingga bisa (*at runtime if this behavior occurs*) menyudahi sistem secara darurat atau terkesan panik berlebihan sehingga tak akan melanjut ke perlakuan tahapan operasionalitas. Istilah teknis di ekosistem perbendaharaan kosakatanya koding buatan Rust (Rust uses the term panicking when a program exits with an error; we’ll discuss panics in more depth in the) itu kerap diibaratkan dinamakan _panicking_, ini jika program tersudahi dengan status laporannya dari pesan kegagalannya (error); pembahasan ke arah sana ada pada (["Kesalahan yang Tidak Dapat Dipulihkan dengan `panic!`"][unrecoverable-errors-with-panic]<!-- ignore -->) Bab
 > 9.
 >
-> When you’re compiling in release mode with the `--release` flag, Rust does
-> _not_ include checks for integer overflow that cause panics. Instead, if
-> overflow occurs, Rust performs _two’s complement wrapping_. In short, values
-> greater than the maximum value the type can hold “wrap around” to the minimum
-> of the values the type can hold. In the case of a `u8`, the value 256 becomes
-> 0, the value 257 becomes 1, and so on. The program won’t panic, but the
-> variable will have a value that probably isn’t what you were expecting it to
-> have. Relying on integer overflow’s wrapping behavior is considered an error.
+> Manakala eksekusi peng-kompilan sedang berada dalam pengawalan model fase / (When you’re compiling in) *release mode*, yaitu lewat pertanda pembawa parameter `release` (`--release`), komponen (Rust does not include checks for integer overflow that cause panics) milik perbendaharaannya kodingan tim Rust sama sekali absen (not) untuk tidak mau (include) memindai mendeteksi di sisi rupa wujud poin pada penampung rentangan batasan nilai pada *integer* (integer overflow). Sebagai solusi dari problem tadi yang di sasar (Instead, if overflow occurs), aplikasi di sana justru mendayakan wujud dari fungsional dari mekanisme di mana disebut `two’s complement wrapping`. Biar gamblangnya ya begini ini perlakuan poin berisinya elemen atau entitas angka (In short, values greater than the maximum value the type can hold “wrap around” to the minimum of the values the type can hold), angka dari entitas nominal besar tersebut bakal melebihi ruang kuota parameternya namun dilompati perjalanannya seolah perputaran ke tahap awalan. Misalnya pada kasus pembungkus elemen yang tipenya berupa (In the case of a `u8`), jikalau nilai (the value 256 becomes 0) parameternya berbesaran elemen nominal sebesar 256, komputer menerjemahkanya wujud tersebut lalu disingkat putar kembali menempati (becomes 0) nilai dasar angka `0` (nol). Dan jika parameter nominal dari yang ada misalnya sebesar (the value 257 becomes 1, and so on) 257 ia menganggap atau lantas mentafsir hal ini sebagai besaran dari rupa poin bernilai perawakan poin `1` (satu), begitu seterusnya berlaku. Mesin pada bagian kodingannya tentu tak terpelanting mengamuk atau di (*The program won’t panic*), sayangnya malahan elemen parameter nilai atau wadah (but the variable will have a value that probably isn’t what you were expecting it to have) tempat penyimpanan ini mengemban poin besaran angka isian lantas kelak barangkali sungguh bertentangan besar harapan ekspektasi milik (Relying on integer overflow’s wrapping behavior is considered an error). Menggantungkan nasib di perputaran rentang daya pampat *integer overflow’s wrapping behavior* patut kita hindari ya, ini digolongkan bak (is considered an) suatu kecelakaan koding `error`.
 >
-> To explicitly handle the possibility of overflow, you can use these families
-> of methods provided by the standard library for primitive numeric types:
+> Demi menghadapi problem potensi luber kapasitas luapan ini secara lugas terang-terangan dan nyata / (To explicitly handle the possibility of overflow), Rust memiliki sekompi (you can use these families of methods provided by the standard library for primitive numeric types) kumpulan pertolongan / `methods` (dari wujud fitur library / standard library):
 >
-> - Wrap in all compilation modes with the `wrapping_*` methods, such as 
->   `wrapping_add`.
-> - Return the `None` value if there is overflow with the `checked_*` methods.
-> - Return the value and a Boolean indicating whether there was overflow with
->   the `overflowing_*` methods.
-> - Saturate at the value’s minimum or maximum values with the `saturating_*`
->   methods.
+> - Metode pada pengembalian nilai di kala luberan, lewat variannya dari rupa `wrapping_*` (misal semacam, `wrapping_add`).
+> - Pemanggilan dari perlakuan di tipe dengan status balik pengembaliannya yakni tipe varian dari fitur di dalam wujud (Return the) parameter _None_, manakala di (if there is overflow with the) rasakan mendeteksi poin luapannya atau wujud yang membahayakan via panggilan variannya (checked_* methods).
+> - Variasi memantulkan / (`Return the value and a Boolean indicating whether there was overflow with the`) mengembalikan isian atau wujud isinya kemudian dipadankan dengan status pertanda apakah terjadi indikasi rupa nilai peluberan di bagian ini atau (*overflowing_*).
+> - Mengecap ke satu-kesatuan utuh ke pada variasi (Saturate at the value’s minimum or maximum values with the) poin kapasitas tertingginya wujud pada elemen batas puncaknya (saturating_* methods).
 
-#### Floating-Point Types
+#### Tipe Poin Mengambang (Floating-Point Types)
 
-Rust also has two primitive types for _floating-point numbers_, which are
-numbers with decimal points. Rust’s floating-point types are `f32` and `f64`,
-which are 32 bits and 64 bits in size, respectively. The default type is `f64`
-because on modern CPUs, it’s roughly the same speed as `f32` but is capable of
-more precision. All floating-point types are signed.
+Sistem (Rust also has two primitive types for) bahasa perakitan pemrograman peranti lunak garapan di koding koding pada (Rust) menyodorkan / membekali dengan hadirnya sepasang / dua rupa-rupa elemen tipe wujud data bawaan dari *floating-point numbers*, yaitu wujud (which are numbers with decimal points) pada angka elemen dari rasional fraksi bentuk wujudnya bersistem dan berlambang pada titik-desimal (decimal points). Duo bersaudara peruntukkan tipe pada (Rust’s floating-point types are) `f32` plus ada pula rupa parameter ke `f64`, serangkai secara (which are 32 bits and 64 bits in size, respectively) simultan secara garis bersinambungan wujud yang sama itu ukurannya memuat daya penyimpanan di 32-bits lantas untuk parameter `f64` sanggup menahan ruang isian di 64 bits-size. Wujud elemen parameter yang ada ini dengan rupa secara pengaturan asli atau default diletakkan atau dialokasikan sebagai bawaan bagi mesin pengerjaan di peruntukkannya yaitu pada komponen dengan varian dari (The default type is `f64` because on modern CPUs) arsitektur kinerjanya sangat di sepadankan dan setara kecanggihannya buat pengerjaan rupa CPU jaman yang modern ini pada (it’s roughly the same speed as `f32` but is capable of more precision) kemampuan mesin modern maka laju kerja parameternya menyamai dari model laju berkapasitas daya pacu milik model rupa komponen *f32* kendati pada tipe *f64* punya (but is capable of more) detail perlakuan pengeksekusian daya perpresisiannya lho. (All floating-point types are signed) dan parameter nilai seluruh wujud poin desimal ini menampung elemen entitas berupa *signed*.
 
-Here’s an example that shows floating-point numbers in action:
+Terdapat sampel demonstratif buat peragaan implementasinya (Here’s an example that shows floating-point numbers in action):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -141,14 +88,11 @@ Here’s an example that shows floating-point numbers in action:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-06-floating-point/src/main.rs}}
 ```
 
-Floating-point numbers are represented according to the IEEE-754 standard.
+Komponen dari representasi (Floating-point numbers are represented according to the) perhitungan besaran wujud dari nominal rasional *floating-point* didefinisikan ke struktur landasannya pada pengerjaannya ini secara selaras mengadopsi tataan perujukan bakunya IEEE-754.
 
-#### Numeric Operations
+#### Operasi Berbasis Angka (Numeric Operations)
 
-Rust supports the basic mathematical operations you’d expect for all the number
-types: addition, subtraction, multiplication, division, and remainder. Integer
-division truncates toward zero to the nearest integer. The following code shows
-how you’d use each numeric operation in a `let` statement:
+Para (Rust supports the) kreator pengkodan ini mempersilahkan keluwesan buat pengguna memakai pelbagai ragam rupa basis kalkulasi dari matematika operasional dasar lazimnya seperti hal (basic mathematical operations you’d expect for all the number types: addition, subtraction, multiplication, division, and remainder) perjumlahan perhitungan (*addition*), pengurangan hitungan rupa elemen perhitungan nilai besaran atau bilangan (`subtraction`), serta wujud di perkalian (`multiplication`), proses dari alokasi rentangan pada parameter (*division*), beserta pula perawakan perolehan hasil rupa untuk komponen nilai di bagi (remainder). Pengerjaan hitungan di elemen komponen angka (`Integer division truncates toward zero to the nearest integer`) pada bilangan mutlak di (division truncates) memenggal arah nol sampai lantas berpapasan di (integer). Model di skrip koding peruntukkannya bakal di bawah menampilkan (The following code shows how you’d use each numeric operation in a `let` statement) simulasi atas operasi hitungan tipe *numeric operation* tersebut dalam pendelegasian perintah parameter atau variabel `let`:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -156,16 +100,11 @@ how you’d use each numeric operation in a `let` statement:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-07-numeric-operations/src/main.rs}}
 ```
 
-Each expression in these statements uses a mathematical operator and evaluates
-to a single value, which is then bound to a variable. [Appendix
-B][appendix_b]<!-- ignore --> contains a list of all operators that Rust
-provides.
+(Each expression in these statements uses a mathematical operator and evaluates to a single value, which is then bound to a variable) Perumpamaan pada sebaran perintah dan serangkaian ini mendayagunakan satu rupa pada unsur operasi fungsi dari ragam bentuk rupa komponen hitungan matematis, yang mana nantinya mendatangkan luaran sebagai poin rupa ber-skema elemen wujud rupa nilai elemen *single* (tunggal), di lantas sesudah perihal wujud poin ini lalu dirangkaikan (*bound to a variable*). Bagian apendik di [(Appendix B)][appendix_b]<!-- ignore --> bakal memberikan sajian serangkai wujud-wujud himpunan di (contains a list of all operators that Rust provides) operasional fitur atau metode untuk ketersediaan operator.
 
-#### The Boolean Type
+#### Tipe Boolean (The Boolean Type)
 
-As in most other programming languages, a Boolean type in Rust has two possible
-values: `true` and `false`. Booleans are one byte in size. The Boolean type in
-Rust is specified using `bool`. For example:
+Selayaknya di kebanyakan varian di peranti instrumen dan sistem perangkat penulisan pemrogaman lainnya (As in most other programming languages), sebidang wadah varian fungsi entitas di tipe bernama tipe perawakan pada data Boolean punya duo bentuk yang menjadi dua pilihan wujud yakni opsi varian dari rupa nilai (Boolean type in Rust has two possible values: `true` and `false`): yaitu benar `true` dan satunya lagi adalah salah rupa-rupa di (false). (Booleans are one byte in size) nilai ukuran penyimpanannya menyedot wadah elemen wujud ini adalah sebesar (one byte) kapasitas *byte*. Format perancangannya wujud pada deklarasi data bertipe (The Boolean type in Rust is specified using) ini ditetapkan spesifik via penyemat `bool`. Model demonstrasinya (For example):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -173,14 +112,11 @@ Rust is specified using `bool`. For example:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-08-boolean/src/main.rs}}
 ```
 
-The main way to use Boolean values is through conditionals, such as an `if`
-expression. We’ll cover how `if` expressions work in Rust in the [“Control
-Flow”][control-flow]<!-- ignore --> section.
+Prinsip utamanya buat menempatkan komponen penulisan wujud berwujud nilai *Boolean* itu dari dan lazim disematkan berbarengan ke bentuk wujud variasi ekspresi pada syarat kondisional pengecek (`The main way to use Boolean values is through conditionals, such as an if expression`), (such as an `if` expression) layaknya tipe parameter peruntukannya rupa `if`. (We’ll cover how) Di depan nanti lantas di bagian ke penuturan sesudahnya dari wujud ini disajikan tentang operasional dan perwujudannya (if expressions work in Rust in the) yang kelak bakal dimuat (["Alur Kontrol (Control Flow)"][control-flow]<!-- ignore -->).
 
-#### The Character Type
+#### Tipe Karakter (The Character Type)
 
-Rust’s `char` type is the language’s most primitive alphabetic type. Here are
-some examples of declaring `char` values:
+Unsur `char` pada Rust (Rust’s `char` type is the) menduduki tingkatan tipe perumpamaan bentuk wujud data dari per-abjadan komponen berlevel purba / tipe murni (primitive alphabetic type). Berikut sebagian penyematan yang (Here are some examples of declaring `char` values) mendelegasikan wujud implementasi ragam nilai bentuk *char*:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -188,32 +124,17 @@ some examples of declaring `char` values:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-09-char/src/main.rs}}
 ```
 
-Note that we specify `char` literals with single quotation marks, as opposed to
-string literals, which use double quotation marks. Rust’s `char` type is 4
-bytes in size and represents a Unicode scalar value, which means it can
-represent a lot more than just ASCII. Accented letters; Chinese, Japanese, and
-Korean characters; emojis; and zero-width spaces are all valid `char` values in
-Rust. Unicode scalar values range from `U+0000` to `U+D7FF` and `U+E000` to
-`U+10FFFF` inclusive. However, a “character” isn’t really a concept in Unicode,
-so your human intuition for what a “character” is may not match up with what a
-`char` is in Rust. We’ll discuss this topic in detail in [“Storing UTF-8
-Encoded Text with Strings”][strings]<!-- ignore --> in Chapter 8.
+Pahamilah perbedaan kalau di elemen tipe yang difungsikan wujud dan diproses (Note that we specify) dari perumpamaan abjad murni itu dirinci spesifik dan (*char literals with single quotation marks*) dipanggilnya memakai (single quotation marks) bentuk dari atribut rupa penamaan atau bentuk tulisan per-tanda berupa kutipan pen-tanda cuma berentitas nilai yang bertunggal (*single*) di pembuka (*single quotation*) lantas mengakhirinya, amat perbedaannya sangat berbalik dibanding pemisalan wujud perawakan tipe karakter kalimat (`as opposed to string literals, which use double quotation marks`) untai untaian karakter semacam (*string*) ber-tipe tulisan berseri (literals) via wujud penyemat parameter atribut rupa pada ragam (*double*) ganda yakni ganda kutipan per-tanda (quotation marks). (Rust’s `char` type is 4 bytes in size and represents a Unicode scalar value, which means it can represent a lot more than just ASCII.) Wujud tipe data karakter milik Rust menempati posisi penyimpanan poin-poin wujud atau data memori ukurannya sebesar muatan empat _bytes_ (*4 bytes*), plus ber-fungsi pula buat parameter pengganti atau bentuk mewakili entitas skalar parameter jenis varian wujud nilai Unicode dari bentuk-bentuk tipe entitas di sistem parameter (*Unicode scalar value*), alhasil (which means it can) wujud pada (represent a lot more than just ASCII) pengerjaannya amat mampu melimpahkan serangkaian pen-tanda-an penamaan elemen dan melampaui kemampuan dari batasan ketersediaan bentuk wujud ragam sandi bentuk perhuruf-huruf (ASCII) pada wujud dari elemen data ini. Pelbagai perwujudan tipe di penulisan berwujud penulisan yang tak berwujud normal, tulisan (Accented letters; Chinese, Japanese, and Korean characters; emojis; and zero-width spaces are all valid `char` values in Rust) huruf China, abjad Kanji ala Jejepangan, juga bentuk sandi pada aksara ke (Korean) tulisan di Hangul atau pun lambang wujud rupa macam gambar emoji, maupun (zero-width spaces) spasi karakter hampa dari ketetapan besaran spasial (valid `char` values in Rust) masuk semuanya serta sahih (valid) sebagai nilai dari *char* komponen dalam sistem parameternya milik kompilator wujud (Rust). Kumpulan poin skalar untuk basis rentangan bentuk data ke standar (Unicode scalar values range from) bernilai *Unicode* kisaran nominal dari rupa di elemen poinnya `U+0000` terus dan melangkah menjangkaunya lantas (to `U+D7FF` and `U+E000` to `U+10FFFF` inclusive) inklusi tersematkan dari seluruh dari rupa nilai dan komponen variasi rentangan puncaknya di batasan `U+10FFFF`. Biarpun kenyataannya, pada batasan kata (However, a “character” isn’t really a concept in Unicode) abjad tersebut ini per-huruf pada tipe elemen data "character" sejatinya murni di lingkungan pangkalan basis (Unicode) parameter data berstandarnya dan (so your human intuition for what a “character” is may not match up with what a `char` is in Rust), akibat pada pertanda di wujud komponen tersebut alhasil tafsiran daya tangkap intuisimu menginterpretasikan di benakmu apa itu makna (character) abjad boleh dikata besar (may not match up with) nilai kepastian tak selaras / nyambung perihal arti (what a `char` is in Rust) elemen parameter data bentuk pada Rust. Segala serbaneka dan pernik wujud permasalahan seputar pembahasan hal terkait, bakal diulas serta kita kuliti nanti via perincian poin (We’ll discuss this topic in detail in) khusus lho kelak mendetail pada sesi ["Menyimpan Teks Berkode UTF-8 dengan String"][strings]<!-- ignore --> dalam naungan di bab ke 8 (Chapter 8).
 
-### Compound Types
+### Tipe Majemuk (Compound Types)
 
-_Compound types_ can group multiple values into one type. Rust has two
-primitive compound types: tuples and arrays.
+(Compound types can group multiple values into one type) Komponen wujud parameter tipe bermajemuk *Compound types* mensinergikan wujud-wujud bentuk rentetan rupa ragam data bermacam aneka rupa nilainya guna membentuk serta lantas mengkonvergensinya diringkus via perwadahan pengelompokkan dari tunggal bertipe sama dalam naungannya (*one type*). Di (Rust has two primitive compound types: tuples and arrays) kubu parameternya miliknya ekosistem Rust melimpahkan (has two) sedari rupa bentuk komponen data ber-gaya tipe bentuk kompilasi primitifnya berjumlah 2 dan tak lebih yaitu: untuk macam rupa pada *tuple* (*tuples*) bersama satunya lagi di rupa rentangan matriks (*arrays*).
 
-#### The Tuple Type
+#### Tipe Tuple (The Tuple Type)
 
-A _tuple_ is a general way of grouping together a number of values with a
-variety of types into one compound type. Tuples have a fixed length: Once
-declared, they cannot grow or shrink in size.
+Sebuah rupa _tuple_ (`A tuple is a general way of grouping together a number of values with a variety of types into one compound type`) dimengerti umum dalam pengerjaannya ialah model wadah bentuk lazim (general way of grouping together a number of values with a variety of types) sebagai perangkaian bentuk-bentuk rupa himpunan parameter rentang entitas beragam dari peruntukkan dan perupaannya di bentuk macam-macam komponen atribut ber-tipe parameternya, disatukan secara berkelindan sehingga mewujudkan poin ragam kesatuan parameter `compound type` (`into one compound type`). Wujud komponen dari fungsi *tuple* (Tuples have a fixed length: Once declared, they cannot grow or shrink in size) dipatenkan dan telah ditakdirkan punya rentangan yang konstan serta ajek kapasitas nilai maupun (fixed length), tidak dan tak akan bisa menyempit ataupun (they cannot grow or shrink) membengkak dimensinya andaikata hal terkait bentuk ini semenjak awal (Once declared) sah dari semenjak kemunculannya dideklarasikan maupun direkatkan dari data awal nilainya lho.
 
-We create a tuple by writing a comma-separated list of values inside
-parentheses. Each position in the tuple has a type, and the types of the
-different values in the tuple don’t have to be the same. We’ve added optional
-type annotations in this example:
+Penempatan susunan wujud pangkalan (We create a tuple by writing a comma-separated list of values inside parentheses) data dari (tuple) diprakarsai memanfaatkan bentuk parameter elemen nilai (values) yang pemenggalannya ditandai lantas dipisahkan rupa elemen di pembatas dari (`comma-separated list of values`) bentuk varian macam-macam ini (comma-separated list), lantas sejalan hal itu semua isian dimasukkan lewat pembungkusan rupa tatanan di lingkup dua rupa pasang sekat *kurung lengkung / biasa* (`parentheses`). Ragam sebaran barisan elemen (Each position in the tuple has a type, and the types of the different values in the tuple don’t have to be the same) penempatan kedudukannya yang mengisi parameter pada *tuple* mempresentasikan bentuk `type` yang dimilikinya dan masing-masing di ragam wujud komponen berlainan ini (`the types of the different values in the tuple don’t have to be the same`) pun secara mutlak ya tidak juga wajib untuk ber-wujud dan memanggil dalam rentangan tipe serupa parameternya dari pada entitas di dalam `tuple`. Kodingan sebagai simulasi perihal (We’ve added optional type annotations in this example) implementasinya kami letakkan berikut di anotasi penginisialan pilihan tipe bentuk entitas datanya (*optional type annotations*) pada tataan ragam dari wujud misal atau spesifik simulasi yang dimaksud:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -221,9 +142,7 @@ type annotations in this example:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-10-tuples/src/main.rs}}
 ```
 
-The variable `tup` binds to the entire tuple because a tuple is considered a
-single compound element. To get the individual values out of a tuple, we can
-use pattern matching to destructure a tuple value, like this:
+Parameter wujud atau elemen (The variable) berlabel wujud komponen data pada nama `tup` merangkum semua susunan isian di dalam rupa utuhnya pada model entitas di `tuple` segenap poin-poin isian parameternya itu (binds to the entire tuple because a tuple is considered a single compound element), lantarannya elemen data entitas dari parameter (`tuple`) dikelompokkan kepada varian berkedudukan tunggal dari model rupa wujud bertipe-jamak (`a single compound element`). Untuk menguraikan nilai maupun menyedot perentitas-elemen (To get the individual values out of a tuple) datanya secara ber-terpisah (individual values) rupa datanya lewat parameter tuple-nya (out of a tuple), peng-koder lantas diperkenankan (we can use pattern matching to destructure a tuple value, like this) berbekal (pattern matching) atau semacam model pencocok pola, alhasil membongkarnya (`destructure`) untuk variasi elemen rupa dari sebuah tuple-nilai (tuple value) sedemikian macam rupanya dan (like this):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -231,14 +150,9 @@ use pattern matching to destructure a tuple value, like this:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-11-destructuring-tuples/src/main.rs}}
 ```
 
-This program first creates a tuple and binds it to the variable `tup`. It then
-uses a pattern with `let` to take `tup` and turn it into three separate
-variables, `x`, `y`, and `z`. This is called _destructuring_ because it breaks
-the single tuple into three parts. Finally, the program prints the value of
-`y`, which is `6.4`.
+Program (This program first creates a tuple and binds it to the variable `tup`) hal tersebut di tahap pertama mulanya membangun (creates) tuple di tataan (tuple) lalu selanjutnya dipasangkan (binds it to the variable) ke parameter sebutan wujud pengenal di labelnya dari nama variabel `tup`. Lantas dilangkah berikutnya ia memakai (It then uses a pattern with `let` to take `tup` and turn it into three separate variables) semacam rupa-rupa tipe *pattern* memanfaatkan pendelegasian komponen berupa metode fungsional tipe bawaannya yakni lewat (let), menempatkan komponen penampung nama tipe `tup` lalu mengubah maupun membongkarnya bentuk yang wujud kesatuannya utuh menjadi bercerai-berai lantas menduduki atau (`turn it into`) beralih membelah memecahkan sebarannya membagi dirinya dan bernaung ke pada rupa berwujud dari ke 3 ragam serangkaian penamaan elemen terpisah atas rupa pen-delegasian `variables`, dan yaitu pengenalnya diberi tipe yakni: wujud bentuk penyemat dari komponen (variables), `x`, terus parameter entitas (`y`), dan juga pada ragam poin wujud elemen pada bentuk nilai penyemat dari rentetan bentuk ragam wujud (z). Bentuk (This is called _destructuring_ because it breaks the single tuple into three parts) pembedahan elemen per-bongkar di ragam per-baris seperti itulah sebutannya di dunia Rust, ya kita (This is called destructuring) manggil ia membongkarnya (_destructuring_) disebabkan kelakuan dan kinerjanya mempreteli sepotongan `single tuple` ini menjadikannya dalam rupa 3 belahan komponen pecahan / (`into three parts`). Pada penutup baris fungsi (Finally, the program prints the value of `y`, which is `6.4`), programnya mengeksekusi lantas membuahkan hasil print pada rupa wujud `y`, yang sebetulnya menyiratkan wujud ragam nilai entitas dari `6.4`.
 
-We can also access a tuple element directly by using a period (`.`) followed by
-the index of the value we want to access. For example:
+Penempatan tataan per-data di ranah rupa model perentitas dari (We can also access a tuple element directly by using a period (`.`) followed by the index of the value we want to access) pangkalan data bentuk `tuple` ya tentu bisa langsung di sapa alias dipanggil menunjuk eksistensinya dan merujuk wujud nilai parameternya, triknya yaitu mendaulatnya atau mencatut di pemanfaatan *period* di penyisipan poin penanda titik / (`.`) sesudah lantas disambung mematri letak / indeks yang terhubung secara lekat atas data dan poin parameter mana perihal ini kelak hendak diretas dipanggil eksistensinya dan poin (index of the value we want to access). Contoh pemisalan (For example):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -246,23 +160,15 @@ the index of the value we want to access. For example:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-12-tuple-indexing/src/main.rs}}
 ```
 
-This program creates the tuple `x` and then accesses each element of the tuple
-using their respective indices. As with most programming languages, the first
-index in a tuple is 0.
+Tataan program ini memprakarsai pembuatan (This program creates the tuple `x` and then accesses each element of the tuple using their respective indices) di wujud (tuple) tipe `x` sesudah ini dia mengekstrak semua elemen dari susunan di (tuple using their respective indices) memanggil atas bantuan letak per urutan yang diembannya (*indices*). Umum dan (As with most programming languages, the first index in a tuple is 0) jamaknya sesuai perlakuan baku pada hampir pelbagai model arsitektur instrumen program dan mesin per-tulisan / skrip alat pengetikan tipe bahasa pemrograman sedemikian lainnya yang awam di khalayak, pemandatan urutan dari posisi ke satu kalinya dari wujud perwadahan tuple (tuple) diawalinya dari / diposisi `0`.
 
-The tuple without any values has a special name, _unit_. This value and its
-corresponding type are both written `()` and represent an empty value or an
-empty return type. Expressions implicitly return the unit value if they don’t
-return any other value.
+Kalau ada wujud tuple di rupa paramater yang kosong rupa dari tataan bentuk (The tuple without any values has a special name, _unit_) penyusun bentuk nilai elemennya, memiliki nama wujud eksklusif bagi pemanggilannya yaitu rupa di tipe model dan namanya dinamai (_unit_). Rupa (This value and its corresponding type are both written `()` and represent an empty value or an empty return type) kosong elemen tipe `unit` pun (type) penyebutan keduannya disepakati dalam standar pencantuman dan disandikan wujud dalam simbol berupa / dan written `()` lantas itu melambangkan cerminan dari penyemat bentuk isian berpoin data (`empty value`) kosong maupun mempresentasikan wujud kembalian untuk pengerjaan kosong parameternya / tipe balik kosong alias (empty return type). Di bagian ekspresi metode / tipe perawakan kodingan di wujud (Expressions implicitly return the unit value if they don’t return any other value) rentangan tipe (`Expressions`), tipe tersebut mengamalkan perintah diam diam di rupa (implicitly return) balikan kosong di rupa (the unit value) poin komponen nilainya apatah di program pada tataan mesin tak di-mandatkan parameter (`if they don’t return any other value`) apapun perihal balikan lain-lain dan tipe per-kodingannya itu.
 
-#### The Array Type
+#### Tipe Array (The Array Type)
 
-Another way to have a collection of multiple values is with an _array_. Unlike
-a tuple, every element of an array must have the same type. Unlike arrays in
-some other languages, arrays in Rust have a fixed length.
+Alternatif lainnya sebagai (Another way to have a collection of multiple values is with an _array_) wadah demi menyatukan serta pangkalan elemen peng-koleksi kerumunan dari parameter jamak rupa dan pen-kodingan di ranah pemrograman ya lewat tipe rentangan (_array_) wujud. Kontras terbalik dari parameter (Unlike a tuple, every element of an array must have the same type) peruntukkan dari saudara serumpun dan sebangsanya untuk si (`tuple`), sekumpulan deret / rupa penataan tipe komponen `array` setiap wujud bagian dan selipan parameternya ya mesti (every element of an) (must have) dipersenjatai atau mempunyai serta sama berjenis komponen parameter yang bentuk-bentuk wujud nilainya dari wujud tipe nilai rupa tipe penamaan tunggal sama saja seragam (`the same type`). Sebagaimana diwujudkan (Unlike arrays in some other languages, arrays in Rust have a fixed length) tipe perawakan array untuk model wujud pada macam-macam tata program rupa pemrograman tak se-per-golongan / yang di per-programan mesin berbeda, rentang pada array yang berada naungannya pemrograman tim Rust memiliki kapasitas tak bergeser serta tetap (Rust have a fixed length).
 
-We write the values in an array as a comma-separated list inside square
-brackets:
+Pemerogram me-realisasi serta menyuratkan elemen (We write the values in an array as a comma-separated list inside square brackets) tipe pada tataan peruntukkan array ke ranah rupa model penyebutan pangkalan datanya memajang atau dikelilinginya memakai (inside) wujud batas kurung rupa tataan bersudut penempat atau siku-siku dari bentuk pada ragam nilai parameter yang elemen tipe per-pengisi pembatasnya dengan memakai ragam bentuk elemen perentangan rupa dari parameter tipe (_comma-separated list_) / disisipi atau diseka dipisah rentangan di rupa koma (`comma-separated list inside square brackets`):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -270,56 +176,37 @@ brackets:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-13-arrays/src/main.rs}}
 ```
 
-Arrays are useful when you want your data allocated on the stack, the same as
-the other types we have seen so far, rather than the heap (we will discuss the
-stack and the heap more in [Chapter 4][stack-and-heap]<!-- ignore -->) or when
-you want to ensure that you always have a fixed number of elements. An array
-isn’t as flexible as the vector type, though. A vector is a similar collection
-type provided by the standard library that _is_ allowed to grow or shrink in
-size because its contents live on the heap. If you’re unsure whether to use an
-array or a vector, chances are you should use a vector. [Chapter
-8][vectors]<!-- ignore --> discusses vectors in more detail.
+Parameter wujud atau elemen (Arrays are useful when you want your data allocated on the stack) tipe pangkalan (Arrays) wujud entitas pada array itu terasa begitu menolong utamanya apatah (*are useful when you want your data allocated on the stack, the same as the other types we have seen so far, rather than the heap (we will discuss the stack and the heap more in Chapter 4)*) programer memiliki keinginan alokasi rupa dari jajaran pangkalan tataan nilai poin di kodingan tersebut dan ditempatkan ke pada penumpukkan penyimpan parameter komponen (stack), sama persis di metode hal mana diprakarsai tipe wujud lain sebagaimana dipaparkan barusan untuk (the same as the other types we have seen so far) ke parameter di rentangan nilai tipe data dan parameter, berbalik bukan pada ranah peruntukkannya / tataan bentuk timbunan yang lazimnya di sebut (rather than the heap) per-alokasian timbunan / *heap* (kita bakal mendadar dan mendalami kupasan poin-poin wujud atau tataan tumpukkan `stack` plus penimbunan alokasinya *heap* terkhusus pada bab depan / (we will discuss the stack and the heap more in [Chapter 4][stack-and-heap]<!-- ignore -->)). Dan di satu sisinya hal (or when you want to ensure that you always have a fixed number of elements) yang di mana parameter (array) dipakai ketika sang modifikator berminat memastikan wujud di deret kapasitas muatan (you always have a fixed number of elements) tatanan parameternya. Tapi jangan diabaikan rupa dari entitas pada (An array isn’t as flexible as the vector type, though) bentuk atau *array* itu kenyataannya wujud fleksibilitas keleluasaan operasionalnya tidaklah selunak tataan entitas berparameter wujud `vector`, iya begitu lho kawan (*though*). Dari ragam varian entitas `vector` merengkuh (A vector is a similar collection type provided by the standard library that is allowed to grow or shrink in size because its contents live on the heap) pangkalan fungsional koleksi rentang serupa disodorkan atas layanan dari fungsi utilitas atau library (*standard library*) peruntukkannya memikul beban parameternya supaya leluasa bisa membesar ukurannya parameter entitas penampung atau wujud rupa nilai elemen menyusutnya muatan penyimpan (allowed to grow or shrink in size) ini (because its contents live on the) wujud dari isian datanya tersebut tertumpuk rupa hidup dan bersemayam dalam rupa parameternya *heap* (*heap*). Semisal koder ditengah dilema atau di pertigaan persimpangan yang bimbang akan menautkan fungsional atau peruntukkan (If you’re unsure whether to use an array or a vector, chances are you should use a vector) antara mau (array or a vector), diwanti-wanti kemungkinan hal terbijak pastinya programernya (chances are you should use a vector) bertawakkal serta meletakkan pilhannya memakai komponen `vector` saja. ([Chapter 8][vectors]<!-- ignore --> discusses vectors in more detail) Kupasan terinci bakal menjamah ulasan bab vektor (vectors) dengan gamblang dan mentereng lho di porsi pembahasan ke bab (*Chapter 8*).
 
-However, arrays are more useful when you know the number of elements will not
-need to change. For example, if you were using the names of the month in a
-program, you would probably use an array rather than a vector because you know
-it will always contain 12 elements:
+Berbalik hal di parameternya, pangkalan ragam wadah (However, arrays are more useful when you know the number of elements will not need to change) perentitas-array membawakan daya pemanfaatan nan maksimal dan manjur manakala pengguna di tahap mula amatlah maklum dan men-yakinkan wujud bilangan penampang muat di pangkalan wadahnya (will not need to change) tak usah di rombak kelak / stagnan. Mengawang dalam sebuah imaji umpama (For example, if you were using the names of the month in a program, you would probably use an array rather than a vector because you know it will always contain 12 elements), sang programer (if you were using the) beroperasi memperdayagunakan sekumpulan untaian pemanggilan perihal rupa bulan untuk penanda tataan almanak dan bulan kalender dalam (month in a program) wujud sistem dari (program), besar keuntungannya pasti mendapuk entitas rupa (*array*) menjadi perwadah alih-alih rupa (*vector*) perwujudan entitas data di vektor pasalnya (because you know it will always contain 12 elements) pengguna memaklumi pasti muatan itu secara reguler senantiasa menduduki serta isian tak kan kurang / lebih senantiasa mengokupasi pangkalan muatan di ke (12 elements):
 
 ```rust
 let months = ["January", "February", "March", "April", "May", "June", "July",
               "August", "September", "October", "November", "December"];
 ```
 
-You write an array’s type using square brackets with the type of each element,
-a semicolon, and then the number of elements in the array, like so:
+Para pencetus program punya hak cipta menggoreskan rupa model komponen (You write an array’s type using square brackets with the type of each element) elemen pangkalan (array) memanfaatkan tataan pembatas penanda kurung di sisi berbentuk memojok atau kurung siku (`square brackets`), membuntuti rupa deklarasi penempatan penanda nilai (with the type of each element) setiap penyusun rentetannya, lantas diberi sisipan perentang batas pembatas (a semicolon, and then the number of elements in the array, like so) yakni (semicolon) titik penutup titik & koma yang berfungsi buat perpisahan bentuk variasi di perawakan komponen (*the number of elements in the array, like so*), kayak yang nampak nyata ke seperti gambar gini:
 
 ```rust
 let a: [i32; 5] = [1, 2, 3, 4, 5];
 ```
 
-Here, `i32` is the type of each element. After the semicolon, the number `5`
-indicates the array contains five elements.
+Disini tipe dari (*Here, `i32` is the type of each element*) wujud rupa nilai elemen (i32) menempati bagian penyemat wujud tipe di tiap isian (*each element*). Mengekori titik & (After the semicolon, the number 5 indicates the array contains five elements) koma tadi (semicolon), rupa parameter `5` mensimulasikan besaran tataan (array contains) berjenis elemen array berwujud di kapasitas yang punya 5 rupa entitas.
 
-You can also initialize an array to contain the same value for each element by
-specifying the initial value, followed by a semicolon, and then the length of
-the array in square brackets, as shown here:
+Di lain keleluasaan, pengguna pun berpeluang untuk dapat menyusupkan fungsional dari program inisialisasi awal ke tipe data / wadah (You can also initialize an array to contain the same value for each element by specifying the initial value, followed by a semicolon, and then the length of the array in square brackets, as shown here) atau (*array*), hal ini difungsikan buat mewadahi satu entitas nilai mutlak dan diseragamkan kepada keseluruh penjuru ragam tipe setiap wujud nilai (*element*), diset pada waktu mula awalan mendaulatnya yakni lewat pematokan penyebutan (specifying the initial value), lalu membuntuti belakang lantas mengekor dengan titik & koma (`followed by a semicolon`), selanjutnya menaruh nominal dimensi (length of the array in square brackets) per pangkalan wadah isinya berpadu penutup tipe tanda (*square brackets*) membelit memojok dengan batasan layaknya (as shown here):
 
 ```rust
 let a = [3; 5];
 ```
 
-The array named `a` will contain `5` elements that will all be set to the value
-`3` initially. This is the same as writing `let a = [3, 3, 3, 3, 3];` but in a
-more concise way.
+Sistem data yang berwadah memanggil wujud dari rupa panggilan penyemat (The array named `a` will contain `5` elements that will all be set to the value `3` initially) atas rujukan `a` akan mengampukan kuota atau mencakup elemen sebanayk `5` lalu komponen ini secara teratur terdaulat utuh untuk dikanalisasikan pada wujud tataan bertata-letak ke tataan penilai berpenilaian parameter `3` buat titik mula rupa (`initially`). Proses di wujud ini bersinonim lantas (This is the same as writing `let a = [3, 3, 3, 3, 3];` but in a more concise way) memiliki persaudaraan identik kepada tipe yang sama (let a = [3, 3, 3, 3, 3];) bedanya yaitu lebih ramping tak melelahkan pengetikannya berwujud di kesederhanaan / bentuk (`concise way`).
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="accessing-array-elements"></a>
 
-#### Array Element Access
+#### Mengakses Elemen Array (Array Element Access)
 
-An array is a single chunk of memory of a known, fixed size that can be
-allocated on the stack. You can access elements of an array using indexing,
-like this:
+Satu tipe pangkalan wujud kolektif yakni (*array*) pada dasarnya (An array is a single chunk of memory of a known, fixed size that can be allocated on the stack) dipahami atas rupa pen-kodingannya itu ialah potongan tunggal / secuil dari wujud penumpukkan atau penyimpanan (single chunk of memory of a known, fixed size that can be allocated on the stack) dan menempati perkapasitas-an dengan batas memori ukurannya yang (fixed size) telah dimafhumi rupa elemen wujud rupa ukurannya, sehingga diperbolehkan pendistribusian parameter ini di wujud memori susun (`allocated on the stack`). Mengintip atau pun mengambil perentitas wujud isian di dalam sebuah pangkalan tipe _array_ tak repot serta gampang (*You can access elements of an array using indexing, like this*), bisa memakai parameter dengan nama `indexing`, di wujud penampang wujud tipe bentuk macam hal di berikut ya (like this):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -327,15 +214,11 @@ like this:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-14-array-indexing/src/main.rs}}
 ```
 
-In this example, the variable named `first` will get the value `1` because that
-is the value at index `[0]` in the array. The variable named `second` will get
-the value `2` from index `[1]` in the array.
+Model tataan misal program simulasi ini menunjukkan (In this example, the variable named `first` will get the value `1` because that is the value at index `[0]` in the array) bahwa entitas di komponen dengan paramater yang dikasih sebutan _first_ lantas segera merengkuh muatan `1` penyebabnya ia lah rupa pada isian indeks di kedudukannya dari (index) poin wujud rupa nilai elemen `[0]` menduduki barisan ke `array`. Demikian tataan atas rupa paramater (`The variable named second will get the value 2 from index [1] in the array`) bersandi pemanggilan di penyebutan `second` mengkonvergensi meraup nilai yaitu rupa parameter `2` dan mengambil rupa isiannya bersandar posisi penunjuk ke baris (`index`) pada wujud `[1]` dari komponen data parameter _array_.
 
-#### Invalid Array Element Access
+#### Akses Elemen Array yang Tidak Valid (Invalid Array Element Access)
 
-Let’s see what happens if you try to access an element of an array that is past
-the end of the array. Say you run this code, similar to the guessing game in
-Chapter 2, to get an array index from the user:
+Intip apa (Let’s see what happens if you try to access an element of an array that is past the end of the array) wujud balasan mesin disaat si modifikator program berusah mengekstrak tipe elemen pangkalan tipe wadah (`array`) pada posisi batasannya yang lantas dipatok lari lantas jauh meninggalkan penghujung akhir antrean dari wadahnya rupa parameter ini _array_. Perumpamaan seandainya pembuat merunning dan (Say you run this code, similar to the guessing game in Chapter 2, to get an array index from the user) ini wujud di mirip (*similar*) di rancangan untuk asah tebak-tebakan nomor di Bab 2, meraup elemen pengindek pangkalan komponen rupa tipe tataan (array index) pangkalan tataan di _array_ mendasar perunjuk masukan pengetikan komponen si pemakainya (from the user):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -343,10 +226,8 @@ Chapter 2, to get an array index from the user:
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-15-invalid-array-access/src/main.rs}}
 ```
 
-This code compiles successfully. If you run this code using `cargo run` and
-enter `0`, `1`, `2`, `3`, or `4`, the program will print out the corresponding
-value at that index in the array. If you instead enter a number past the end of
-the array, such as `10`, you’ll see output like this:
+Dari segi tahap (This code compiles successfully) penyiapan sistem untuk ditafsir program / rupa dari tipe kompilator (`compiles`), di perkenankan lolos sempurna secara fungsionalitas murni ke bahasanya (`successfully`).
+Seandainya di laksanakan mengeksekusi operasi skrip (`If you run this code using cargo run and enter 0, 1, 2, 3, or 4, the program will print out the corresponding value at that index in the array`) bermodalkan wujud eksekutor (`cargo run`) dan menginput tipe parameternya di `0`, di posisi letak tipe `1`, posisi tipe `2`, letak komponen tataan `3`, posisi / or letak rupa tataan wadah di `4`, operasional fungsional program sukses memantulkan keluaran (print out) mencuat mempraktekkan parameter nilai seirama wujud di letaknya (corresponding value at that index in the array) pada jajaran parameter elemen (array) ini. Manakala kamu mendadak di (If you instead enter a number past the end of the array, such as 10, you’ll see output like this) gantinya memasok angka melebih dimensi pangkalan _array_ ini, perumpamaannya mengisinya parameternya (`10`), output atau layar monitor komputer segera menghidangkan laporannya serinci hal di seperti berikut ini (you’ll see output like this):
 
 <!-- manual-regeneration
 cd listings/ch03-common-programming-concepts/no-listing-15-invalid-array-access
@@ -360,21 +241,9 @@ index out of bounds: the len is 5 but the index is 10
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-The program resulted in a runtime error at the point of using an invalid
-value in the indexing operation. The program exited with an error message and
-didn’t execute the final `println!` statement. When you attempt to access an
-element using indexing, Rust will check that the index you’ve specified is less
-than the array length. If the index is greater than or equal to the length,
-Rust will panic. This check has to happen at runtime, especially in this case,
-because the compiler can’t possibly know what value a user will enter when they
-run the code later.
+(The program resulted in a runtime error at the point of using an invalid value in the indexing operation) Proses program menghempaskan modifikator lantas mencuat di (runtime error) galat yang terjadi ketika saat beroperasi dan memicu permasalahan yang di posisi menumpang rupa pemakaian (*using an invalid value in the indexing operation*) nilai komponen rupa tidak sahih di tipe dari wujud pengolahan indek pada tataan _array_. Di mesin komputer (The program exited with an error message and didn’t execute the final `println!` statement) proses ini ditarik keluarnya operasional (exited) dengan penyertaan keterangan peringatan lalu di sisi berbarengan menyudahi serta tak (didn’t) menyelesaikan untuk tataan pemanggilan paramater pencetakkan perintah pada rupa (the final `println!` statement). Kalau (*When you attempt to access an element using indexing, Rust will check that the index you’ve specified is less than the array length*) penggunanya coba memanjat untuk mencabut salah satu entitas di wujud array lewat proses pengindeks-an (*indexing*), rupa Rust segera mencegat dan bakal melakukan *check* bahwasannya angka indek yang disuguhkan sang pengguna itu berwujud perawakan dan tak melebihi rentangan kurang di dari parameter besaran bentuk `array length`. Mengetahui rupa (*If the index is greater than or equal to the length, Rust will panic*) tipe jajaran index ini besarnya malah berwujud di atasnya di atau malahan berskala pada dimensi ukuran array-nya (*length*), pengkompilan dan mesin (*Rust will panic*) membeberkan lapor galat. Pengecekan krusial sedemikian rupa pada jajaran sistem pengawas (This check has to happen at runtime, especially in this case, because the compiler can’t possibly know what value a user will enter when they run the code later) ini sewajarnya diharuskan dan lazim ditaruh (has to happen) disaat (runtime), dengan keadaan spesial seiring berjalannya model proses saat masa di kasus ini, (especially in this case), akibat di sisi kompilatornya yang mustahil (because the compiler can’t possibly) mawas akan mengetahui perihal per-hitungan (know what value) rupa pengguna kelak disemayamkan (a user will enter) lantas mereka melangsungkan perintah jalankan eksekusi dari hal / pengetikkannya (*run the code later*).
 
-This is an example of Rust’s memory safety principles in action. In many
-low-level languages, this kind of check is not done, and when you provide an
-incorrect index, invalid memory can be accessed. Rust protects you against this
-kind of error by immediately exiting instead of allowing the memory access and
-continuing. Chapter 9 discusses more of Rust’s error handling and how you can
-write readable, safe code that neither panics nor allows invalid memory access.
+Ini sebentuk parameter (This is an example of Rust’s memory safety principles in action) dan tipe sampel atas manifestasi rupa kaidah atau prisip-prinsip untuk keamanan memori di sistem Rust beraksi. Sedang banyak rupa bahasa berlevel primitif di bawah ini (*In many low-level languages, this kind of check is not done, and when you provide an incorrect index, invalid memory can be accessed*), tipe pengkondisian pemeriksaan rupa di varian sedemikian rupanya luput dilakukan, akhirnya tak usah ditanya tatkala menjejalkan nilai untuk rentangan indeks ke rupa-rupa di tempatnya yang (*when you provide an incorrect index*), sistem mesin dan komputer gampang terperosok beroperasi memasuki jajaran di (*invalid memory can be accessed*). Keuntungan dan pemakaian yang disokong dengan (*Rust protects you against this kind of error by immediately exiting instead of allowing the memory access and continuing*) Rust yaitu si dia senantiasa tameng pelindung atas bentuk kelalaian _error_ wujud komponen data macam di model (kind of error) koding memori dan dengan berani dia seketika _exiting_ memutus paksa program dari kelanjutannya dibanding dia mengasih restu (instead of allowing) pelancaran dan operasi peretasan (the memory access) di tipe (and continuing) memori komputer. [Bab 9] kelak membicarakan ulasan (*Chapter 9 discusses more of Rust’s error handling and how you can write readable, safe code that neither panics nor allows invalid memory access*) dan menjurus pada kupasannya Rust's penanganan terhadap _error handling_ bersanding juga bahasan dari (*and how you can write readable*) rupa di kode dan struktur penulisan program nan sedap dibaca (readable), koding dengan prinsip safety (`safe code`) lantas yang mustahil meng-kepalkan wujud `panics` tak teratur ke depan tak lantas (nor allows) ke parameter wujud rupa yang me-mudahkan celah parameter berwujud rupa akses-akses pada ruang mesin *invalid memory access*.
 
 [comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
 [twos-complement]: https://en.wikipedia.org/wiki/Two%27s_complement

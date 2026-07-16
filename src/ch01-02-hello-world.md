@@ -1,31 +1,31 @@
-## Hello, World!
+## Halo, Dunia! (Hello, World!)
 
-Now that you’ve installed Rust, it’s time to write your first Rust program.
-It’s traditional when learning a new language to write a little program that
-prints the text `Hello, world!` to the screen, so we’ll do the same here!
+Sekarang setelah Anda menginstal Rust, saatnya menulis program Rust pertama Anda.
+Sudah menjadi tradisi ketika mempelajari bahasa baru untuk menulis program kecil yang
+mencetak teks `Hello, world!` (Halo, dunia!) ke layar, jadi kita akan melakukan hal yang sama di sini!
 
-> Note: This book assumes basic familiarity with the command line. Rust makes
-> no specific demands about your editing or tooling or where your code lives, so
-> if you prefer to use an IDE instead of the command line, feel free to use your
-> favorite IDE. Many IDEs now have some degree of Rust support; check the IDE’s
-> documentation for details. The Rust team has been focusing on enabling great
-> IDE support via `rust-analyzer`. See [Appendix D][devtools]<!-- ignore -->
-> for more details.
+> Catatan: Buku ini mengasumsikan keakraban dasar dengan baris perintah (command line). Rust tidak membuat
+> tuntutan khusus tentang alat pengeditan Anda atau di mana kode Anda berada, jadi
+> jika Anda lebih suka menggunakan IDE daripada baris perintah, silakan gunakan IDE favorit
+> Anda. Banyak IDE sekarang memiliki tingkat dukungan Rust; periksa dokumentasi IDE
+> untuk detailnya. Tim Rust telah berfokus pada pengaktifan dukungan IDE yang hebat
+> melalui `rust-analyzer`. Lihat [Apendiks D][devtools]<!-- ignore -->
+> untuk detail lebih lanjut.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="creating-a-project-directory"></a>
 
-### Project Directory Setup
+### Penyiapan Direktori Proyek
 
-You’ll start by making a directory to store your Rust code. It doesn’t matter
-to Rust where your code lives, but for the exercises and projects in this book,
-we suggest making a _projects_ directory in your home directory and keeping all
-your projects there.
+Anda akan memulai dengan membuat direktori (folder) untuk menyimpan kode Rust Anda. Tidak masalah
+bagi Rust di mana kode Anda berada, tetapi untuk latihan dan proyek dalam buku ini,
+kami menyarankan untuk membuat direktori _projects_ (proyek) di direktori home Anda dan menyimpan semua
+proyek Anda di sana.
 
-Open a terminal and enter the following commands to make a _projects_ directory
-and a directory for the “Hello, world!” project within the _projects_ directory.
+Buka terminal dan masukkan perintah berikut untuk membuat direktori _projects_
+dan direktori untuk proyek "Hello, world!" di dalam direktori _projects_.
 
-For Linux, macOS, and PowerShell on Windows, enter this:
+Untuk Linux, macOS, dan PowerShell di Windows, masukkan ini:
 
 ```console
 $ mkdir ~/projects
@@ -34,7 +34,7 @@ $ mkdir hello_world
 $ cd hello_world
 ```
 
-For Windows CMD, enter this:
+Untuk CMD Windows, masukkan ini:
 
 ```cmd
 > mkdir "%USERPROFILE%\projects"
@@ -46,16 +46,16 @@ For Windows CMD, enter this:
 <!-- Old headings. Do not remove or links may break. -->
 <a id="writing-and-running-a-rust-program"></a>
 
-### Rust Program Basics
+### Dasar-dasar Program Rust
 
-Next, make a new source file and call it _main.rs_. Rust files always end with
-the _.rs_ extension. If you’re using more than one word in your filename, the
-convention is to use an underscore to separate them. For example, use
-_hello_world.rs_ rather than _helloworld.rs_.
+Selanjutnya, buat file sumber (source file) baru dan panggil _main.rs_. File Rust selalu diakhiri dengan
+ekstensi _.rs_. Jika Anda menggunakan lebih dari satu kata dalam nama file Anda,
+konvensinya adalah menggunakan garis bawah (underscore) untuk memisahkannya. Misalnya, gunakan
+_hello_world.rs_ daripada _helloworld.rs_.
 
-Now open the _main.rs_ file you just created and enter the code in Listing 1-1.
+Sekarang buka file _main.rs_ yang baru saja Anda buat dan masukkan kode pada Listing 1-1.
 
-<Listing number="1-1" file-name="main.rs" caption="A program that prints `Hello, world!`">
+<Listing number="1-1" file-name="main.rs" caption="Program yang mencetak `Hello, world!`">
 
 ```rust
 fn main() {
@@ -65,9 +65,9 @@ fn main() {
 
 </Listing>
 
-Save the file and go back to your terminal window in the
-_~/projects/hello_world_ directory. On Linux or macOS, enter the following
-commands to compile and run the file:
+Simpan file dan kembali ke jendela terminal Anda di direktori
+_~/projects/hello_world_. Di Linux atau macOS, masukkan perintah berikut
+untuk mengkompilasi dan menjalankan file:
 
 ```console
 $ rustc main.rs
@@ -75,7 +75,7 @@ $ ./main
 Hello, world!
 ```
 
-On Windows, enter the command `.\main` instead of `./main`:
+Di Windows, masukkan perintah `.\main` alih-alih `./main`:
 
 ```powershell
 > rustc main.rs
@@ -83,22 +83,22 @@ On Windows, enter the command `.\main` instead of `./main`:
 Hello, world!
 ```
 
-Regardless of your operating system, the string `Hello, world!` should print to
-the terminal. If you don’t see this output, refer back to the
-[“Troubleshooting”][troubleshooting]<!-- ignore --> part of the Installation
-section for ways to get help.
+Terlepas dari sistem operasi Anda, string `Hello, world!` harus tercetak ke
+terminal. Jika Anda tidak melihat output ini, kembali ke
+bagian ["Pemecahan Masalah"][troubleshooting]<!-- ignore --> dari bagian Instalasi
+untuk cara mendapatkan bantuan.
 
-If `Hello, world!` did print, congratulations! You’ve officially written a Rust
-program. That makes you a Rust programmer—welcome!
+Jika `Hello, world!` tercetak, selamat! Anda telah resmi menulis program Rust.
+Itu membuat Anda menjadi programmer Rust—selamat datang!
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="anatomy-of-a-rust-program"></a>
 
-### The Anatomy of a Rust Program
+### Anatomi Program Rust
 
-Let’s review this “Hello, world!” program in detail. Here’s the first piece of
-the puzzle:
+Mari kita tinjau program "Hello, world!" ini secara mendetail. Berikut adalah bagian pertama dari
+teka-teki ini:
 
 ```rust
 fn main() {
@@ -106,75 +106,75 @@ fn main() {
 }
 ```
 
-These lines define a function named `main`. The `main` function is special: It
-is always the first code that runs in every executable Rust program. Here, the
-first line declares a function named `main` that has no parameters and returns
-nothing. If there were parameters, they would go inside the parentheses (`()`).
+Baris-baris ini mendefinisikan sebuah fungsi bernama `main`. Fungsi `main` itu spesial: Ini
+selalu merupakan kode pertama yang berjalan di setiap program Rust yang dapat dieksekusi (executable). Di sini,
+baris pertama mendeklarasikan fungsi bernama `main` yang tidak memiliki parameter dan tidak mengembalikan
+apa pun. Jika ada parameter, mereka akan berada di dalam tanda kurung (`()`).
 
-The function body is wrapped in `{}`. Rust requires curly brackets around all
-function bodies. It’s good style to place the opening curly bracket on the same
-line as the function declaration, adding one space in between.
+Isi fungsi dibungkus dalam `{}`. Rust membutuhkan tanda kurung kurawal di sekitar semua
+isi fungsi. Adalah gaya yang baik (good style) untuk menempatkan kurung kurawal pembuka pada baris yang sama
+dengan deklarasi fungsi, menambahkan satu spasi di antaranya.
 
-> Note: If you want to stick to a standard style across Rust projects, you can
-> use an automatic formatter tool called `rustfmt` to format your code in a
-> particular style (more on `rustfmt` in
-> [Appendix D][devtools]<!-- ignore -->). The Rust team has included this tool
-> with the standard Rust distribution, as `rustc` is, so it should already be
-> installed on your computer!
+> Catatan: Jika Anda ingin tetap berpegang pada gaya standar di seluruh proyek Rust, Anda dapat
+> menggunakan alat pemformatan otomatis bernama `rustfmt` untuk memformat kode Anda dalam gaya
+> tertentu (lebih lanjut tentang `rustfmt` di
+> [Apendiks D][devtools]<!-- ignore -->). Tim Rust telah menyertakan alat ini
+> dengan distribusi Rust standar, sama seperti `rustc`, jadi ini seharusnya sudah
+> diinstal di komputer Anda!
 
-The body of the `main` function holds the following code:
+Isi dari fungsi `main` menampung kode berikut:
 
 ```rust
 println!("Hello, world!");
 ```
 
-This line does all the work in this little program: It prints text to the
-screen. There are three important details to notice here.
+Baris ini melakukan semua pekerjaan dalam program kecil ini: Ini mencetak teks ke
+layar. Ada tiga detail penting yang perlu diperhatikan di sini.
 
-First, `println!` calls a Rust macro. If it had called a function instead, it
-would be entered as `println` (without the `!`). Rust macros are a way to write
-code that generates code to extend Rust syntax, and we’ll discuss them in more
-detail in [Chapter 20][ch20-macros]<!-- ignore -->. For now, you just need to
-know that using a `!` means that you’re calling a macro instead of a normal
-function and that macros don’t always follow the same rules as functions.
+Pertama, `println!` memanggil macro Rust. Jika itu memanggil fungsi, itu
+akan dimasukkan sebagai `println` (tanpa `!`). Macro Rust adalah cara menulis
+kode yang menghasilkan kode untuk memperluas sintaks Rust, dan kita akan membahasnya lebih
+detail di [Bab 20][ch20-macros]<!-- ignore -->. Untuk saat ini, Anda hanya perlu
+tahu bahwa menggunakan `!` berarti Anda memanggil macro alih-alih fungsi biasa
+dan bahwa macro tidak selalu mengikuti aturan yang sama dengan fungsi.
 
-Second, you see the `"Hello, world!"` string. We pass this string as an argument
-to `println!`, and the string is printed to the screen.
+Kedua, Anda melihat string `"Hello, world!"`. Kami memberikan string ini sebagai argumen
+ke `println!`, dan string tersebut dicetak ke layar.
 
-Third, we end the line with a semicolon (`;`), which indicates that this
-expression is over, and the next one is ready to begin. Most lines of Rust code
-end with a semicolon.
+Ketiga, kita mengakhiri baris dengan titik koma (`;`), yang menunjukkan bahwa
+ekspresi ini sudah selesai, dan ekspresi berikutnya siap untuk dimulai. Sebagian besar baris kode Rust
+diakhiri dengan titik koma.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="compiling-and-running-are-separate-steps"></a>
 
-### Compilation and Execution
+### Kompilasi dan Eksekusi
 
-You’ve just run a newly created program, so let’s examine each step in the
-process.
+Anda baru saja menjalankan program yang baru dibuat, jadi mari kita periksa setiap langkah dalam
+prosesnya.
 
-Before running a Rust program, you must compile it using the Rust compiler by
-entering the `rustc` command and passing it the name of your source file, like
-this:
+Sebelum menjalankan program Rust, Anda harus mengkompilasinya menggunakan kompiler Rust dengan
+memasukkan perintah `rustc` dan memberikannya nama file sumber Anda, seperti
+ini:
 
 ```console
 $ rustc main.rs
 ```
 
-If you have a C or C++ background, you’ll notice that this is similar to `gcc`
-or `clang`. After compiling successfully, Rust outputs a binary executable.
+Jika Anda memiliki latar belakang C atau C++, Anda akan menyadari bahwa ini mirip dengan `gcc`
+atau `clang`. Setelah kompilasi berhasil, Rust mengeluarkan eksekusi biner (binary executable).
 
-On Linux, macOS, and PowerShell on Windows, you can see the executable by
-entering the `ls` command in your shell:
+Di Linux, macOS, dan PowerShell di Windows, Anda dapat melihat file yang dapat dieksekusi dengan
+memasukkan perintah `ls` di shell Anda:
 
 ```console
 $ ls
 main  main.rs
 ```
 
-On Linux and macOS, you’ll see two files. With PowerShell on Windows, you’ll
-see the same three files that you would see using CMD. With CMD on Windows, you
-would enter the following:
+Di Linux dan macOS, Anda akan melihat dua file. Dengan PowerShell di Windows, Anda akan
+melihat tiga file yang sama dengan yang Anda lihat menggunakan CMD. Dengan CMD di Windows, Anda
+akan memasukkan yang berikut ini:
 
 ```cmd
 > dir /B %= the /B option says to only show the file names =%
@@ -183,31 +183,31 @@ main.pdb
 main.rs
 ```
 
-This shows the source code file with the _.rs_ extension, the executable file
-(_main.exe_ on Windows, but _main_ on all other platforms), and, when using
-Windows, a file containing debugging information with the _.pdb_ extension.
-From here, you run the _main_ or _main.exe_ file, like this:
+Ini menunjukkan file kode sumber dengan ekstensi _.rs_, file yang dapat dieksekusi
+(_main.exe_ di Windows, tetapi _main_ di semua platform lain), dan, saat menggunakan
+Windows, sebuah file yang berisi informasi debugging dengan ekstensi _.pdb_.
+Dari sini, Anda menjalankan file _main_ atau _main.exe_, seperti ini:
 
 ```console
-$ ./main # or .\main on Windows
+$ ./main # atau .\main di Windows
 ```
 
-If your _main.rs_ is your “Hello, world!” program, this line prints `Hello,
-world!` to your terminal.
+Jika _main.rs_ Anda adalah program "Hello, world!" Anda, baris ini mencetak `Hello,
+world!` ke terminal Anda.
 
-If you’re more familiar with a dynamic language, such as Ruby, Python, or
-JavaScript, you might not be used to compiling and running a program as
-separate steps. Rust is an _ahead-of-time compiled_ language, meaning you can
-compile a program and give the executable to someone else, and they can run it
-even without having Rust installed. If you give someone a _.rb_, _.py_, or
-_.js_ file, they need to have a Ruby, Python, or JavaScript implementation
-installed (respectively). But in those languages, you only need one command to
-compile and run your program. Everything is a trade-off in language design.
+Jika Anda lebih akrab dengan bahasa dinamis, seperti Ruby, Python, atau
+JavaScript, Anda mungkin tidak terbiasa mengkompilasi dan menjalankan program sebagai
+langkah yang terpisah. Rust adalah bahasa yang _dikompilasi sebelum waktunya (ahead-of-time compiled)_, artinya Anda dapat
+mengkompilasi program dan memberikan file yang dapat dieksekusi kepada orang lain, dan mereka dapat menjalankannya
+bahkan tanpa menginstal Rust. Jika Anda memberi seseorang file _.rb_, _.py_, atau
+_.js_, mereka harus menginstal implementasi Ruby, Python, atau JavaScript
+(masing-masing). Tetapi dalam bahasa tersebut, Anda hanya memerlukan satu perintah untuk
+mengkompilasi dan menjalankan program Anda. Semuanya adalah pertukaran (trade-off) dalam desain bahasa.
 
-Just compiling with `rustc` is fine for simple programs, but as your project
-grows, you’ll want to manage all the options and make it easy to share your
-code. Next, we’ll introduce you to the Cargo tool, which will help you write
-real-world Rust programs.
+Hanya kompilasi dengan `rustc` tidak masalah untuk program sederhana, tetapi seiring dengan
+berkembangnya proyek Anda, Anda akan ingin mengelola semua opsi dan membuatnya mudah untuk membagikan
+kode Anda. Selanjutnya, kami akan memperkenalkan Anda pada alat Cargo, yang akan membantu Anda menulis
+program Rust di dunia nyata.
 
 [troubleshooting]: ch01-01-installation.html#troubleshooting
 [devtools]: appendix-04-useful-development-tools.html

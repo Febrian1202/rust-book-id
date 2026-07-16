@@ -1,70 +1,58 @@
-## Appendix A: Keywords
+## Apendiks A: Kata Kunci (Keywords)
 
-The following lists contain keywords that are reserved for current or future
-use by the Rust language. As such, they cannot be used as identifiers (except
-as raw identifiers, as we discuss in the [“Raw
-Identifiers”][raw-identifiers]<!-- ignore --> section). _Identifiers_ are names
-of functions, variables, parameters, struct fields, modules, crates, constants,
-macros, static values, attributes, types, traits, or lifetimes.
+Berikut (`The following lists contain keywords that are reserved for current or future use by the Rust language`). Sebagaimana (`As such, they cannot be used as identifiers (except as raw identifiers, as we discuss in the "Raw Identifiers" section)`). Kata (`Identifiers are names of functions, variables, parameters, struct fields, modules, crates, constants, macros, static values, attributes, types, traits, or lifetimes`).
 
 [raw-identifiers]: #raw-identifiers
 
-### Keywords Currently in Use
+### Kata Kunci yang Saat Ini Digunakan (Keywords Currently in Use)
 
-The following is a list of keywords currently in use, with their functionality
-described.
+Ini (`The following is a list of keywords currently in use, with their functionality described`).
 
-- **`as`**: Perform primitive casting, disambiguate the specific trait
-  containing an item, or rename items in `use` statements.
-- **`async`**: Return a `Future` instead of blocking the current thread.
-- **`await`**: Suspend execution until the result of a `Future` is ready.
-- **`break`**: Exit a loop immediately.
-- **`const`**: Define constant items or constant raw pointers.
-- **`continue`**: Continue to the next loop iteration.
-- **`crate`**: In a module path, refers to the crate root.
-- **`dyn`**: Dynamic dispatch to a trait object.
-- **`else`**: Fallback for `if` and `if let` control flow constructs.
-- **`enum`**: Define an enumeration.
-- **`extern`**: Link an external function or variable.
-- **`false`**: Boolean false literal.
-- **`fn`**: Define a function or the function pointer type.
-- **`for`**: Loop over items from an iterator, implement a trait, or specify a
-  higher ranked lifetime.
-- **`if`**: Branch based on the result of a conditional expression.
-- **`impl`**: Implement inherent or trait functionality.
-- **`in`**: Part of `for` loop syntax.
-- **`let`**: Bind a variable.
-- **`loop`**: Loop unconditionally.
-- **`match`**: Match a value to patterns.
-- **`mod`**: Define a module.
-- **`move`**: Make a closure take ownership of all its captures.
-- **`mut`**: Denote mutability in references, raw pointers, or pattern bindings.
-- **`pub`**: Denote public visibility in struct fields, `impl` blocks, or
-  modules.
-- **`ref`**: Bind by reference.
-- **`return`**: Return from function.
-- **`Self`**: A type alias for the type we are defining or implementing.
-- **`self`**: Method subject or current module.
-- **`static`**: Global variable or lifetime lasting the entire program
-  execution.
-- **`struct`**: Define a structure.
-- **`super`**: Parent module of the current module.
-- **`trait`**: Define a trait.
-- **`true`**: Boolean true literal.
-- **`type`**: Define a type alias or associated type.
-- **`union`**: Define a [union][union]<!-- ignore -->; is a keyword only when
-  used in a union declaration.
-- **`unsafe`**: Denote unsafe code, functions, traits, or implementations.
-- **`use`**: Bring symbols into scope.
-- **`where`**: Denote clauses that constrain a type.
-- **`while`**: Loop conditionally based on the result of an expression.
+- **`as`**: Berfungsi (`Perform primitive casting, disambiguate the specific trait containing an item, or rename items in use statements.`)
+- **`async`**: Memberikan (`Return a Future instead of blocking the current thread.`)
+- **`await`**: Menghentikan (`Suspend execution until the result of a Future is ready.`)
+- **`break`**: Menyudahi (`Exit a loop immediately.`)
+- **`const`**: Mendeklarasikan (`Define constant items or constant raw pointers.`)
+- **`continue`**: Melompat (`Continue to the next loop iteration.`)
+- **`crate`**: Dalam (`In a module path, refers to the crate root.`)
+- **`dyn`**: Dinamika (`Dynamic dispatch to a trait object.`)
+- **`else`**: Cadangan (`Fallback for if and if let control flow constructs.`)
+- **`enum`**: Mendefinisikan (`Define an enumeration.`)
+- **`extern`**: Mengaitkan (`Link an external function or variable.`)
+- **`false`**: Tipe (`Boolean false literal.`)
+- **`fn`**: Mencanangkan (`Define a function or the function pointer type.`)
+- **`for`**: Berulang (`Loop over items from an iterator, implement a trait, or specify a higher ranked lifetime.`)
+- **`if`**: Percabangan (`Branch based on the result of a conditional expression.`)
+- **`impl`**: Mengimplementasikan (`Implement inherent or trait functionality.`)
+- **`in`**: Komponen (`Part of for loop syntax.`)
+- **`let`**: Mengikat (`Bind a variable.`)
+- **`loop`**: Berulang (`Loop unconditionally.`)
+- **`match`**: Memadankan (`Match a value to patterns.`)
+- **`mod`**: Mendeklarasikan (`Define a module.`)
+- **`move`**: Menugaskan (`Make a closure take ownership of all its captures.`)
+- **`mut`**: Menandakan (`Denote mutability in references, raw pointers, or pattern bindings.`)
+- **`pub`**: Menandakan (`Denote public visibility in struct fields, impl blocks, or modules.`)
+- **`ref`**: Mengikat (`Bind by reference.`)
+- **`return`**: Mengembalikan (`Return from function.`)
+- **`Self`**: Alias (`A type alias for the type we are defining or implementing.`)
+- **`self`**: Subjek (`Method subject or current module.`)
+- **`static`**: Variabel (`Global variable or lifetime lasting the entire program execution.`)
+- **`struct`**: Mendeklarasikan (`Define a structure.`)
+- **`super`**: Induk (`Parent module of the current module.`)
+- **`trait`**: Mendeklarasikan (`Define a trait.`)
+- **`true`**: Tipe (`Boolean true literal.`)
+- **`type`**: Mendeklarasikan (`Define a type alias or associated type.`)
+- **`union`**: Mendeklarasikan (`Define a union; is a keyword only when used in a union declaration.`)
+- **`unsafe`**: Menandakan (`Denote unsafe code, functions, traits, or implementations.`)
+- **`use`**: Membawa (`Bring symbols into scope.`)
+- **`where`**: Menandakan (`Denote clauses that constrain a type.`)
+- **`while`**: Berulang (`Loop conditionally based on the result of an expression.`)
 
 [union]: ../reference/items/unions.html
 
-### Keywords Reserved for Future Use
+### Kata Kunci yang Direservasi untuk Masa Depan (Keywords Reserved for Future Use)
 
-The following keywords do not yet have any functionality but are reserved by
-Rust for potential future use:
+Kata (`The following keywords do not yet have any functionality but are reserved by Rust for potential future use`):
 
 - `abstract`
 - `become`
@@ -81,13 +69,11 @@ Rust for potential future use:
 - `virtual`
 - `yield`
 
-### Raw Identifiers
+### Pengidentifikasi Mentah (Raw Identifiers)
 
-_Raw identifiers_ are the syntax that lets you use keywords where they wouldn’t
-normally be allowed. You use a raw identifier by prefixing a keyword with `r#`.
+_Raw identifiers_ adalah (`Raw identifiers are the syntax that lets you use keywords where they wouldn’t normally be allowed`). Koder (`You use a raw identifier by prefixing a keyword with r#`).
 
-For example, `match` is a keyword. If you try to compile the following function
-that uses `match` as its name:
+Misal (`For example, match is a keyword`). Andai (`If you try to compile the following function that uses match as its name`):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -97,7 +83,7 @@ fn match(needle: &str, haystack: &str) -> bool {
 }
 ```
 
-you’ll get this error:
+kelak (`you’ll get this error`):
 
 ```text
 error: expected identifier, found keyword `match`
@@ -107,9 +93,7 @@ error: expected identifier, found keyword `match`
   |    ^^^^^ expected identifier, found keyword
 ```
 
-The error shows that you can’t use the keyword `match` as the function
-identifier. To use `match` as a function name, you need to use the raw
-identifier syntax, like this:
+Pesan (`The error shows that you can’t use the keyword match as the function identifier`). Guna (`To use match as a function name, you need to use the raw identifier syntax, like this`):
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -123,18 +107,8 @@ fn main() {
 }
 ```
 
-This code will compile without any errors. Note the `r#` prefix on the function
-name in its definition as well as where the function is called in `main`.
+Skrip (`This code will compile without any errors`). Catat (`Note the r# prefix on the function name in its definition as well as where the function is called in main`).
 
-Raw identifiers allow you to use any word you choose as an identifier, even if
-that word happens to be a reserved keyword. This gives us more freedom to choose
-identifier names, as well as lets us integrate with programs written in a
-language where these words aren’t keywords. In addition, raw identifiers allow
-you to use libraries written in a different Rust edition than your crate uses.
-For example, `try` isn’t a keyword in the 2015 edition but is in the 2018, 2021,
-and 2024 editions. If you depend on a library that is written using the 2015
-edition and has a `try` function, you’ll need to use the raw identifier syntax,
-`r#try` in this case, to call that function from your code on later editions.
-See [Appendix E][appendix-e]<!-- ignore --> for more information on editions.
+Fitur (`Raw identifiers allow you to use any word you choose as an identifier, even if that word happens to be a reserved keyword`). Kebebasan (`This gives us more freedom to choose identifier names, as well as lets us integrate with programs written in a language where these words aren’t keywords`). Turut (`In addition, raw identifiers allow you to use libraries written in a different Rust edition than your crate uses`). Umpamanya (`For example, try isn’t a keyword in the 2015 edition but is in the 2018, 2021, and 2024 editions`). Bila (`If you depend on a library that is written using the 2015 edition and has a try function, you’ll need to use the raw identifier syntax, r#try in this case, to call that function from your code on later editions`). Tilik (`See Appendix E for more information on editions`).
 
 [appendix-e]: appendix-05-editions.html

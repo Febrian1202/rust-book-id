@@ -1,7 +1,6 @@
-## Appendix F: Translations of the Book
+## Apendiks F: Macam-macam Terjemahan Publikasi Ebook Ini (Translations of the Book)
 
-For resources in languages other than English. Most are still in progress; see
-[the Translations label][label] to help or let us know about a new translation!
+Sumber (`For resources in languages other than English`). Banyak (`Most are still in progress; see the Translations label to help or let us know about a new translation!`)
 
 [label]: https://github.com/rust-lang/book/issues?q=is%3Aopen+is%3Aissue+label%3ATranslations
 

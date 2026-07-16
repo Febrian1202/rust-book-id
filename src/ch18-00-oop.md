@@ -1,17 +1,7 @@
-# Object-Oriented Programming Features
+# Fitur Pemrograman Berorientasi Objek (OOP) di Rust
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="object-oriented-programming-features-of-rust"></a>
 
-Object-oriented programming (OOP) is a way of modeling programs. Objects as a
-programmatic concept were introduced in the programming language Simula in the
-1960s. Those objects influenced Alan Kay’s programming architecture in which
-objects pass messages to each other. To describe this architecture, he coined
-the term _object-oriented programming_ in 1967. Many competing definitions
-describe what OOP is, and by some of these definitions Rust is object oriented
-but by others it is not. In this chapter, we’ll explore certain characteristics
-that are commonly considered object oriented and how those characteristics
-translate to idiomatic Rust. We’ll then show you how to implement an
-object-oriented design pattern in Rust and discuss the trade-offs of doing so
-versus implementing a solution using some of Rust’s strengths instead.
+Pemrograman berorientasi objek atau _object-oriented programming (OOP)_ merupakan suatu jalan (_way_) di ranah pendekatan merancang dan pemodelan pada program (_modeling programs_). Konsep objek secara pemograman (_Objects as a programmatic concept_) dicetuskan mulanya dari keberadaan peranti program berbahasa Simula saat masa era dekade 1960an. Keberadaan instrumen tersebut sukses mempengaruhi corak pemikiran arsitekturnya Alan Kay, (_in which objects pass messages to each other_). Saat mengurai dari corak fungsional rupa tataan arsitekturnya inilah, beliau melahirkan istilah _object-oriented programming_ di tahun 1967. Sedemikian limpahnya definisi tandingan yang bermunculan mendadar seputar wujud OOP sebenarnya, lantas beranjak berdasar sebagian atas definisi itu _Rust is object oriented_, biarpun dari kacamata batasan yang lain menyebut ia justru bukan OOP (_by others it is not_). Pada rupa bab ini, kami kelak (_explore certain characteristics that are commonly considered object oriented and how those characteristics translate to idiomatic Rust_). Lantas kelak dari parameter (We’ll then show you how to implement an object-oriented design pattern in Rust and discuss the trade-offs of doing so versus implementing a solution using some of Rust’s strengths instead).
