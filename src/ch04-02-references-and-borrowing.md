@@ -38,30 +38,31 @@ arah `String` `s1`</span>
 > operator dereferensi pada Bab 8 dan mendiskusikan berbagai rincian dari *dereferencing* pada
 > Bab 15.
 
-Mari telusuri secara lebih mendalam tentang perihal dari pemanggilan fungsional ini (Let’s take a closer look at the function call here):
+Mari telusuri lebih dekat tentang pemanggilan fungsi tersebut:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-07-reference/src/main.rs:here}}
 ```
 
-Penulisan sintaks `&s1` memungkinkan (lets us) membuat sebuah parameter dari tipe bentuk di entitas `reference` yang bertugas me-_refers_ (merujuk) pada poin di parameter atas elemen nilai (value) untuk `s1`
-kendati tanpa (but does not) _own_ / mengambil-alih dan memiliki bentuk parameternya (it). Lantaran rentangan di _reference_ ini tak mengambil alih dan _does not own it_, poin data pada nilainya yang diretas melalui *pointer* (_the value it points to_) sungguh tidak (_will not be_) serta merta _dropped_ lantas tersingkir manakala tipe referensi-nya telah mandek dikonsumsi (stops being used).
+Sintaks `&s1` memungkinkan kita untuk membuat referensi yang merujuk pada nilai `s1`
+tetapi tidak mengambil alih kepemilikannya (does not own it). Karena tidak mengambil alih kepemilikan, nilai yang dirujuk oleh referensi ini tidak akan dihapus (dropped) saat referensi tersebut berhenti digunakan.
 
-Sejalan dengan parameter di atas _(Likewise)_, parameter wujud penamaan bagi parameter komponen (signature) fungsinya itu menempatkan rupa pemakaian tanda `&` untuk rupa tipe indikasi wujud komponen tipe bentuk dari
-(the type of the parameter `s` is a reference). Coba ditambahkan sejumlah anotasi penjelasan pendukung:
+Demikian pula, penanda (*signature*) dari fungsi tersebut menggunakan `&` untuk menunjukkan
+bahwa tipe parameter `s` adalah sebuah referensi. Mari kita tambahkan beberapa penjelasan:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-08-reference-with-annotations/src/main.rs:here}}
 ```
 
-Area di rentangan wilayah tipe / _scope_ di area cakupan letak elemen wujud atau (_variable `s`_) tersebut berlaku wujud (_is valid_) mirip layaknya rentang pada komponen rupa pem-validasian bagi entitas rupa elemen (_function parameter’s scope_), tak lantas komponen isian atau data rupa di perawakan dari tipe ini (_the value pointed to by the reference_) bakal menjadi usai dan ditendang (_is not dropped_)
-kapanpun di saat komponen dari tipe `s` ditarik dan udahan pemanfaatannya (stops being used), lantarannya tipe parameter komponen wujud di `s` ya (doesn’t have ownership). Dikala (When functions have references as parameters instead of the actual values, we won’t need to return the values in order to give back ownership, because we never had ownership).
+Cakupan (*scope*) variabel `s` sama halnya seperti parameter fungsi pada umumnya, tetapi nilai yang ditunjuk oleh referensi tidak akan dihapus (dropped)
+ketika `s` berhenti digunakan, karena `s` tidak memilikinya (doesn't have ownership). Ketika sebuah fungsi memiliki parameter berupa referensi alih-alih nilai aktual, kita tidak perlu mengembalikan nilai tersebut untuk mengembalikan kepemilikannya, karena kita tidak pernah mengambil kepemilikannya sedari awal.
 
-Pengguna dari wujud per-komponen ini menyebut atau melabelinya ke ranah di aksi fungsional dalam mengkreasi komponen wujud di (reference) dengan julukan parameter wujud tipe peminjaman _(borrowing)_. Diaplikasikan bagai wujud kenyataan alam dan realitas aslinya (_As in real life_), seandainya salah seseorang empunya ke rupa sesuatu atau (_if a person owns something_), kalian sebetulnya difasilitasi meminjam parameter tipe pada rupa komponen wujud elemen per-(_borrow it from them_). Selesai tipe wujud tersebut difungsikan (_When you’re done_), kamu berkewajiban merestitusikan pengembalian ke pemilik (`you have to give it back`). Kan wujud itu parameternya ya (`You don’t own it`).
+Tindakan membuat referensi ini kita sebut sebagai peminjaman (*borrowing*). Seperti halnya di dunia nyata, jika seseorang memiliki sesuatu,
+Anda dapat meminjamnya. Setelah selesai meminjam, Anda harus mengembalikannya. Anda tidak memilikinya.
 
-Alhasil rupa (_So, what happens if we try to modify something we’re borrowing?_), apatah akibat rupa dari pen-jajalan ke perlakuan merubah di wujud rentangan di pangkalan data parameter sesuatu parameter yang kodenya (_borrowing_)? Meretas di (Try the code in Listing 4-6). Pertanda (_Spoiler alert_): Nihil wujud di (It doesn’t work)!
+Lantas, apa yang terjadi jika kita mencoba mengubah sesuatu yang sedang kita pinjam? Cobalah kode pada Listing 4-6. Peringatan: Kode ini tidak akan jalan!
 
-<Listing number="4-6" file-name="src/main.rs" caption="Mencoba lantas memaksa merombak di komponen (modify a borrowed value)">
+<Listing number="4-6" file-name="src/main.rs" caption="Mencoba untuk memodifikasi sebuah nilai pinjaman">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-06/src/main.rs}}
@@ -69,17 +70,17 @@ Alhasil rupa (_So, what happens if we try to modify something we’re borrowing?
 
 </Listing>
 
-Eror yang didapati tipe paramater di sini (Here’s the error):
+Berikut pesan galat (error) yang didapat:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/listing-04-06/output.txt}}
 ```
 
-Semacam parameter tipe dalam komponen `variables` memang baku rupa-rupa di (are immutable by default), wujud demikian serupa hal (so are references). Programer lantas (We’re not allowed to modify something we have a reference to).
+Sama halnya dengan variabel yang secara bawaan (*default*) tidak dapat diubah (*immutable*), begitu pula dengan referensi. Kita tidak diizinkan untuk mengubah nilai dari sebuah referensi.
 
 ### Referensi *Mutable* (Dapat Diubah) / Mutable References
 
-Koder bisa menata dengan wujud tipe lantas (_We can fix the code from Listing 4-6_) mensah-kannya ke pangkalan modifikator (to allow us to modify a borrowed value) bersama parameter di wujud rupa tipe penempatan komponen yang (_with just a few small tweaks that use, instead, a mutable reference_):
+Kita bisa memperbaiki kode dari Listing 4-6 sehingga memungkinkan kita untuk memodifikasi nilai pinjaman hanya dengan beberapa perubahan kecil, yakni dengan menggunakan referensi yang dapat diubah (*mutable reference*):
 
 <Listing file-name="src/main.rs">
 
@@ -89,9 +90,9 @@ Koder bisa menata dengan wujud tipe lantas (_We can fix the code from Listing 4-
 
 </Listing>
 
-Tipe dari rupa elemen komponen (`First, we change s to be mut. Then, we create a mutable reference with &mut s where we call the change function and update the function signature to accept a mutable reference with some_string: &mut String. This makes it very clear that the change function will mutate the value it borrows`).
+Pertama, kita ubah `s` menjadi `mut`. Lalu, kita membuat referensi *mutable* (dapat diubah) dengan `&mut s` pada saat kita memanggil fungsi `change`, dan memperbarui *signature* (penanda) fungsinya agar menerima sebuah referensi *mutable* menggunakan `some_string: &mut String`. Ini dengan jelas menunjukkan bahwa fungsi `change` akan memodifikasi (mutate) nilai yang dipinjamnya.
 
-Rentangan paramater di _Mutable references_ dibelit dari batasan satu yang gede (have one big restriction): Bilamana kamu (If you have a mutable reference to a value, you can have no other references to that value. This code that attempts to create two mutable references to s will fail).
+Referensi *mutable* memiliki satu batasan besar: Jika Anda memiliki referensi *mutable* ke sebuah nilai, Anda tidak boleh memiliki referensi lain ke nilai tersebut. Kode yang mencoba membuat dua referensi *mutable* ke `s` ini akan gagal dikompilasi:
 
 <Listing file-name="src/main.rs">
 
@@ -101,59 +102,59 @@ Rentangan paramater di _Mutable references_ dibelit dari batasan satu yang gede 
 
 </Listing>
 
-Di (Here’s the error):
+Berikut pesan galatnya:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-10-multiple-mut-not-allowed/output.txt}}
 ```
 
-Kesan tipe di rentangan wujud perolehan parameter (This error says that this code is invalid because we cannot borrow s as mutable more than once at a time. The first mutable borrow is in r1 and must last until it’s used in the println!, but between the creation of that mutable reference and its usage, we tried to create another mutable reference in r2 that borrows the same data as r1).
+Pesan error ini menyatakan bahwa kode tersebut tidak valid karena kita tidak dapat meminjam `s` sebagai referensi mutable lebih dari satu kali secara bersamaan. Peminjaman *mutable* pertama dilakukan di `r1` dan harus bertahan hingga ia digunakan dalam fungsi `println!`, tetapi antara saat pembuatan referensi *mutable* itu dan penggunaannya, kita mencoba membuat referensi *mutable* lain di `r2` yang meminjam data yang sama seperti `r1`.
 
-Batas rupa di parameter (_The restriction preventing multiple mutable references to the same data at the same time allows for mutation but in a very controlled fashion_). Tipe di (_It’s something that new Rustaceans struggle with because most languages let you mutate whenever you’d like. The benefit of having this restriction is that Rust can prevent data races at compile time_). Suatu wujud (_data race_) terhitung sama rupanya dan rentangannya pada (similar to a race condition and happens when these three behaviors occur):
+Batasan yang mencegah beberapa referensi *mutable* ke data yang sama pada saat bersamaan ini memungkinkan modifikasi (*mutation*), namun dalam kontrol yang sangat ketat. Hal ini adalah sesuatu yang sering membuat pengguna baru Rust (*Rustaceans*) kesulitan, karena sebagian besar bahasa memperbolehkan Anda melakukan modifikasi kapan pun Anda mau. Keuntungan dari pembatasan ini adalah Rust dapat mencegah terjadinya keadaan balapan (data race) pada saat *compile time* (waktu kompilasi). Sebuah *data race* (keadaan balapan) mirip dengan *race condition*, dan terjadi saat ketiga perilaku ini muncul:
 
-- Di rupa (Two or more pointers access the same data at the same time).
-- Di rupa tipe parameter komponen (At least one of the pointers is being used to write to the data).
-- Rupa parameter mekanisme buat rupa dari sinkronis (There’s no mechanism being used to synchronize access to the data).
+- Dua pointer atau lebih mengakses data yang sama pada saat yang sama.
+- Setidaknya salah satu dari pointer tersebut digunakan untuk menulis (write) data.
+- Tidak ada mekanisme sinkronisasi (synchronize) akses ke data tersebut.
 
-Parameter rupa dari wujud di (_Data races cause undefined behavior and can be difficult to diagnose and fix when you’re trying to track them down at runtime; Rust prevents this problem by refusing to compile code with data races_).
+*Data race* menyebabkan perilaku yang tidak terdefinisi (undefined behavior) dan bisa menjadi sulit untuk diidentifikasi serta diperbaiki saat Anda melacaknya pada saat *runtime*; Rust mencegah masalah ini dengan menolak mengkompilasi kode yang berpotensi memiliki *data race*.
 
-Senantiasanya, (As always, we can use curly brackets to create a new scope, allowing for multiple mutable references, just not simultaneous ones).
+Seperti biasa, kita bisa menggunakan kurung kurawal `{}` untuk membuat cakupan (*scope*) baru, yang memungkinkan kita memiliki beberapa referensi *mutable*, asalkan mereka tidak ada secara bersamaan:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-11-muts-in-separate-scopes/src/main.rs:here}}
 ```
 
-Bahasa di (Rust enforces a similar rule for combining mutable and immutable references. This code results in an error).
+Rust juga menerapkan aturan serupa dalam menggabungkan referensi mutable dan immutable. Kode di bawah ini akan memicu error:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-12-immutable-and-mutable-not-allowed/src/main.rs:here}}
 ```
 
-Di (Here’s the error):
+Berikut pesannya:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-12-immutable-and-mutable-not-allowed/output.txt}}
 ```
 
-Whew! Kita di rupa tipe (_also cannot have a mutable reference while we have an immutable one to the same value_).
+Hore! Kita tidak diperbolehkan memiliki referensi *mutable* sementara kita masih memiliki referensi *immutable* ke nilai yang sama.
 
-Rupa parameter pengguna dan wujud di tipe (_Users of an immutable reference don’t expect the value to suddenly change out from under them! However, multiple immutable references are allowed because no one who is just reading the data has the ability to affect anyone else’s reading of the data_).
+Pengguna dari referensi *immutable* pasti tidak mengharapkan nilainya tiba-tiba berubah begitu saja tanpa sepengetahuan mereka! Namun, memiliki beberapa referensi *immutable* secara bersamaan masih diizinkan karena siapapun yang sekadar membaca datanya, tidak akan punya kuasa untuk memengaruhi pengguna lain yang sedang membaca data tersebut.
 
-Amati kalau sebuah lingkup referensi (_Note that a reference’s scope starts from where it is introduced and continues through the last time that reference is used_). Permisalan untuk tipe (For instance, this code will compile because the last usage of the immutable references is in the println!, before the mutable reference is introduced):
+Perhatikan bahwa cakupan (scope) dari suatu referensi berawal saat ia diperkenalkan dan akan berakhir sesaat setelah referensi tersebut terakhir kali digunakan. Sebagai contoh, kode ini akan berhasil dikompilasi karena penggunaan terakhir dari referensi *immutable* berada di *statement* `println!`, yaitu sebelum referensi *mutable* dideklarasikan:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-13-reference-scope-ends/src/main.rs:here}}
 ```
 
-Rentang paramater _scope_ tipe di (The scopes of the immutable references r1 and r2 end after the println! where they are last used, which is before the mutable reference r3 is created. These scopes don’t overlap, so this code is allowed: The compiler can tell that the reference is no longer being used at a point before the end of the scope).
+Cakupan dari referensi *immutable* `r1` dan `r2` berakhir sesudah `println!` ketika mereka untuk terakhir kalinya digunakan, dan penggunaan terakhir ini terjadi sebelum referensi *mutable* `r3` dibuat. Cakupan mereka tidak tumpang tindih (*overlap*), jadi kode ini diizinkan: Kompiler dapat memastikan bahwa referensi tersebut tidak lagi digunakan sebelum akhir dari suatu lingkup (*scope*).
 
-Kerapkali rupa dan tipe di (Even though borrowing errors may be frustrating at times, remember that it’s the Rust compiler pointing out a potential bug early (at compile time rather than at runtime) and showing you exactly where the problem is. Then, you don’t have to track down why your data isn’t what you thought it was).
+Meskipun memecahkan pesan error _borrowing_ terkadang membuat frustrasi, ingatlah bahwa kompiler Rust sedang menunjukkan potensi keberadaan *bug* lebih awal (saat kompilasi, bukan *runtime*) dan ia menunjukkan dengan akurat di mana masalahnya. Lantas, Anda tidak perlu repot-repot melacak mengapa nilai datanya tidak sesuai dengan apa yang Anda perkirakan.
 
 ### Referensi Dangling / Menggantung (Dangling References)
 
-Pada pangkalan bahasa yang men-supplai tipe wujud dari (In languages with pointers, it’s easy to erroneously create a dangling pointer—a pointer that references a location in memory that may have been given to someone else—by freeing some memory while preserving a pointer to that memory). Pada rupa tipe parameter komponen (In Rust, by contrast, the compiler guarantees that references will never be dangling references: If you have a reference to some data, the compiler will ensure that the data will not go out of scope before the reference to the data does).
+Pada bahasa yang mendukung pointer, mudah sekali membuat kesalahan dengan menciptakan *dangling pointer* secara tak sengaja—yakni sebuah pointer yang menunjuk (reference) ke lokasi di memori yang mungkin telah diberikan ke orang lain—dengan cara membebaskan (freeing) sebagian memori dan tetap membiarkan pointer menunjuk ke memori tersebut. Sebaliknya pada Rust, kompilernya menjamin referensi tidak akan pernah berstatus _dangling reference_: Jika Anda memiliki sebuah referensi ke suatu data, kompilernya akan menjamin bahwa datanya tidak akan keluar dari *scope* (*out of scope*) sebelum referensinya juga terhapus.
 
-Jajallah demi perancangan untuk rupa tipe (Let’s try to create a dangling reference to see how Rust prevents them with a compile-time error):
+Mari kita coba membuat *dangling reference* untuk melihat bagaimana Rust mencegah hal ini melalui sebuah laporan kompilasi:
 
 <Listing file-name="src/main.rs">
 
@@ -163,20 +164,21 @@ Jajallah demi perancangan untuk rupa tipe (Let’s try to create a dangling refe
 
 </Listing>
 
-Lapor ke (Here’s the error):
+Berikut pesannya:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-14-dangling-reference/output.txt}}
 ```
 
-Wujud pesan (_This error message refers to a feature we haven’t covered yet: lifetimes_). Kelak koder menjajaki rupa (We’ll discuss lifetimes in detail in Chapter 10. But, if you disregard the parts about lifetimes, the message does contain the key to why this code is a problem).
+Pesan error ini menyinggung sebuah fitur yang belum kita bahas: *lifetimes* (masa hidup/waktu pakai). Nanti kita akan membahas *lifetimes* secara terperinci di Bab 10. Namun, jika Anda abaikan perihal *lifetimes*, pesannya mencakup informasi penting terkait mengapa kode ini bermasalah:
 
 ```text
 this function's return type contains a borrowed value, but there is no value
 for it to be borrowed from
 ```
+(Tipe kembali fungsi ini berisi sebuah nilai yang dipinjam, tetapi tak ada lagi nilainya)
 
-Menyelami paramater ke rupa yang (_Let’s take a closer look at exactly what’s happening at each stage of our dangle code_):
+Mari telaah lebih dekat tentang apa yang terjadi pada setiap langkah di dalam kode pengecoh (*dangle code*) ini:
 
 <Listing file-name="src/main.rs">
 
@@ -186,24 +188,24 @@ Menyelami paramater ke rupa yang (_Let’s take a closer look at exactly what’
 
 </Listing>
 
-Tipe pangkalan disebabkan komponen rupa (`Because s is created inside dangle, when the code of dangle is finished, s will be deallocated. But we tried to return a reference to it. That means this reference would be pointing to an invalid String. That’s no good! Rust won’t let us do this`).
+Karena `s` dibuat di dalam fungsi `dangle`, maka saat kodenya selesai dieksekusi, nilai `s` akan di-dealokasikan / dibersihkan. Tetapi, kita malah mencoba mengembalikan (*return*) referensinya. Hal ini berarti referensi tersebut akan merujuk ke tipe `String` yang sudah tidak sah (invalid). Sungguh tak patut! Rust tak akan membiarkannya.
 
-Solusi rupa tataan komponen bentuk (_The solution here is to return the String directly_):
+Solusi dari persoalan ini adalah dengan mengembalikan `String`-nya secara langsung:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-16-no-dangle/src/main.rs:here}}
 ```
 
-Paramater skrip pengerjaannya rupa ini tanpa perawakan (This works without any problems). Rupa di tipe (Ownership is moved out, and nothing is deallocated).
+Kode ini berjalan tanpa hambatan. Kepemilikan (*ownership*) akan dipindahkan (*moved*), dan tidak ada sesuatu yang di-dealokasikan (dibersihkan).
 
 ### Aturan-Aturan Mengenai Referensi (The Rules of References)
 
-Menarik ringkas dari rentangan poin paramater (Let’s recap what we’ve discussed about references):
+Mari rekap kembali apa saja yang telah kita pelajari dari referensi (*references*):
 
-- Per tiap (At any given time, you can have either one mutable reference or any number of immutable references).
-- Rentang di (References must always be valid).
+- Pada saat kapanpun, Anda hanya diizinkan untuk memiliki tepat satu referensi mutable *atau* memiliki referensi *immutable* sebanyak apapun.
+- Referensi haruslah senantiasa menunjuk (*valid*).
 
-Kelak, jajaran di tipe komponennya (Next, we’ll look at a different kind of reference: slices).
+Selanjutnya, mari berlanjut ke perihal rupa jenis dari tipe referensi lainnya: *slices* (potongan).
 
 {{#quiz quizzes/ch04-02-references-sec1-basics.toml}}
 
